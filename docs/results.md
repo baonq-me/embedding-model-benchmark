@@ -31,6 +31,7 @@ One JSON object per query: `{"qid": "...", "top10": [["doc_id", score], ...]}`, 
 
 ## `results/speed/`
 
+- `speed_benchmark.csv`: **the main speed table.** Every open model measured one at a time on the same single GPU with nothing else running on it. Same workload for all: 2,048 Zalo Legal documents + 818 Zalo Legal queries, each model with its benchmark settings (prompt format, 512-token window, batch size, bf16; BGE-M3 fp16). `peak_vram_gib` = peak memory allocated by PyTorch while encoding documents (weights + activations); `weights_vram_gib` = memory after loading. `bge-m3-all` = dense + sparse + ColBERT heads in one pass.
 - `throughput_vietnamese.csv`: encode speed on 2,000 real Vietnamese documents (mixed sets), one job per GPU, bf16.
 - `sweep_run1.csv`: run-1 sweep over sequence length × batch size (docs/s, tokens/s, peak memory, OOM).
 - `latency_run1.csv`: run-1 single-query latency (p50/p95/p99 ms over 1,000 real queries).
