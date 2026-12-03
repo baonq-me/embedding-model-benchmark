@@ -12,7 +12,8 @@ One row per **model × dataset × configuration**.
 | `run` | 1 or 2 (source run) |
 | `dataset`, `mteb_task`, `dataset_group` | short name, mteb task name, `vi-native` / `vi-translated` / `en` |
 | `max_len` | input window in tokens (512 = default runs; 2048 = long-window runs; 128/256/384 for models whose own limit is lower) |
-| `precision` | bf16 (run 2), fp16 / fp32 (run 1) |
+| `precision` | bf16 (run 2), fp16 / fp32 (run 1), `api` (API models): precision of the encoder |
+| `ranking` | how the top-100 was ranked. `fp32-cpu`: exact search in fp32 over the stored embeddings (API models, Qwen3-Embedding-8B, chunk-merged sets, and run-1 embeddings re-ranked; those rows have `run` = 1). `bf16-gpu`: ranked in bf16 in the encoding pass; scores carry about ±0.5 nDCG@10 tie noise. `fp16-gpu`: run-1 rows that were not re-ranked (fp16 on the GPU). See [methodology.md](methodology.md#ranking-precision) |
 | `dim` | embedding dimensions used for search |
 | `mode` | `dense` for all models. BGE-M3 also has `sparse`, `multivector`, `dense+sparse` (1, 0.3, 0), `all` (1, 0.3, 1), `dense+sparse(long)`, `all(long)` and `grid …` weight-sweep rows (run 1, Zalo Legal) |
 | `matryoshka_truncated` | true for rows where the embedding was cut to `dim` and re-normalised |
