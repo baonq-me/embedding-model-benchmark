@@ -1,0 +1,38 @@
+# Raw results: file formats
+
+Everything under `results/` comes from both runs, in one schema. Run 1 covered Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 on English + Vietnamese sets (incl. a speed sweep). Run 2 covered all other models plus the run-1 models on the native Vietnamese sets. The `run` column records the source.
+
+## `results/scores.csv` (also `scores.jsonl`)
+
+One row per **model × dataset × configuration**.
+
+| Column | Meaning |
+|---|---|
+| `model`, `hf_id`, `params_b` | model key (see docs/models.md), Hugging Face id, parameters (billions) |
+| `run` | 1 or 2 (source run) |
+| `dataset`, `mteb_task`, `dataset_group` | short name, mteb task name, `vi-native` / `vi-translated` / `en` |
+| `max_len` | input window in tokens (512 = default runs; 2048 = long-window runs; 128/256/384 for models whose own limit is lower) |
+| `precision` | bf16 (run 2), fp16 / fp32 (run 1) |
+| `dim` | embedding dimensions used for search |
+| `mode` | `dense` for all models. BGE-M3 also has `sparse`, `multivector`, `dense+sparse` (1, 0.3, 0), `all` (1, 0.3, 1), `dense+sparse(long)`, `all(long)` and `grid …` weight-sweep rows (run 1, Zalo Legal) |
+| `matryoshka_truncated` | true for rows where the embedding was cut to `dim` and re-normalised |
+| `ndcg10`, `p1`, `mrr10`, `recall10`, `recall100` | metrics ×100 (pytrec_eval; MRR@10 computed directly). Empty where a run did not record it |
+| `n_docs`, `n_queries` | corpus and evaluated-query counts |
+| `tok_per_word`, `frac_docs_truncated` | tokens per word with the model's tokenizer on the corpus, and share of documents longer than `max_len` |
+| `ndcg10_per_query_check` | nDCG@10 recomputed from the per-query files (cross-check). Usually within 0.5 of `ndcg10`. Larger gaps (up to ~2) come from exact score ties in bf16/fp16 on small or near-duplicate corpora: `ndcg10` (pytrec_eval) breaks ties by document id, while the per-query files keep the stored ranking order |
+
+## `results/per_query/<model>/<dataset>__L<max_len>[-<precision>].csv.gz`
+
+One row per query: `qid, ndcg10, p1, rr10, recall10, n_relevant`. Use it for significance tests, per-query wins/losses between models, or error analysis. Precision is omitted from the file name for bf16.
+
+## `results/top10/<model>/<dataset>__L<max_len>[-<precision>].jsonl.gz`
+
+One JSON object per query: `{"qid": "...", "top10": [["doc_id", score], ...]}`, best first, cosine scores. Document and query ids are the mteb dataset ids (see docs/datasets.md for sources), so you can join them with the original texts.
+
+## `results/speed/`
+
+- `throughput_vietnamese.csv`: encode speed on 2,000 real Vietnamese documents (mixed sets), one job per GPU, bf16.
+- `sweep_run1.csv`: run-1 sweep over sequence length × batch size (docs/s, tokens/s, peak memory, OOM).
+- `latency_run1.csv`: run-1 single-query latency (p50/p95/p99 ms over 1,000 real queries).
+
+Absolute speeds depend on the hardware; compare models within one file only.
