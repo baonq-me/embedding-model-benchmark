@@ -71,7 +71,9 @@ for (L, task), js in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1])):
     D = np.concatenate([np.load(edir / f"docs_{j['start']:07d}.npy") for j in sorted(js, key=lambda x: x["start"]) if j["type"] == "docs"]).astype(np.float32)
     Q = np.load(R8 / "emb" / "L512" / task.replace(":", "_") / "queries.npy").astype(np.float32)
     assert len(D) == len(corpus) and len(Q) == len(queries), (len(D), len(corpus), len(Q), len(queries))
-    nan = int(np.isnan(D).any(1).sum() + np.isnan(Q).any(1).sum())
+    # bad-row counts on the RAW arrays, before nan_to_num (NaN or Inf; all-zero rows counted separately)
+    nan_d, nan_q = int((~np.isfinite(D)).any(1).sum()), int((~np.isfinite(Q)).any(1).sum())
+    nan, zero = nan_d + nan_q, int((D == 0).all(1).sum() + (Q == 0).all(1).sum())
     D, Q = np.nan_to_num(D), np.nan_to_num(Q)
     qids, dids = [q["id"] for q in queries], [d["id"] for d in corpus]
     stats = [json.loads((R8 / "done" / f"{j['id']}.done").read_text()) for j in js]
@@ -79,6 +81,7 @@ for (L, task), js in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1])):
     model = "qwen3-8b" if L == 512 else "qwen3-8b#L2048"
     base = {"model": model, "hf": "Qwen/Qwen3-Embedding-8B", "task": task, "dtype": "bf16", "max_len": L, "n_docs": len(corpus),
             "n_queries": len(queries), "enc_docs_s": enc_s, "docs_per_s": len(corpus) / max(enc_s, 1e-9), "nan_rows": nan,
+            "nan_rows_docs": nan_d, "nan_rows_queries": nan_q, "zero_rows": zero, "ranking": "fp32-cpu",
             "peak_vram_gib": max(s.get("vram", 0) for s in stats), "gpus": sorted({s["gpu"] for s in stats})}
     recs = [{**base, "dim": D.shape[1], **evaluate(qrels, search(Q, D, qids, dids))}]
     if L == 512:
