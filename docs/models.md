@@ -29,6 +29,29 @@ Each model is run with its own recommended input format. Max input = min(model d
 | `para-multi-minilm-l12` | [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 0.118B | yes | plain text · 128 tokens | Apache-2.0 | 2 |
 | `granite-311m-multi-r2` | [`ibm-granite/granite-embedding-311m-multilingual-r2`](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | 0.312B | yes | plain text · CLS pooling | Apache-2.0 | 2 |
 | `granite-97m-multi-r2` | [`ibm-granite/granite-embedding-97m-multilingual-r2`](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) | 0.097B | yes | plain text | Apache-2.0 | 2 |
+| `harrier-0.6b` | [`microsoft/harrier-oss-v1-0.6b`](https://huggingface.co/microsoft/harrier-oss-v1-0.6b) | 0.596B | yes (vi listed) | Instruct: <task>
+Query: on queries · last-token pooling · Qwen3 base | MIT | 2 |
+| `harrier-270m` | [`microsoft/harrier-oss-v1-270m`](https://huggingface.co/microsoft/harrier-oss-v1-270m) | 0.268B | yes (vi listed) | Instruct: <task>
+Query: on queries · last-token pooling · Gemma3 base | MIT | 2 |
+| `f2llm-v2-8b` | [`codefuse-ai/F2LLM-v2-8B`](https://huggingface.co/codefuse-ai/F2LLM-v2-8B) | 7.57B | yes (vi listed) | Instruct: <task>
+Query: on queries · last-token pooling · Qwen3 base | Apache-2.0 | 2 |
+| `f2llm-v2-4b` | [`codefuse-ai/F2LLM-v2-4B`](https://huggingface.co/codefuse-ai/F2LLM-v2-4B) | 4.02B | yes (vi listed) | as F2LLM-v2-8B | Apache-2.0 | 2 |
+| `f2llm-v2-1.7b` | [`codefuse-ai/F2LLM-v2-1.7B`](https://huggingface.co/codefuse-ai/F2LLM-v2-1.7B) | 1.72B | yes (vi listed) | as F2LLM-v2-8B | Apache-2.0 | 2 |
+| `f2llm-v2-0.6b` | [`codefuse-ai/F2LLM-v2-0.6B`](https://huggingface.co/codefuse-ai/F2LLM-v2-0.6B) | 0.596B | yes (vi listed) | as F2LLM-v2-8B | Apache-2.0 | 2 |
+| `f2llm-v2-330m` | [`codefuse-ai/F2LLM-v2-330M`](https://huggingface.co/codefuse-ai/F2LLM-v2-330M) | 0.334B | yes (vi listed) | as F2LLM-v2-8B · pruned from 0.6B | Apache-2.0 | 2 |
+| `f2llm-v2-160m` | [`codefuse-ai/F2LLM-v2-160M`](https://huggingface.co/codefuse-ai/F2LLM-v2-160M) | 0.159B | yes (vi listed) | as F2LLM-v2-8B · pruned from 0.6B | Apache-2.0 | 2 |
+| `f2llm-v2-80m` | [`codefuse-ai/F2LLM-v2-80M`](https://huggingface.co/codefuse-ai/F2LLM-v2-80M) | 0.08B | yes (vi listed) | as F2LLM-v2-8B · pruned from 0.6B | Apache-2.0 | 2 |
+| `jina-v3` | [`jinaai/jina-embeddings-v3`](https://huggingface.co/jinaai/jina-embeddings-v3) | 0.572B | yes (vi listed) | retrieval.query / retrieval.passage LoRA adapters and prompts · mean pooling | CC-BY-NC-4.0 | 2 |
+| `jina-v4` | [`jinaai/jina-embeddings-v4`](https://huggingface.co/jinaai/jina-embeddings-v4) | 3.75B | multilingual | task=retrieval · Query: / Passage: · single-vector, text path of a Qwen2.5-VL-3B model | Qwen Research License (card) | 2 |
+| `jina-v5-small` | [`jinaai/jina-embeddings-v5-text-small`](https://huggingface.co/jinaai/jina-embeddings-v5-text-small) | 0.596B | multilingual | task=retrieval · Query: / Document: · Qwen3-0.6B base | CC-BY-NC-4.0 | 2 |
+| `jina-v5-nano` | [`jinaai/jina-embeddings-v5-text-nano`](https://huggingface.co/jinaai/jina-embeddings-v5-text-nano) | 0.212B | multilingual | task=retrieval · Query: / Document: · EuroBERT-210m base | CC-BY-NC-4.0 | 2 |
+| `aiteamvn-vn` | [`AITeamVN/Vietnamese_Embedding`](https://huggingface.co/AITeamVN/Vietnamese_Embedding) | 0.568B | yes (Vietnamese model) | plain text · CLS pooling · BGE-M3 fine-tuned on Vietnamese | Apache-2.0 | 2 |
+| `aiteamvn-vn-v2` | [`AITeamVN/Vietnamese_Embedding_v2`](https://huggingface.co/AITeamVN/Vietnamese_Embedding_v2) | 0.568B | yes (Vietnamese model) | plain text · CLS pooling · BGE-M3 fine-tuned on Vietnamese | Apache-2.0 | 2 |
+| `vintern-emb-1b` | [`5CD-AI/Vintern-Embedding-1B`](https://huggingface.co/5CD-AI/Vintern-Embedding-1B) | 0.938B | yes (Vietnamese model) | Query: / Document: … Describe the document. in the chat template · multi-vector (128-dim per token), MaxSim | not stated | 2 |
+| `dvt-vn-emb` | [`dangvantuan/vietnamese-embedding`](https://huggingface.co/dangvantuan/vietnamese-embedding) | 0.135B | yes (Vietnamese model) | pyvi word segmentation · mean pooling · PhoBERT, 256 tokens | Apache-2.0 | 2 |
+| `dvt-vn-doc-emb` | [`dangvantuan/vietnamese-document-embedding`](https://huggingface.co/dangvantuan/vietnamese-document-embedding) | 0.305B | yes (Vietnamese model) | plain text · CLS pooling | Apache-2.0 | 2 |
+| `me5-small` | [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) | 0.118B | yes | query: / passage: prefixes · mean pooling | MIT | 2 |
+| `me5-large` | [`intfloat/multilingual-e5-large`](https://huggingface.co/intfloat/multilingual-e5-large) | 0.56B | yes | query: / passage: prefixes · mean pooling | MIT | 2 |
 | `text-embedding-3-small` | [OpenAI text-embedding-3-small (API)](https://platform.openai.com/docs/guides/embeddings) | n/a | multilingual | plain text · first 512 cl100k tokens · OpenAI Batch API | commercial API | 2 |
 | `text-embedding-3-large` | [OpenAI text-embedding-3-large (API)](https://platform.openai.com/docs/guides/embeddings) | n/a | multilingual | plain text · first 512 cl100k tokens · OpenAI Batch API | commercial API | 2 |
 | `gemini-embedding-2` | [google/gemini-embedding-2 (API via OpenRouter)](https://openrouter.ai/google/gemini-embedding-2) | n/a | multilingual | task: search result | query: … / title: … | text: … · first 512 cl100k tokens | commercial API | 2 |
