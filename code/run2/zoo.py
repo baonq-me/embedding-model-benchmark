@@ -51,6 +51,12 @@ MODELS = {
     "all-minilm-l12": ("sentence-transformers/all-MiniLM-L12-v2", "plain", 128, 512),
     "edgecoder-31m": ("knowledgator/EdgeCoder-31M", "plain", 512, 512),
     "all-minilm-l6": ("sentence-transformers/all-MiniLM-L6-v2", "plain", 256, 512),
+    # Nemotron-3.5 (card Transformers path via n35.py: chat-template text format, mean pooling); batch = token budget / 512
+    "nemotron35-8b": ("nvidia/Nemotron-3.5-Embed-8B-BF16", "nemo35", 512, 32),
+    "nemotron35-1b": ("nvidia/Nemotron-3.5-Embed-1B-BF16", "nemo35", 512, 64),
+    "nemotron35-8b-nvfp4": ("nvidia/Nemotron-3.5-Embed-8B-NVFP4", "nemo35_fp4", 512, 16),  # W4A4 emulated (n35.EmuLinear)
+    "nemotron35-1b-nvfp4": ("nvidia/Nemotron-3.5-Embed-1B-NVFP4", "nemo35_fp4", 512, 32),
+    "granite-311m-multi-r2": ("ibm-granite/granite-embedding-311m-multilingual-r2", "plain", 512, 256),  # CLS pooling, no prompts (ST config)
 }
 
 
@@ -69,7 +75,15 @@ class Enc:
             self.bs = int(os.environ["EMBED_BS"])
         mk = {"dtype": {"bf16": BF16, "fp16": torch.float16, "fp32": torch.float32}[dtype]}
         trc = self.kind in ("plain_trc", "eg_trc")
-        if self.kind == "multivec":
+        if self.kind in ("nemo35", "nemo35_fp4"):
+            import n35
+            fp4 = self.kind == "nemo35_fp4"
+            # NVFP4: "cache" = weights dequantized once (needs ~16 GB for 8B); "packed" = unpacked per layer per forward
+            mode = os.environ.get("NVFP4_MODE") or ("packed" if fp4 and torch.cuda.get_device_properties(0).total_memory < 20 * 2**30 and "8B" in self.hf else "cache")
+            self.m = n35.Nemo35(self.hf, fp4=fp4, mode=mode, max_len=512, tok_budget=self.bs * 512)
+            self.dtype_name = "nvfp4-emulated" if fp4 else dtype
+            self.nvfp4_mode = mode if fp4 else None
+        elif self.kind == "multivec":
             from sentence_transformers import MultiVectorEncoder
             self.m = MultiVectorEncoder(self.hf, device="cuda", model_kwargs=mk)
         elif self.kind == "nemotron":  # bidirectional Ministral3 encoder, mean pooling + normalize from its ST config
@@ -82,7 +96,7 @@ class Enc:
                                          config_kwargs={"vision_config": None, "audio_config": None})
         else:
             self.m = SentenceTransformer(self.hf, device="cuda", model_kwargs=mk, trust_remote_code=trc)
-        cfg_max = getattr(self.m, "max_seq_length", None)
+        cfg_max = getattr(self.m, "max_seq_length", None) if self.kind not in ("nemo35", "nemo35_fp4") else None
         if override:  # long-context extra runs (E): explicit window, smaller batch
             self.max_len = override  # only queued for models whose context is >= 2048
             self.bs = max(4, self.bs * 512 // self.max_len)
@@ -95,6 +109,8 @@ class Enc:
         self.tok = getattr(self.m, "tokenizer", None)
         if self.tok is not None and hasattr(self.tok, "tokenizer"):
             self.tok = self.tok.tokenizer
+        if self.kind in ("nemo35", "nemo35_fp4"):
+            self.tok = self.m.tok
         self.pretrunc = self.kind in ("multivec", "plain_trc", "openembed")  # these repos disable truncation
 
     def _cap(self, texts):
@@ -124,11 +140,16 @@ class Enc:
         txt = (t + " " + d["text"]).strip() if t else d["text"]
         if self.kind == "nemotron":
             return NEMO_D + txt
+        if self.kind in ("nemo35", "nemo35_fp4"):
+            import n35
+            return n35.render("passage:", txt)
         return " " + txt if self.kind == "octen" else txt  # Octen's configured document prompt is a single space
 
     @torch.inference_mode()
     def _encode(self, texts, query):
         texts = self._cap(texts)
+        if self.kind in ("nemo35", "nemo35_fp4"):  # texts are already rendered with the chat-template prefix
+            return self.m.encode_ids(self.m.ids(texts))
         if self.kind == "multivec":
             f = self.m.encode_query if query else self.m.encode_document
             out = f(texts, batch_size=self.bs, truncate_dim=128, show_progress_bar=False)
@@ -137,6 +158,9 @@ class Enc:
         return e.astype(np.float32)
 
     def encode_queries(self, qs, task):
+        if self.kind in ("nemo35", "nemo35_fp4"):
+            import n35
+            return self._encode([n35.render("query:", q) for q in qs], True)
         p = self.qprefix(task)
         return self._encode([p + q for q in qs], True)
 
@@ -146,5 +170,7 @@ class Enc:
     def count_tokens(self, texts):
         if self.tok is None:
             return None
+        if self.kind in ("nemo35", "nemo35_fp4"):
+            return np.array([len(x) for x in self.m.ids(texts)])
         ids = self.tok(texts, add_special_tokens=True, truncation=True, max_length=self.max_len)["input_ids"]
         return np.array([len(x) for x in ids])
