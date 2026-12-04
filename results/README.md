@@ -1,6 +1,6 @@
 # Raw benchmark data
 
-Raw results for the Vietnamese embedding benchmark: **1036 score rows**, **41 models**, **482 per-query files**. Both runs are merged into one schema (the `run` column records the source). Full column reference: [../docs/results.md](../docs/results.md).
+Raw results for the Vietnamese embedding benchmark: **1262 score rows**, **50 models**, **708 per-query files**. Both runs are merged into one schema (the `run` column records the source). Full column reference: [../docs/results.md](../docs/results.md).
 
 | Path | What | Use it for |
 |---|---|---|
