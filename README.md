@@ -2,8 +2,10 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**31 open embedding models** scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
-Updated 2026-12-04 08:54 GMT+7 · run in progress
+**32 open embedding models** scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+Updated 2026-12-04 19:35 GMT+7 · run in progress
+
+> ⏳ Still running: aiteamvn-vn, aiteamvn-vn-v2, dvt-vn-doc-emb, dvt-vn-emb, f2llm-v2-0.6b, f2llm-v2-1.7b, f2llm-v2-330m, f2llm-v2-4b, f2llm-v2-80m, f2llm-v2-8b, harrier-0.6b, harrier-270m, jina-v3, jina-v4, jina-v5-nano, jina-v5-small, me5-large, me5-small, vintern-emb-1b. Charts and table update automatically when they finish.
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
 
@@ -48,10 +50,11 @@ Updated 2026-12-04 08:54 GMT+7 · run in progress
 | 25 | [octen-0.6b](https://huggingface.co/Octen/Octen-Embedding-0.6B) † | **65.1** | 53.4 | 61.5 | 66.3 | 48.0 | 1.6 | bf16 |
 | 26 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) ¹ † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
 | 27 | [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) † | **62.9** | 51.3 | 59.3 | 67.1 | 46.9 | 1.6 | bf16 |
-| 28 | [granite-97m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) † | **61.9** | 50.4 | 58.3 | 62.8 | 37.7 | 0.5 | bf16 |
-| 29 | [text-embedding-3-small](https://platform.openai.com/docs/guides/embeddings) | **58.4** | 46.2 | 54.4 | 56.5 | 35.8 | API | API |
-| 30 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
-| 31 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
+| 28 | [f2llm-v2-160m](https://huggingface.co/codefuse-ai/F2LLM-v2-160M) † | **62.6** | 50.7 | 59.1 | 63.1 | 39.6 | — | — |
+| 29 | [granite-97m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) † | **61.9** | 50.4 | 58.3 | 62.8 | 37.7 | 0.5 | bf16 |
+| 30 | [text-embedding-3-small](https://platform.openai.com/docs/guides/embeddings) | **58.4** | 46.2 | 54.4 | 56.5 | 35.8 | API | API |
+| 31 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
+| 32 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
 
 Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). Translated-4 = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
 
