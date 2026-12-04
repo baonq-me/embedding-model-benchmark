@@ -23,7 +23,7 @@ Updated 2026-12-04 08:54 GMT+7 · run in progress
 |---:|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | [nemotron35-8b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16) | **76.9** | 66.6 | 73.8 | 80.2 | 55.8 | 16.8 | bf16 |
 | 2 | [nemotron3-8b](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) † | **76.9** | 66.5 | 73.7 | 80.2 | 55.7 | 16.8 | bf16 |
-| 3 | [nemotron35-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-NVFP4) | **76.8** | 66.3 | 73.6 | 79.6 | 55.7 | 19.5 | NVFP4 W4A4, emulated |
+| 3 | [nemotron35-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-NVFP4) | **76.8** | 66.3 | 73.6 | 79.6 | 55.7 | — | NVFP4 W4A4, emulated |
 | 4 | [gemini-embedding-2](https://openrouter.ai/google/gemini-embedding-2) | **75.9** | 66.0 | 72.9 | 80.2 | 59.2 | API | API |
 | 5 | [openembed-9b](https://huggingface.co/UCSC-VLAA/OpenEmbed-9B) † | **73.4** | 62.1 | 70.1 | 74.5 | 51.4 | 19.6 | bf16 |
 | 6 | [gemini-embedding-001](https://openrouter.ai/google/gemini-embedding-001) | **72.8** | 62.3 | 69.6 | 75.3 | 59.9 | API | API |
@@ -40,7 +40,7 @@ Updated 2026-12-04 08:54 GMT+7 · run in progress
 | 17 | [skill-venus-0.6b](https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B) † | **68.2** | 56.3 | 64.5 | 70.5 | 44.8 | 1.6 | bf16 |
 | 18 | [nemotron35-1b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) | **68.1** | 56.2 | 64.2 | 70.7 | 45.1 | 3.0 | bf16 |
 | 19 | [nemotron3-1b](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) † | **68.1** | 56.1 | 64.3 | 70.5 | 45.1 | 3.0 | bf16 |
-| 20 | [nemotron35-1b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) | **67.9** | 56.0 | 64.2 | 70.6 | 45.0 | 4.2 | NVFP4 W4A4, emulated |
+| 20 | [nemotron35-1b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) | **67.9** | 56.0 | 64.2 | 70.6 | 45.0 | — | NVFP4 W4A4, emulated |
 | 21 | [granite-311m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | **67.1** | 55.9 | 63.6 | 68.8 | 43.0 | 1.0 | bf16 |
 | 22 | [embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m) † | **66.8** | 54.1 | 63.1 | 67.9 | 47.1 | 0.8 | bf16 |
 | 23 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 3.5 | bf16 |
@@ -57,7 +57,7 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 
 ¹ Run-1 scores (same harness and metrics): Zalo Legal and Translated-4 for qwen3-4b, embeddinggemma-2; Translated-4 for bge-m3-all, bge-m3. Run-1 dense scores were re-ranked in fp32 from the stored embeddings; the BGE-M3 hybrid scores (bge-m3-all) keep their original run-1 values. All other scores are from run 2.
 
-**Peak GPU memory** = peak memory allocated by PyTorch while encoding 2,048 Zalo Legal documents with the same batch of 32 documents for every model (512-token window), i.e. weights + activations. **Precision** is the number format of the weights and activations during encoding: `bf16` (bfloat16) for almost all models, `fp16` for BGE-M3, and `NVFP4 W4A4, emulated` for the NVFP4 checkpoints, whose memory figure is the emulation's (it keeps a bf16 copy of the weights), not native NVFP4 memory. Raw data: [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
+**Peak GPU memory** = peak memory allocated by PyTorch while encoding 2,048 Zalo Legal documents with the same batch of 32 documents for every model (512-token window), i.e. weights + activations. **Precision** is the number format of the weights and activations during encoding: `bf16` (bfloat16) for almost all models, `fp16` for BGE-M3, and `NVFP4 W4A4, emulated` for the NVFP4 checkpoints. Memory was measured on one NVIDIA GeForce RTX 4090 (24 GB); the NVFP4 checkpoints have no memory figure because their emulation does not behave like NVFP4 hardware (see Speed and memory). Raw data: [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
 
 † Native-4 includes bf16-ranked scores, which carry about ±0.5 nDCG@10 tie noise: treat smaller gaps involving these models as ties. Unmarked models are ranked by exact fp32 search. See [docs/methodology.md](docs/methodology.md#ranking-precision).
 
@@ -99,7 +99,6 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | nemotron35-1b | 68.1 | 186 | 53,231 | 1,921 | 3.0 | 2.1 | bf16 |
 | nemotron3-1b | 68.1 | 165 | 47,234 | 1,592 | 3.0 | 2.1 | bf16 |
 | openembed-0.8b | 66.6 | 88 | 24,111 | 645 | 3.5 | 1.6 | bf16 |
-| nemotron35-1b-nvfp4 | 67.9 | 80 | 22,936 | 430 | 4.2 | 2.8 | NVFP4 W4A4, emulated |
 | openembed-2b | 69.7 | 63 | 17,312 | 485 | 6.2 | 4.1 | bf16 |
 | octen-4b | 70.1 | 44 | 12,531 | 319 | 8.8 | 7.5 | bf16 |
 | qwen3-4b | 68.3 | 44 | 12,544 | 319 | 8.8 | 7.5 | bf16 |
@@ -109,9 +108,8 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | nemotron3-8b | 76.9 | 26 | 7,485 | 254 | 16.8 | 14.8 | bf16 |
 | openembed-4b | 72.1 | 26 | 7,058 | 199 | 12.2 | 8.5 | bf16 |
 | openembed-9b | 73.4 | 19 | 5,102 | 146 | 19.6 | 15.6 | bf16 |
-| nemotron35-8b-nvfp4 | 76.8 | 16 | 4,553 | 136 | 19.5 | 14.8 | NVFP4 W4A4, emulated |
 
-All open models measured one at a time on the same single GPU with nothing else running on it, **all at the same batch size (32 documents per batch)**: 2,048 Zalo Legal documents and 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), each model in its own prompt format and precision. A fixed batch makes memory and speed comparable across models; small models could run faster with larger batches, and their tuned-batch numbers are kept in [results/speed/speed_benchmark.csv](results/speed/speed_benchmark.csv). `NVFP4 W4A4, emulated` rows are software emulation: slower than bf16 here and holding a bf16 copy of the weights, so neither their speed nor their memory is native NVFP4 (the NVFP4 checkpoint itself is 5.12 GiB for 8B and 1.18 GiB for 1B). Absolute numbers depend on the hardware; the ranking and ratios are what transfer. OpenEmbed models (Qwen3.5 base) ran their linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so they are slower here than they can be. Nemotron-3.5 runs slightly faster than Nemotron-3 with the same text weights because it is encoded through the card's Transformers path (our own length-sorted batching) rather than sentence-transformers. `bge-m3-all` computes dense + sparse + ColBERT outputs in one pass. Raw data: [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
+**Hardware and precision.** Every open model was measured one at a time on a single **NVIDIA GeForce RTX 4090 (24 GB)** with nothing else running on it (PyTorch 2.15.0, CUDA 13.2). Weights and activations are in **bf16** (bfloat16) for every model except BGE-M3 and its hybrid modes, which run in **fp16** (half precision); the Precision column shows it per model. All models use **the same batch size (32 documents per batch)**: 2,048 Zalo Legal documents and 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), each model in its own prompt format. A fixed batch makes memory and speed comparable across models; small models could run faster with larger batches; an earlier run with each model's own tuned batch, on a different GPU, is kept in [results/speed/speed_benchmark.csv](results/speed/speed_benchmark.csv). The NVFP4 checkpoints of Nemotron-3.5 are not in this section: this GPU has no FP4 tensor cores, so they ran as a software emulation whose speed and memory say nothing about NVFP4 hardware (their accuracy is in the Nemotron-3.5 section; the NVFP4 checkpoint files are 5.12 GiB for 8B and 1.18 GiB for 1B). Absolute numbers depend on the hardware; the ranking and ratios are what transfer. OpenEmbed models (Qwen3.5 base) ran their linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so they are slower here than they can be. Nemotron-3.5 runs slightly faster than Nemotron-3 with the same text weights because it is encoded through the card's Transformers path (our own length-sorted batching) rather than sentence-transformers. `bge-m3-all` computes dense + sparse + ColBERT outputs in one pass. Raw data: [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
 
 ## Datasets
 
