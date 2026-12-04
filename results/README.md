@@ -1,6 +1,6 @@
 # Raw benchmark data
 
-Raw results for the Vietnamese embedding benchmark: **937 score rows**, **25 models**, **383 per-query files**. Both runs are merged into one schema (the `run` column records the source). Full column reference: [../docs/results.md](../docs/results.md).
+Raw results for the Vietnamese embedding benchmark: **1002 score rows**, **30 models**, **448 per-query files**. Both runs are merged into one schema (the `run` column records the source). Full column reference: [../docs/results.md](../docs/results.md).
 
 | Path | What | Use it for |
 |---|---|---|
@@ -45,7 +45,7 @@ for line in gzip.open("results/top10/text-embedding-3-small/zalo-legal__L512-api
 
 - `dataset_group`: `vi-native` (human-written Vietnamese), `vi-translated` (VN-MTEB machine translation), `en` (run 1 only).
 - `precision`: `bf16` for run 2, `fp16` / `fp32` for run 1, `api` for the OpenAI model.
-- `ranking`: how the top-100 was ranked. `fp32-cpu` = exact fp32 search over stored embeddings (API models, Qwen3-Embedding-8B, chunk-merged sets, run-1 embeddings re-ranked); `bf16-gpu` = ranked in bf16 during encoding (about ±0.5 nDCG@10 tie noise, see ../docs/methodology.md#ranking-precision); `fp16-gpu` = remaining run-1 rows, ranked in fp16.
+- `ranking`: how the top-100 was ranked. `fp32-cpu` = exact fp32 search over stored embeddings (API models, Qwen3-Embedding-8B, Nemotron-3.5, granite-311m, chunk-merged sets, run-1 embeddings re-ranked); `bf16-gpu` = ranked in bf16 during encoding (about ±0.5 nDCG@10 tie noise, see ../docs/methodology.md#ranking-precision); `fp16-gpu` = remaining run-1 rows, ranked in fp16.
 - `matryoshka_truncated = true` rows use the first `dim` dimensions, re-normalised.
 - BGE-M3 hybrid rows (`mode` ≠ `dense`) have no per-query / top-10 files, and neither do BGE-M3's run-2 sets (its embeddings were not kept); BGE-M3 per-query data exists for the run-1 sets (`…__L512-fp16`).
 - `ndcg10_per_query_check` recomputes nDCG@10 from the per-query files; small gaps come from score ties (see docs/results.md).
