@@ -96,6 +96,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,belebele-vie,BelebeleRetrie
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16-gpu,512,dense,True,92.1812,87.3333,90.6476,96.4444,99.7778,488,900,1.238,0.0,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,90.1776,84.3333,88.2228,95.7778,99.8889,488,900,1.238,0.0,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,85.384,77.4444,83.1509,92.4444,98.7778,488,900,1.238,0.0,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,90.2573,83.7778,88.3411,96.4444,98.8889,488,900,1.291,0.0,90.3206
 gemini-embedding-001,google/gemini-embedding-001,,2,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,96.1824,92.6667,95.2057,99.1111,99.6667,488,900,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,96.1112,92.5556,95.1103,99.1111,99.6667,488,900,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,95.794,92.2222,94.7706,98.8889,99.6667,488,900,,,
@@ -158,6 +159,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,mlqa-vie,MLQARetrieval,vi-n
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16-gpu,512,dense,True,77.5574,67.319,74.0614,88.2583,97.2603,451,511,1.351,0.0976,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,75.6235,64.3836,71.833,87.2798,96.4775,451,511,1.351,0.0976,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,72.3267,61.8395,68.6336,83.5616,94.7162,451,511,1.351,0.0976,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,74.3351,61.4481,69.9907,87.4755,97.8474,451,511,1.42,0.102,74.2323
 gemini-embedding-001,google/gemini-embedding-001,,2,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,86.4986,78.6693,84.2432,93.3464,99.4129,451,511,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,86.4932,78.865,84.2429,93.3464,99.4129,451,511,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32-cpu,768,dense,True,85.943,77.8865,83.5744,93.1507,99.4129,451,511,,,
@@ -221,6 +223,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,publichealthqa-vi,PublicHea
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16-gpu,512,dense,True,76.1346,59.7403,70.7421,93.5065,100.0,77,77,1.323,0.0649,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16-gpu,256,dense,True,75.2676,55.8442,67.6397,96.1039,100.0,77,77,1.323,0.0649,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16-gpu,128,dense,True,68.3896,48.0519,62.55,89.6104,100.0,77,77,1.323,0.0649,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16-gpu,640,dense,False,76.4077,59.7403,71.2446,92.2078,100.0,77,77,1.336,0.0649,76.3906
 gemini-embedding-001,google/gemini-embedding-001,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,3072,dense,False,91.1344,79.2208,88.1494,100.0,100.0,77,77,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,1536,dense,True,91.1344,79.2208,88.1494,100.0,100.0,77,77,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,768,dense,True,90.9644,79.2208,87.9329,100.0,100.0,77,77,,,
@@ -270,6 +273,7 @@ text-embedding-3-small,OpenAI,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,
 voyage-4-lite,mongodb/voyage-4-lite,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,1024,dense,False,84.6547,70.1299,80.4597,97.4026,100.0,77,77,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,512,dense,True,82.9958,64.9351,77.8824,98.7013,100.0,77,77,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32-cpu,256,dense,True,81.9232,67.5325,77.3335,96.1039,100.0,77,77,,,
+aiteamvn-vn,AITeamVN/Vietnamese_Embedding,0.568,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,39.248,30.3568,36.0863,49.3001,68.3552,44678,35791,1.506,0.1645,39.225
 bge-m3,BAAI/bge-m3,0.568,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,fp16,bf16-gpu,1024,all,False,47.2759,38.1101,44.0729,57.4753,74.3651,44678,35791,,,
 bge-m3,BAAI/bge-m3,0.568,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,fp16,bf16-gpu,1024,dense,False,39.9633,31.1754,36.8622,49.8533,68.5088,44678,35791,,,
 bge-m3,BAAI/bge-m3,0.568,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,fp16,bf16-gpu,1024,dense+sparse,False,44.3333,35.3804,41.1726,54.4243,72.4316,44678,35791,,,
@@ -289,6 +293,8 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,table-markdown,GreenNodeTab
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,37.2841,28.3116,34.0912,47.5259,66.8296,44678,35791,1.777,0.3437,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,33.2359,24.7353,30.2537,42.9326,62.5017,44678,35791,1.777,0.3437,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,2048,bf16,bf16-gpu,768,dense,False,41.3861,31.9801,38.0767,51.9991,71.8477,44678,35791,1.777,0.0,41.3941
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,30.1297,22.3464,27.3222,39.1104,58.7662,44678,35791,1.778,0.3338,30.1176
+f2llm-v2-330m,codefuse-ai/F2LLM-v2-330M,0.334,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16-gpu,896,dense,False,34.0017,25.6768,31.0208,43.5473,63.3036,44678,35791,1.778,0.3338,33.9957
 gemini-embedding-001,google/gemini-embedding-001,,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,40.3093,30.9743,37.0138,50.8396,70.7273,44678,35791,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,40.3153,31.0078,37.0276,50.8284,70.7636,44678,35791,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,39.6084,30.3037,36.3108,50.1551,70.1405,44678,35791,,,
@@ -365,6 +371,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,tvpl,TVPLRetrieval,vi-nativ
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,76.9172,65.4782,74.2546,88.7803,97.3123,10576,9985,1.286,0.0827,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,73.2612,61.1117,70.4137,85.979,96.0179,10576,9985,1.286,0.0827,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,tvpl,TVPLRetrieval,vi-native,2048,bf16,bf16-gpu,768,dense,False,79.242,67.8618,76.6406,90.8852,98.0075,10576,9985,1.286,0.0,79.2269
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,75.0539,63.5253,72.3982,87.1062,96.0407,10576,9985,1.306,0.0832,75.0494
 gemini-embedding-001,google/gemini-embedding-001,,2,tvpl,TVPLRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,86.1019,76.4947,84.154,95.5153,99.1679,10576,9985,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,tvpl,TVPLRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,86.0617,76.4747,84.1045,95.4331,99.1496,10576,9985,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,tvpl,TVPLRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,85.8293,76.0641,83.8172,95.3739,99.1329,10576,9985,,,
@@ -434,6 +441,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,viquad,VieQuADRetrieval,vi-
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16-gpu,512,dense,True,57.6865,66.4551,76.1728,61.6699,84.3262,2490,2048,1.588,0.0012,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,56.0496,62.7441,73.3755,60.9619,84.7168,2490,2048,1.588,0.0012,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,51.8219,56.0059,66.7924,57.9346,83.3008,2490,2048,1.588,0.0012,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,48.1969,50.8789,62.6097,54.4434,81.4209,2490,2048,1.686,0.0016,48.2103
 gemini-embedding-001,google/gemini-embedding-001,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,69.0919,68.9941,79.9359,78.1982,95.6543,2490,2048,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,69.1251,69.1895,79.9899,78.2959,95.7275,2490,2048,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,68.7196,68.9941,79.6016,77.7344,95.6055,2490,2048,,,
@@ -483,6 +491,8 @@ text-embedding-3-small,OpenAI,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-
 voyage-4-lite,mongodb/voyage-4-lite,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,1024,dense,False,63.5086,65.918,76.6109,71.5088,92.749,2490,2048,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,512,dense,True,62.0993,64.3066,75.0663,69.9707,92.1387,2490,2048,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,viquad,VieQuADRetrieval,vi-native,512,api,fp32-cpu,256,dense,True,58.5939,58.5938,70.5321,67.5049,90.5762,2490,2048,,,
+aiteamvn-vn,AITeamVN/Vietnamese_Embedding,0.568,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,79.6567,68.87,76.2626,90.14,97.93,123972,10000,1.278,0.0034,79.6547
+aiteamvn-vn-v2,AITeamVN/Vietnamese_Embedding_v2,0.568,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,81.4775,71.25,78.279,91.38,98.21,123972,10000,1.278,0.0034,81.4647
 bge-m3,BAAI/bge-m3,0.568,2,webfaq-vie,WebFAQRetrieval,vi-native,512,fp16,bf16-gpu,1024,all,False,85.4474,75.94,82.5272,94.43,99.23,123972,10000,,,
 bge-m3,BAAI/bge-m3,0.568,2,webfaq-vie,WebFAQRetrieval,vi-native,512,fp16,bf16-gpu,1024,dense,False,84.3892,74.59,81.3893,93.74,99.13,123972,10000,,,
 bge-m3,BAAI/bge-m3,0.568,2,webfaq-vie,WebFAQRetrieval,vi-native,512,fp16,bf16-gpu,1024,dense+sparse,False,85.0272,75.57,82.0964,94.04,99.17,123972,10000,,,
@@ -496,6 +506,11 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,webfaq-vie,WebFAQRetrieval,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,512,dense,True,77.9145,67.77,74.698,87.92,96.56,123972,10000,1.366,0.0039,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,75.6975,65.07,72.2861,86.43,95.63,123972,10000,1.366,0.0039,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,70.8118,59.94,67.3294,81.93,93.36,123972,10000,1.366,0.0039,
+f2llm-v2-0.6b,codefuse-ai/F2LLM-v2-0.6B,0.596,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,88.6507,80.23,86.1135,96.39,99.75,123972,10000,1.401,0.0049,88.6355
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,82.2128,72.6,79.2285,91.6,98.37,123972,10000,1.401,0.0049,82.2536
+f2llm-v2-330m,codefuse-ai/F2LLM-v2-330M,0.334,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,896,dense,False,87.1889,78.05,84.4783,95.72,99.57,123972,10000,1.401,0.0049,87.2371
+f2llm-v2-4b,codefuse-ai/F2LLM-v2-4B,4.02,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,2560,dense,False,91.2259,83.74,89.0445,97.79,99.85,123972,10000,1.401,0.0049,91.2113
+f2llm-v2-8b,codefuse-ai/F2LLM-v2-8B,7.57,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,4096,dense,False,91.7287,84.53,89.6469,98.09,99.85,123972,10000,1.401,0.0049,91.7336
 gemini-embedding-001,google/gemini-embedding-001,,2,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,89.3811,81.35,87.0059,96.65,99.8,123972,10000,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,89.3471,81.31,86.9824,96.62,99.81,123972,10000,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,89.1556,80.93,86.7042,96.63,99.77,123972,10000,,,
@@ -504,6 +519,10 @@ gemini-embedding-2,google/gemini-embedding-2,,2,webfaq-vie,WebFAQRetrieval,vi-na
 gemini-embedding-2,google/gemini-embedding-2,,2,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,90.4277,82.63,88.149,97.45,99.88,123972,10000,,,
 granite-311m-multi-r2,ibm-granite/granite-embedding-311m-multilingual-r2,0.312,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,fp32-cpu,768,dense,False,85.1039,75.73,82.252,93.94,99.19,123972,10000,,,85.1211
 granite-97m-multi-r2,ibm-granite/granite-embedding-97m-multilingual-r2,0.097,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,384,dense,False,80.4269,70.42,77.3335,90.11,97.5,123972,10000,1.409,0.0054,80.4578
+harrier-0.6b,microsoft/harrier-oss-v1-0.6b,0.596,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,80.8351,70.49,77.6269,90.78,98.49,123972,10000,1.401,0.0049,80.8554
+harrier-270m,microsoft/harrier-oss-v1-270m,0.268,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,77.7517,66.85,74.2912,88.54,97.38,123972,10000,1.361,0.0034,77.7608
+jina-v5-small,jinaai/jina-embeddings-v5-text-small,0.596,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,83.8533,74.14,80.9577,93.09,98.83,123972,10000,1.375,0.0049,83.9338
+me5-large,intfloat/multilingual-e5-large,0.56,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,85.0319,75.54,82.0933,94.11,99.26,123972,10000,1.295,0.0034,85.0212
 mistral-embed-1b,mistralai/Mistral-Multimodal-Embed-1B,1.24,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,55.4827,42.94,51.4018,68.6,82.47,123972,10000,1.484,0.0059,55.5311
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,1.14,2,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16-gpu,2048,dense,False,74.9288,65.17,71.7654,84.79,94.41,123972,10000,1.464,0.0059,74.9269
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,1.14,2,webfaq-vie,WebFAQRetrieval,vi-native,512,fp16,bf16-gpu,2048,dense,False,74.9675,65.22,71.7804,84.85,94.41,123972,10000,1.464,0.0059,74.9511
@@ -558,6 +577,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,xquad-vi,XQuADRetrieval,vi-
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16-gpu,512,dense,True,94.6285,89.7631,93.3859,98.5618,99.9154,240,1182,1.277,0.0125,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,94.0161,89.0863,92.5543,98.2234,99.9154,240,1182,1.277,0.0125,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,90.4985,82.9949,88.3062,97.0389,99.7462,240,1182,1.277,0.0125,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,92.2185,85.4484,90.2228,98.2234,99.8308,240,1182,1.336,0.0208,92.2014
 gemini-embedding-001,google/gemini-embedding-001,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,97.684,94.7547,97.0001,99.6616,100.0,240,1182,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,97.6561,94.6701,96.939,99.7462,100.0,240,1182,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,97.6129,94.5008,96.9029,99.6616,100.0,240,1182,,,
@@ -607,6 +627,7 @@ text-embedding-3-small,OpenAI,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-
 voyage-4-lite,mongodb/voyage-4-lite,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,1024,dense,False,96.6101,92.7242,95.587,99.6616,100.0,240,1182,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,512,dense,True,96.4167,92.3858,95.3608,99.577,100.0,240,1182,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32-cpu,256,dense,True,94.904,89.7631,93.4908,99.154,99.9154,240,1182,,,
+aiteamvn-vn,AITeamVN/Vietnamese_Embedding,0.568,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,84.2579,73.731,80.4832,93.7817,97.7792,61425,818,1.149,0.168,83.6692
 bge-m3,BAAI/bge-m3,0.568,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,fp16,bf16-gpu,1024,all,False,74.7249,59.264,69.4111,90.2284,98.3503,61425,818,,,
 bge-m3,BAAI/bge-m3,0.568,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,fp16,bf16-gpu,1024,dense,False,71.5858,54.5685,65.359,89.0863,97.8426,61425,818,,,
 bge-m3,BAAI/bge-m3,0.568,1,zalo-legal,ZacLegalTextRetrieval,vi-native,512,fp16,fp16-gpu,1024,dense,False,71.6651,53.5533,65.3745,89.0863,97.8426,61425,818,,,71.2124
@@ -650,6 +671,9 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,zalo-legal,ZacLegalTextRetr
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,256,dense,True,61.4946,42.7665,54.76,81.5355,97.2716,61425,818,1.278,0.1948,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,128,dense,True,56.9824,37.5635,50.1889,78.4898,95.1777,61425,818,1.278,0.1948,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,zalo-legal,ZacLegalTextRetrieval,vi-native,2048,bf16,bf16-gpu,768,dense,False,72.2387,51.5228,66.5651,91.1802,97.7157,61425,818,1.278,0.0112,72.5267
+f2llm-v2-0.6b,codefuse-ai/F2LLM-v2-0.6B,0.596,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,71.9947,54.5685,66.2732,88.0711,96.9543,61425,818,1.315,0.2007,71.5801
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,640,dense,False,63.1272,44.1624,57.324,81.9162,94.2893,61425,818,1.315,0.2007,63.2948
+f2llm-v2-4b,codefuse-ai/F2LLM-v2-4B,4.02,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,2560,dense,False,74.5414,57.7411,69.0586,90.6091,99.1751,61425,818,1.315,0.2007,74.2741
 gemini-embedding-001,google/gemini-embedding-001,,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32-cpu,3072,dense,False,75.2541,60.533,70.045,89.7843,98.6675,61425,818,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32-cpu,1536,dense,True,75.1291,60.2792,69.8099,89.8477,98.5406,61425,818,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32-cpu,768,dense,True,74.4203,59.1371,69.0802,90.0381,98.6675,61425,818,,,
@@ -659,6 +683,8 @@ gemini-embedding-2,google/gemini-embedding-2,,2,zalo-legal,ZacLegalTextRetrieval
 granite-311m-multi-r2,ibm-granite/granite-embedding-311m-multilingual-r2,0.312,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,fp32-cpu,768,dense,False,68.7871,52.7919,63.1782,85.0888,96.8274,61425,818,,,68.4253
 granite-97m-multi-r2,ibm-granite/granite-embedding-97m-multilingual-r2,0.097,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,384,dense,False,62.7624,46.4467,57.1954,79.2513,94.0355,61425,818,1.318,0.2056,62.8132
 granite-97m-multi-r2,ibm-granite/granite-embedding-97m-multilingual-r2,0.097,2,zalo-legal,ZacLegalTextRetrieval,vi-native,2048,bf16,bf16-gpu,384,dense,False,63.0309,46.1929,57.6097,80.5203,94.6701,61425,818,1.318,0.0098,63.2543
+harrier-0.6b,microsoft/harrier-oss-v1-0.6b,0.596,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,71.9821,55.7107,67.1567,88.1345,97.0812,61425,818,1.315,0.2007,72.3635
+jina-v5-small,jinaai/jina-embeddings-v5-text-small,0.596,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,75.0792,61.0406,69.6798,89.0863,98.2868,61425,818,1.307,0.2002,74.4617
 mistral-embed-1b,mistralai/Mistral-Multimodal-Embed-1B,1.24,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,1024,dense,False,35.1948,20.0508,29.604,52.6015,83.7563,61425,818,1.331,0.2036,35.4924
 mistral-embed-1b,mistralai/Mistral-Multimodal-Embed-1B,1.24,2,zalo-legal,ZacLegalTextRetrieval,vi-native,2048,bf16,bf16-gpu,1024,dense,False,42.7011,24.2386,36.5193,63.3883,87.3096,61425,818,1.331,0.0117,42.7595
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,1.14,2,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16-gpu,2048,dense,False,70.5358,53.5533,64.6258,88.0711,96.8274,61425,818,1.321,0.2036,70.2737
@@ -731,6 +757,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,arguana-vn,ArguAna-VN,vi-tr
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16-gpu,512,dense,True,54.1306,29.112,45.8643,82.7799,97.529,8674,1295,1.193,0.0558,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16-gpu,256,dense,True,52.738,28.7259,44.8047,80.3089,96.3707,8674,1295,1.193,0.0558,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16-gpu,128,dense,True,48.3901,24.7876,40.8264,75.0579,94.4402,8674,1295,1.193,0.0558,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16-gpu,640,dense,False,48.4599,25.5598,40.5533,75.444,96.834,8674,1295,1.229,0.0627,48.8841
 gemini-embedding-001,google/gemini-embedding-001,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,3072,dense,False,67.5453,44.8649,59.9243,91.5058,98.6873,8674,1295,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,1536,dense,True,67.3883,44.7104,59.724,91.5058,98.61,8674,1295,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,768,dense,True,67.3843,44.8649,59.8082,91.1969,98.6873,8674,1295,,,
@@ -780,6 +807,7 @@ text-embedding-3-small,OpenAI,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp3
 voyage-4-lite,mongodb/voyage-4-lite,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,1024,dense,False,56.8341,31.8919,48.0594,84.7104,98.0695,8674,1295,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,512,dense,True,55.8794,31.6602,47.3127,83.166,97.9151,8674,1295,,,
 voyage-4-lite,mongodb/voyage-4-lite,,2,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32-cpu,256,dense,True,52.629,28.3398,43.8407,80.7722,97.3745,8674,1295,,,
+aiteamvn-vn,AITeamVN/Vietnamese_Embedding,0.568,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,1024,dense,False,30.2863,28.7599,36.2629,36.0006,59.407,57638,384,1.218,0.0559,30.1709
 bge-m3,BAAI/bge-m3,0.568,1,fiqa-vn,FiQA2018-VN,vi-translated,512,fp16,fp32-cpu,1024,dense,False,34.0822,32.19,41.0119,40.3788,63.4194,57638,384,,,34.0822
 bge-m3,BAAI/bge-m3,0.568,1,fiqa-vn,FiQA2018-VN,vi-translated,512,fp16,fp16-gpu,,all,False,35.6564,,43.3902,,63.6267,,,,,
 bge-m3,BAAI/bge-m3,0.568,1,fiqa-vn,FiQA2018-VN,vi-translated,512,fp16,fp16-gpu,,all(long),False,32.4609,,38.4384,,60.6314,,,,,
@@ -800,6 +828,9 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,fiqa-vn,FiQA2018-VN,vi-tran
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,512,dense,True,27.9521,25.3298,33.5345,33.7093,57.9471,57638,384,1.251,0.0612,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,256,dense,True,25.1656,22.9551,30.4011,31.4026,56.3697,57638,384,1.251,0.0612,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,128,dense,True,20.3763,18.9974,24.8192,25.3747,48.2781,57638,384,1.251,0.0612,
+f2llm-v2-0.6b,codefuse-ai/F2LLM-v2-0.6B,0.596,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,1024,dense,False,37.0723,36.1478,44.7383,43.7473,66.9857,57638,384,1.277,0.0627,36.9826
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,640,dense,False,26.9646,25.8575,33.6813,32.037,54.0527,57638,384,1.277,0.0627,26.8996
+f2llm-v2-330m,codefuse-ai/F2LLM-v2-330M,0.334,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,896,dense,False,33.9373,33.2454,41.5423,40.6995,61.8842,57638,384,1.277,0.0627,33.8771
 gemini-embedding-001,google/gemini-embedding-001,,2,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32-cpu,3072,dense,False,47.4434,44.591,54.6033,55.5962,81.0863,57638,384,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32-cpu,1536,dense,True,47.4863,44.591,54.4835,55.8601,81.1214,57638,384,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32-cpu,768,dense,True,47.2175,44.0633,54.2909,55.1682,81.0039,57638,384,,,
@@ -808,6 +839,7 @@ gemini-embedding-2,google/gemini-embedding-2,,2,fiqa-vn,FiQA2018-VN,vi-translate
 gemini-embedding-2,google/gemini-embedding-2,,2,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32-cpu,768,dense,True,47.8292,43.7995,54.4123,57.0359,82.4233,57638,384,,,
 granite-311m-multi-r2,ibm-granite/granite-embedding-311m-multilingual-r2,0.312,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,fp32-cpu,768,dense,False,31.1472,29.8153,38.3405,36.766,60.387,57638,384,,,31.1472
 granite-97m-multi-r2,ibm-granite/granite-embedding-97m-multilingual-r2,0.097,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,384,dense,False,24.8805,22.9551,28.8478,30.2848,50.0366,57638,384,1.295,0.0656,23.8155
+harrier-0.6b,microsoft/harrier-oss-v1-0.6b,0.596,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,1024,dense,False,33.359,32.7177,40.5971,38.7363,64.9928,57638,384,1.277,0.0627,33.1054
 mistral-embed-1b,mistralai/Mistral-Multimodal-Embed-1B,1.24,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,1024,dense,False,11.7557,10.5541,14.6199,14.8051,30.5854,57638,384,1.336,0.0709,11.6282
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,1.14,2,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16-gpu,2048,dense,False,33.0307,32.7177,40.0868,39.0552,64.021,57638,384,1.329,0.0709,32.8504
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,1.14,2,fiqa-vn,FiQA2018-VN,vi-translated,512,fp16,bf16-gpu,2048,dense,False,33.0253,32.19,40.3036,39.1451,63.955,57638,384,1.329,0.0709,32.7554
@@ -865,6 +897,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,nfcorpus-vn,NFCorpus-VN,vi-
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16-gpu,512,dense,True,34.0917,39.759,49.5829,17.3918,31.5518,3618,166,1.315,0.3563,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16-gpu,256,dense,True,32.8893,40.3614,49.8365,15.7762,29.6548,3618,166,1.315,0.3563,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16-gpu,128,dense,True,30.5391,40.3614,48.2109,14.2596,26.8144,3618,166,1.315,0.3563,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16-gpu,640,dense,False,26.0294,33.1325,41.6129,12.2858,24.2874,3618,166,1.386,0.4129,26.0185
 gemini-embedding-001,google/gemini-embedding-001,,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32-cpu,3072,dense,False,40.0989,48.1928,58.2662,19.108,36.5822,3618,166,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32-cpu,1536,dense,True,40.0734,47.5904,57.7608,19.1865,36.8534,3618,166,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32-cpu,768,dense,True,40.107,45.7831,57.19,19.6086,37.0536,3618,166,,,
@@ -931,6 +964,7 @@ embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,scifact-vn,SciFact-VN,vi-tr
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16-gpu,512,dense,True,69.1702,56.7164,65.2138,84.2786,96.0199,5183,134,1.271,0.2149,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16-gpu,256,dense,True,67.1846,53.7313,63.3016,82.0398,95.5224,5183,134,1.271,0.2149,
 embeddinggemma-300m,google/embeddinggemma-300m,0.3,2,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16-gpu,128,dense,True,65.0098,52.9851,62.6466,78.4328,93.6567,5183,134,1.271,0.2149,
+f2llm-v2-160m,codefuse-ai/F2LLM-v2-160M,0.159,2,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16-gpu,640,dense,False,56.972,44.0299,53.7701,71.7413,92.2886,5183,134,1.341,0.2623,57.2252
 gemini-embedding-001,google/gemini-embedding-001,,2,scifact-vn,SciFact-VN,vi-translated,512,api,fp32-cpu,3072,dense,False,84.3215,73.1343,81.704,94.1542,99.2537,5183,134,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,scifact-vn,SciFact-VN,vi-translated,512,api,fp32-cpu,1536,dense,True,84.7351,73.1343,81.8408,94.9005,99.2537,5183,134,,,
 gemini-embedding-001,google/gemini-embedding-001,,2,scifact-vn,SciFact-VN,vi-translated,512,api,fp32-cpu,768,dense,True,85.0541,73.8806,82.2169,95.6468,99.2537,5183,134,,,
