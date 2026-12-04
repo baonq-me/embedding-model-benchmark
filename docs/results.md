@@ -13,7 +13,7 @@ One row per **model × dataset × configuration**.
 | `dataset`, `mteb_task`, `dataset_group` | short name, mteb task name, `vi-native` / `vi-translated` / `en` |
 | `max_len` | input window in tokens (512 = default runs; 2048 = long-window runs; 128/256/384 for models whose own limit is lower) |
 | `precision` | bf16 (run 2), fp16 / fp32 (run 1), `api` (API models): precision of the encoder |
-| `ranking` | how the top-100 was ranked. `fp32-cpu`: exact search in fp32 over the stored embeddings (API models, Qwen3-Embedding-8B, chunk-merged sets, and run-1 embeddings re-ranked; those rows have `run` = 1). `bf16-gpu`: ranked in bf16 in the encoding pass; scores carry about ±0.5 nDCG@10 tie noise. `fp16-gpu`: run-1 rows that were not re-ranked (fp16 on the GPU). See [methodology.md](methodology.md#ranking-precision) |
+| `ranking` | how the top-100 was ranked. `fp32-cpu`: exact search in fp32 over the stored embeddings (API models, Qwen3-Embedding-8B, Nemotron-3.5, granite-311m, chunk-merged sets, and run-1 embeddings re-ranked; those rows have `run` = 1). `bf16-gpu`: ranked in bf16 in the encoding pass; scores carry about ±0.5 nDCG@10 tie noise. `fp16-gpu`: run-1 rows that were not re-ranked (fp16 on the GPU). See [methodology.md](methodology.md#ranking-precision) |
 | `dim` | embedding dimensions used for search |
 | `mode` | `dense` for all models. BGE-M3 also has `sparse`, `multivector`, `dense+sparse` (1, 0.3, 0), `all` (1, 0.3, 1), `dense+sparse(long)`, `all(long)` and `grid …` weight-sweep rows (run 1, Zalo Legal) |
 | `matryoshka_truncated` | true for rows where the embedding was cut to `dim` and re-normalised |
@@ -33,6 +33,7 @@ One JSON object per query: `{"qid": "...", "top10": [["doc_id", score], ...]}`, 
 ## `results/speed/`
 
 - `speed_benchmark.csv`: **the main speed table.** Every open model measured one at a time on the same single GPU with nothing else running on it. Same workload for all: 2,048 Zalo Legal documents + 818 Zalo Legal queries, each model with its benchmark settings (prompt format, 512-token window, batch size, bf16; BGE-M3 fp16). `peak_vram_gib` = peak memory allocated by PyTorch while encoding documents (weights + activations); `weights_vram_gib` = memory after loading. `bge-m3-all` = dense + sparse + ColBERT heads in one pass.
+- `speed_nemotron35.csv`: the same workload and method for Nemotron-3.5 (BF16 and emulated NVFP4), granite-311m and three reference models, measured on one other GPU. Compare rows within this file only. `nvfp4-emulated` speed is software emulation, not native FP4 speed; for Nemotron-3.5 the `batch` column is a token budget per length-sorted batch.
 - `throughput_vietnamese.csv`: encode speed on 2,000 real Vietnamese documents (mixed sets), one job per GPU, bf16.
 - `sweep_run1.csv`: run-1 sweep over sequence length × batch size (docs/s, tokens/s, peak memory, OOM).
 - `latency_run1.csv`: run-1 single-query latency (p50/p95/p99 ms over 1,000 real queries).
