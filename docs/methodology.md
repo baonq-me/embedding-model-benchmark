@@ -43,7 +43,7 @@ Dense and sparse each retrieve a top-100. Their union is re-scored with `s = w_d
 ## 5. Checks before a model is scored
 
 - **Smoke test**: 6 sanity pairs (3 English + 3 Vietnamese) must rank correctly with no NaN; Qwen-family models must use left padding with an EOS last token.
-- **Throughput** is measured on 2,000 real Vietnamese documents in the smoke test (one job per GPU). The full runs deliberately share GPUs, so their timings are not used for speed.
+- **Throughput and memory** (README "Speed and memory"): every open model alone on one NVIDIA GeForce RTX 4090 (24 GB), batch 32, 512-token window, bf16 weights and activations (BGE-M3: fp16), 2,048 Zalo Legal documents + 818 queries; peak memory = PyTorch's peak allocation (weights + activations). The NVFP4 checkpoints are excluded there (software emulation). The full accuracy runs deliberately share GPUs, so their timings are not used for speed.
 - **Harness sanity**: BGE-M3 dense on Zalo Legal reproduces the published MRR@10 (65.4 vs 64.4 in the BKAI paper); SciFact matches MTEB (64.1).
 
 ## 6. Caveats
