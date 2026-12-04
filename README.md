@@ -2,10 +2,8 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**32 open embedding models** scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
-Updated 2026-12-04 19:35 GMT+7 · run in progress
-
-> ⏳ Still running: aiteamvn-vn, aiteamvn-vn-v2, dvt-vn-doc-emb, dvt-vn-emb, f2llm-v2-0.6b, f2llm-v2-1.7b, f2llm-v2-330m, f2llm-v2-4b, f2llm-v2-80m, f2llm-v2-8b, harrier-0.6b, harrier-270m, jina-v3, jina-v4, jina-v5-nano, jina-v5-small, me5-large, me5-small, vintern-emb-1b. Charts and table update automatically when they finish.
+**51 open embedding models** scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+Updated 2026-12-05 05:01 GMT+7 · complete
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
 
@@ -29,32 +27,51 @@ Updated 2026-12-04 19:35 GMT+7 · run in progress
 | 4 | [gemini-embedding-2](https://openrouter.ai/google/gemini-embedding-2) | **75.9** | 66.0 | 72.9 | 80.2 | 59.2 | API | API |
 | 5 | [openembed-9b](https://huggingface.co/UCSC-VLAA/OpenEmbed-9B) † | **73.4** | 62.1 | 70.1 | 74.5 | 51.4 | 19.6 | bf16 |
 | 6 | [gemini-embedding-001](https://openrouter.ai/google/gemini-embedding-001) | **72.8** | 62.3 | 69.6 | 75.3 | 59.9 | API | API |
-| 7 | [bge-m3-all](https://huggingface.co/BAAI/bge-m3) ¹ † | **72.5** | 61.3 | 69.0 | 74.7 | 45.2 | 2.1 | fp16 |
-| 8 | [openembed-4b](https://huggingface.co/UCSC-VLAA/OpenEmbed-4B) † | **72.1** | 60.4 | 68.6 | 73.0 | 50.4 | 12.2 | bf16 |
-| 9 | [octen-8b](https://huggingface.co/Octen/Octen-Embedding-8B) † | **71.2** | 60.2 | 67.8 | 73.8 | 56.8 | 15.9 | bf16 |
-| 10 | [qwen3-8b](https://huggingface.co/Qwen/Qwen3-Embedding-8B) | **70.7** | 59.5 | 67.3 | 75.1 | 54.2 | 15.9 | bf16 |
-| 11 | [octen-4b](https://huggingface.co/Octen/Octen-Embedding-4B) † | **70.1** | 58.9 | 66.8 | 73.6 | 54.2 | 8.8 | bf16 |
-| 12 | [pplx-embed-v1-0.6b](https://openrouter.ai/perplexity/pplx-embed-v1-0.6b) | **70.0** | 58.7 | 66.5 | 70.1 | 47.5 | API | API |
-| 13 | [openembed-2b](https://huggingface.co/UCSC-VLAA/OpenEmbed-2B) † | **69.7** | 57.8 | 66.2 | 71.8 | 47.3 | 6.2 | bf16 |
-| 14 | [bge-m3](https://huggingface.co/BAAI/bge-m3) ¹ † | **69.3** | 57.6 | 65.6 | 71.6 | 44.4 | 1.4 | fp16 |
-| 15 | [voyage-4-lite](https://openrouter.ai/mongodb/voyage-4-lite) | **69.1** | 57.5 | 65.6 | 68.2 | 50.8 | API | API |
-| 16 | [qwen3-4b](https://huggingface.co/Qwen/Qwen3-Embedding-4B) ¹ † | **68.3** | 57.2 | 65.0 | 76.5 | 52.8 | 8.8 | bf16 |
-| 17 | [skill-venus-0.6b](https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B) † | **68.2** | 56.3 | 64.5 | 70.5 | 44.8 | 1.6 | bf16 |
-| 18 | [nemotron35-1b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) | **68.1** | 56.2 | 64.2 | 70.7 | 45.1 | 3.0 | bf16 |
-| 19 | [nemotron3-1b](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) † | **68.1** | 56.1 | 64.3 | 70.5 | 45.1 | 3.0 | bf16 |
-| 20 | [nemotron35-1b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) | **67.9** | 56.0 | 64.2 | 70.6 | 45.0 | — | NVFP4 W4A4, emulated |
-| 21 | [granite-311m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | **67.1** | 55.9 | 63.6 | 68.8 | 43.0 | 1.0 | bf16 |
-| 22 | [embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m) † | **66.8** | 54.1 | 63.1 | 67.9 | 47.1 | 0.8 | bf16 |
-| 23 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 3.5 | bf16 |
-| 24 | [text-embedding-3-large](https://platform.openai.com/docs/guides/embeddings) | **66.5** | 53.7 | 62.6 | 65.3 | 46.4 | API | API |
-| 25 | [octen-0.6b](https://huggingface.co/Octen/Octen-Embedding-0.6B) † | **65.1** | 53.4 | 61.5 | 66.3 | 48.0 | 1.6 | bf16 |
-| 26 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) ¹ † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
-| 27 | [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) † | **62.9** | 51.3 | 59.3 | 67.1 | 46.9 | 1.6 | bf16 |
-| 28 | [f2llm-v2-160m](https://huggingface.co/codefuse-ai/F2LLM-v2-160M) † | **62.6** | 50.7 | 59.1 | 63.1 | 39.6 | — | — |
-| 29 | [granite-97m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) † | **61.9** | 50.4 | 58.3 | 62.8 | 37.7 | 0.5 | bf16 |
-| 30 | [text-embedding-3-small](https://platform.openai.com/docs/guides/embeddings) | **58.4** | 46.2 | 54.4 | 56.5 | 35.8 | API | API |
-| 31 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
-| 32 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
+| 7 | [f2llm-v2-8b](https://huggingface.co/codefuse-ai/F2LLM-v2-8B) † | **72.7** | 61.8 | 69.4 | 74.5 | 52.0 | 15.9 | bf16 |
+| 8 | [bge-m3-all](https://huggingface.co/BAAI/bge-m3) ¹ † | **72.5** | 61.3 | 69.0 | 74.7 | 45.2 | 2.1 | fp16 |
+| 9 | [openembed-4b](https://huggingface.co/UCSC-VLAA/OpenEmbed-4B) † | **72.1** | 60.4 | 68.6 | 73.0 | 50.4 | 12.2 | bf16 |
+| 10 | [f2llm-v2-4b](https://huggingface.co/codefuse-ai/F2LLM-v2-4B) † | **72.1** | 61.2 | 68.8 | 74.5 | 52.5 | 8.8 | bf16 |
+| 11 | [octen-8b](https://huggingface.co/Octen/Octen-Embedding-8B) † | **71.2** | 60.2 | 67.8 | 73.8 | 56.8 | 15.9 | bf16 |
+| 12 | [f2llm-v2-1.7b](https://huggingface.co/codefuse-ai/F2LLM-v2-1.7B) † | **71.0** | 59.8 | 67.6 | 72.8 | 50.0 | 4.1 | bf16 |
+| 13 | [jina-v5-small](https://huggingface.co/jinaai/jina-embeddings-v5-text-small) † | **71.0** | 60.0 | 67.5 | 75.1 | 50.6 | 3.5 | bf16 |
+| 14 | [aiteamvn-vn-v2](https://huggingface.co/AITeamVN/Vietnamese_Embedding_v2) † | **70.9** | 60.9 | 67.7 | 84.8 | 39.9 | 1.4 | bf16 |
+| 15 | [qwen3-8b](https://huggingface.co/Qwen/Qwen3-Embedding-8B) | **70.7** | 59.5 | 67.3 | 75.1 | 54.2 | 15.9 | bf16 |
+| 16 | [aiteamvn-vn](https://huggingface.co/AITeamVN/Vietnamese_Embedding) † | **70.6** | 60.3 | 67.4 | 84.3 | 40.6 | 1.4 | bf16 |
+| 17 | [vintern-emb-1b](https://huggingface.co/5CD-AI/Vintern-Embedding-1B) † | **70.2** | 59.4 | 66.8 | 68.1 | 40.6 | 3.5 | bf16 |
+| 18 | [octen-4b](https://huggingface.co/Octen/Octen-Embedding-4B) † | **70.1** | 58.9 | 66.8 | 73.6 | 54.2 | 8.8 | bf16 |
+| 19 | [pplx-embed-v1-0.6b](https://openrouter.ai/perplexity/pplx-embed-v1-0.6b) | **70.0** | 58.7 | 66.5 | 70.1 | 47.5 | API | API |
+| 20 | [openembed-2b](https://huggingface.co/UCSC-VLAA/OpenEmbed-2B) † | **69.7** | 57.8 | 66.2 | 71.8 | 47.3 | 6.2 | bf16 |
+| 21 | [jina-v5-nano](https://huggingface.co/jinaai/jina-embeddings-v5-text-nano) † | **69.6** | 58.3 | 66.0 | 73.7 | 49.6 | 1.9 | bf16 |
+| 22 | [f2llm-v2-0.6b](https://huggingface.co/codefuse-ai/F2LLM-v2-0.6B) † | **69.4** | 58.0 | 66.0 | 72.0 | 47.5 | 1.6 | bf16 |
+| 23 | [bge-m3](https://huggingface.co/BAAI/bge-m3) ¹ † | **69.3** | 57.6 | 65.6 | 71.6 | 44.4 | 1.4 | fp16 |
+| 24 | [voyage-4-lite](https://openrouter.ai/mongodb/voyage-4-lite) | **69.1** | 57.5 | 65.6 | 68.2 | 50.8 | API | API |
+| 25 | [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) † | **68.9** | 57.1 | 65.5 | 66.5 | 43.8 | 1.4 | bf16 |
+| 26 | [harrier-0.6b](https://huggingface.co/microsoft/harrier-oss-v1-0.6b) † | **68.9** | 57.1 | 65.5 | 72.0 | 49.3 | 1.6 | bf16 |
+| 27 | [qwen3-4b](https://huggingface.co/Qwen/Qwen3-Embedding-4B) ¹ † | **68.3** | 57.2 | 65.0 | 76.5 | 52.8 | 8.8 | bf16 |
+| 28 | [skill-venus-0.6b](https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B) † | **68.2** | 56.3 | 64.5 | 70.5 | 44.8 | 1.6 | bf16 |
+| 29 | [nemotron35-1b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) | **68.1** | 56.2 | 64.2 | 70.7 | 45.1 | 3.0 | bf16 |
+| 30 | [nemotron3-1b](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) † | **68.1** | 56.1 | 64.3 | 70.5 | 45.1 | 3.0 | bf16 |
+| 31 | [nemotron35-1b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-NVFP4) | **67.9** | 56.0 | 64.2 | 70.6 | 45.0 | — | NVFP4 W4A4, emulated |
+| 32 | [jina-v4](https://huggingface.co/jinaai/jina-embeddings-v4) † | **67.8** | 55.8 | 64.1 | 69.3 | 48.9 | 14.3 | bf16 |
+| 33 | [jina-v3](https://huggingface.co/jinaai/jina-embeddings-v3) † | **67.5** | 55.7 | 63.9 | 68.0 | 43.6 | 2.1 | bf16 |
+| 34 | [f2llm-v2-330m](https://huggingface.co/codefuse-ai/F2LLM-v2-330M) † | **67.2** | 56.0 | 63.6 | 68.3 | 44.6 | 1.1 | bf16 |
+| 35 | [granite-311m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | **67.1** | 55.9 | 63.6 | 68.8 | 43.0 | 1.0 | bf16 |
+| 36 | [embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m) † | **66.8** | 54.1 | 63.1 | 67.9 | 47.1 | 0.8 | bf16 |
+| 37 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 3.5 | bf16 |
+| 38 | [text-embedding-3-large](https://platform.openai.com/docs/guides/embeddings) | **66.5** | 53.7 | 62.6 | 65.3 | 46.4 | API | API |
+| 39 | [octen-0.6b](https://huggingface.co/Octen/Octen-Embedding-0.6B) † | **65.1** | 53.4 | 61.5 | 66.3 | 48.0 | 1.6 | bf16 |
+| 40 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) ¹ † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
+| 41 | [harrier-270m](https://huggingface.co/microsoft/harrier-oss-v1-270m) † | **64.6** | 52.7 | 60.9 | 64.4 | 45.2 | 0.8 | bf16 |
+| 42 | [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) † | **63.8** | 52.2 | 60.5 | 60.8 | 37.3 | 0.4 | bf16 |
+| 43 | [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) † | **62.9** | 51.3 | 59.3 | 67.1 | 46.9 | 1.6 | bf16 |
+| 44 | [f2llm-v2-160m](https://huggingface.co/codefuse-ai/F2LLM-v2-160M) † | **62.6** | 50.7 | 59.1 | 63.1 | 39.6 | 0.7 | bf16 |
+| 45 | [dvt-vn-doc-emb](https://huggingface.co/dangvantuan/vietnamese-document-embedding) † | **62.1** | 49.8 | 58.2 | 64.9 | 44.8 | 1.1 | bf16 |
+| 46 | [granite-97m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) † | **61.9** | 50.4 | 58.3 | 62.8 | 37.7 | 0.5 | bf16 |
+| 47 | [f2llm-v2-80m](https://huggingface.co/codefuse-ai/F2LLM-v2-80M) † | **59.7** | 47.8 | 56.1 | 60.4 | 37.5 | 0.5 | bf16 |
+| 48 | [text-embedding-3-small](https://platform.openai.com/docs/guides/embeddings) | **58.4** | 46.2 | 54.4 | 56.5 | 35.8 | API | API |
+| 49 | [dvt-vn-emb](https://huggingface.co/dangvantuan/vietnamese-embedding) † | **47.4** | 35.5 | 43.4 | 48.2 | 25.0 | 0.4 | bf16 |
+| 50 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
+| 51 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
 
 Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). Translated-4 = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
 
@@ -89,25 +106,45 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | Model | Native-4 nDCG@10 | Docs/s | Doc tokens/s | Queries/s | Peak memory (GiB) | Weights (GiB) | Precision |
 |---|---:|---:|---:|---:|---:|---:|---|
 | para-multi-minilm-l12 | 39.4 | 1,433 | 164,683 | 3,730 | 0.3 | 0.2 | bf16 |
+| me5-small | 63.8 | 1,333 | 353,258 | 3,671 | 0.4 | 0.2 | bf16 |
 | granite-97m-multi-r2 | 61.9 | 1,127 | 321,538 | 3,908 | 0.5 | 0.2 | bf16 |
+| f2llm-v2-80m | 59.7 | 768 | 218,339 | 3,262 | 0.5 | 0.1 | bf16 |
+| f2llm-v2-160m | 62.6 | 658 | 187,017 | 3,109 | 0.7 | 0.3 | bf16 |
+| dvt-vn-emb | 47.4 | 631 | 120,591 | 455 | 0.4 | 0.3 | bf16 |
 | granite-311m-multi-r2 | 67.1 | 601 | 167,246 | 2,531 | 1.0 | 0.6 | bf16 |
+| harrier-270m | 64.6 | 567 | 158,159 | 1,609 | 0.8 | 0.5 | bf16 |
+| dvt-vn-doc-emb | 62.1 | 567 | 149,203 | 3,521 | 1.1 | 0.6 | bf16 |
 | bge-m3 | 69.3 | 504 | 132,849 | 3,056 | 1.4 | 1.1 | fp16 |
+| aiteamvn-vn-v2 | 70.9 | 504 | 132,596 | 2,843 | 1.4 | 1.1 | bf16 |
+| aiteamvn-vn | 70.6 | 502 | 132,184 | 2,947 | 1.4 | 1.1 | bf16 |
+| me5-large | 68.9 | 499 | 132,143 | 2,867 | 1.4 | 1.0 | bf16 |
 | bge-m3-all | 72.5 | 468 | 123,324 | 2,794 | 2.1 | 1.1 | fp16 |
 | embeddinggemma-300m | 66.8 | 455 | 128,798 | 1,075 | 0.8 | 0.6 | bf16 |
+| f2llm-v2-330m | 67.2 | 359 | 102,016 | 2,031 | 1.1 | 0.6 | bf16 |
 | embeddinggemma-2 | 65.1 | 356 | 100,613 | 1,026 | 2.4 | 0.5 | bf16 |
+| jina-v3 | 67.5 | 233 | 61,435 | 692 | 2.1 | 1.1 | bf16 |
+| jina-v5-nano | 69.6 | 233 | 63,505 | 1,167 | 1.9 | 0.9 | bf16 |
 | mistral-embed-1b | 39.9 | 231 | 66,057 | 2,199 | 2.9 | 2.3 | bf16 |
 | skill-venus-0.6b | 68.2 | 200 | 56,970 | 1,291 | 1.6 | 1.1 | bf16 |
+| harrier-0.6b | 68.9 | 200 | 56,878 | 1,289 | 1.6 | 1.1 | bf16 |
+| f2llm-v2-0.6b | 69.4 | 200 | 56,855 | 1,279 | 1.6 | 1.1 | bf16 |
 | qwen3-0.6b | 62.9 | 200 | 56,850 | 1,185 | 1.6 | 1.1 | bf16 |
 | octen-0.6b | 65.1 | 200 | 56,458 | 1,245 | 1.6 | 1.1 | bf16 |
 | nemotron35-1b | 68.1 | 186 | 53,231 | 1,921 | 3.0 | 2.1 | bf16 |
+| vintern-emb-1b | 70.2 | 181 | 51,228 | 1,337 | 3.5 | 1.7 | bf16 |
 | nemotron3-1b | 68.1 | 165 | 47,234 | 1,592 | 3.0 | 2.1 | bf16 |
+| jina-v5-small | 71.0 | 139 | 39,304 | 491 | 3.5 | 1.3 | bf16 |
+| f2llm-v2-1.7b | 71.0 | 100 | 28,486 | 733 | 4.1 | 3.2 | bf16 |
 | openembed-0.8b | 66.6 | 88 | 24,111 | 645 | 3.5 | 1.6 | bf16 |
 | openembed-2b | 69.7 | 63 | 17,312 | 485 | 6.2 | 4.1 | bf16 |
+| jina-v4 | 67.8 | 46 | 0 | 426 | 14.3 | 7.3 | bf16 |
 | octen-4b | 70.1 | 44 | 12,531 | 319 | 8.8 | 7.5 | bf16 |
 | qwen3-4b | 68.3 | 44 | 12,544 | 319 | 8.8 | 7.5 | bf16 |
+| f2llm-v2-4b | 72.1 | 44 | 12,483 | 316 | 8.8 | 7.5 | bf16 |
 | nemotron35-8b | 76.9 | 29 | 8,356 | 315 | 16.8 | 14.8 | bf16 |
 | octen-8b | 71.2 | 27 | 7,548 | 186 | 15.9 | 14.1 | bf16 |
 | qwen3-8b | 70.7 | 27 | 7,553 | 187 | 15.9 | 14.1 | bf16 |
+| f2llm-v2-8b | 72.7 | 26 | 7,524 | 185 | 15.9 | 14.1 | bf16 |
 | nemotron3-8b | 76.9 | 26 | 7,485 | 254 | 16.8 | 14.8 | bf16 |
 | openembed-4b | 72.1 | 26 | 7,058 | 199 | 12.2 | 8.5 | bf16 |
 | openembed-9b | 73.4 | 19 | 5,102 | 146 | 19.6 | 15.6 | bf16 |
