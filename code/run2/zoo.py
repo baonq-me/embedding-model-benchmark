@@ -82,6 +82,18 @@ MODELS = {
     "me5-small": ("intfloat/multilingual-e5-small", "e5", 512, 512),
     "me5-large": ("intfloat/multilingual-e5-large", "e5", 512, 128),
 }
+def _jina4_text_only(mod):
+    """jina-v4's custom_st.tokenize treats any string starting with "http" as an image URL (downloads it) and any string
+    that is an existing file path as an image. Corpus documents can start with a URL, so route every input through the
+    model's own text path (processor.process_texts), which is what it does for ordinary text anyway."""
+    def tokenize(texts, padding=True):
+        f = mod.processor.process_texts(list(texts), max_length=mod.max_seq_length)
+        enc = {f"text_{k}": v for k, v in f.items()}
+        enc["text_indices"] = list(range(len(texts)))
+        return enc
+    mod.tokenize = tokenize
+
+
 TF4_KINDS = ("jina3", "jina4", "jina5", "vintern")  # + dvt-vn-doc-emb: run in a separate venv with an older transformers (see docs/methodology.md)
 JINA_TASK = {"jina3": (("retrieval.query", "retrieval.query"), ("retrieval.passage", "retrieval.passage")),
              "jina4": (("retrieval", "query"), ("retrieval", "passage")),
@@ -123,6 +135,8 @@ class Enc:
             self.m = SentenceTransformer(self.hf, device="cuda", model_kwargs={**mk, "attn_implementation": "sdpa"})
         elif self.kind in ("jina3", "jina4", "jina5"):
             self.m = SentenceTransformer(self.hf, device="cuda", trust_remote_code=True, model_kwargs={"torch_dtype": mk["dtype"]})
+            if self.kind == "jina4":
+                _jina4_text_only(self.m[0])
         elif self.kind == "vintern":
             import vintern
             self.m = vintern.Vintern(self.hf, max_len=self.max_len, bs=self.bs)
