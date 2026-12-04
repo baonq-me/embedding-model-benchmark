@@ -10,7 +10,6 @@ skill-venus-0.6b,inclusionAI/Skill-Venus-Embedding-0.6B,dense,bf16,32,512,2048,8
 openembed-0.8b,UCSC-VLAA/OpenEmbed-0.8B,dense,bf16,32,512,2048,818,88.27,24110.8,645.13,3.47,1.59,3.45,2.15.0+cu132
 nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,dense,bf16,32,512,2048,818,165.06,47234.2,1592.17,3.01,2.13,1.38,2.15.0+cu132
 nemotron35-1b,nvidia/Nemotron-3.5-Embed-1B-BF16,dense,bf16,32,512,2048,818,186.02,53230.9,1920.53,3.01,2.13,1.48,2.15.0+cu132
-nemotron35-1b-nvfp4,nvidia/Nemotron-3.5-Embed-1B-NVFP4,dense,"NVFP4 W4A4, emulated",32,512,2048,818,80.15,22936.1,430.37,4.19,2.8,4.25,2.15.0+cu132
 mistral-embed-1b,mistralai/Mistral-Multimodal-Embed-1B,dense,bf16,32,512,2048,818,230.84,66056.7,2199.28,2.91,2.31,1.54,2.15.0+cu132
 openembed-2b,UCSC-VLAA/OpenEmbed-2B,dense,bf16,32,512,2048,818,63.38,17311.7,485.05,6.16,4.12,5.1,2.15.0+cu132
 qwen3-4b,Qwen/Qwen3-Embedding-4B,dense,bf16,32,512,2048,818,44.11,12544.2,319.39,8.78,7.49,6.91,2.15.0+cu132
@@ -20,7 +19,6 @@ qwen3-8b,Qwen/Qwen3-Embedding-8B,dense,bf16,32,512,2048,818,26.56,7552.9,186.93,
 octen-8b,Octen/Octen-Embedding-8B,dense,bf16,32,512,2048,818,26.69,7547.7,186.14,15.85,14.1,13.77,2.15.0+cu132
 nemotron3-8b,nvidia/Nemotron-3-Embed-8B-BF16,dense,bf16,32,512,2048,818,26.16,7484.9,254.04,16.76,14.81,2.68,2.15.0+cu132
 nemotron35-8b,nvidia/Nemotron-3.5-Embed-8B-BF16,dense,bf16,32,512,2048,818,29.2,8356.0,314.73,16.76,14.81,2.53,2.15.0+cu132
-nemotron35-8b-nvfp4,nvidia/Nemotron-3.5-Embed-8B-NVFP4,dense,"NVFP4 W4A4, emulated",32,512,2048,818,15.91,4553.4,136.17,19.51,14.81,9.28,2.15.0+cu132
 openembed-9b,UCSC-VLAA/OpenEmbed-9B,dense,bf16,32,512,2048,818,18.68,5101.5,145.53,19.57,15.63,14.15,2.15.0+cu132
 bge-m3,BAAI/bge-m3,dense,fp16,32,512,2048,818,504.49,132849.4,3055.59,1.44,1.06,2.98,2.15.0+cu132
 bge-m3-all,BAAI/bge-m3,all,fp16,32,512,2048,818,468.32,123324.0,2794.13,2.14,1.06,2.98,2.15.0+cu132
