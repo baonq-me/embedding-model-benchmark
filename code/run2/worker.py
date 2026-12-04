@@ -191,14 +191,16 @@ def run_job(enc, j):
             "n_docs": len(corpus), "n_queries": len(queries), "enc_docs_s": td, "enc_q_s": tq, "docs_per_s": len(corpus) / td,
             "peak_vram_gib": vram, "gpu": WID, **lstats}
     results = []
-    if enc.kind == "multivec":
-        variants = [(128, norm_slice(Qe, 128), norm_slice(De, 128))]
+    if enc.kind in ("multivec", "vintern"):
+        variants = [(128, norm_slice(Qe, 128), norm_slice(De, 128))] if enc.kind == "multivec" else [(Qe[0].shape[1], Qe, De)]
         if j.get("dim512"):
             variants.append((512, Qe, De))
         for dim, Qv, Dv in variants:
             t = time.time(); S, I = maxsim_topk(Qv, Dv); ts = time.time() - t
-            run = to_run(S, I, qids, dids)
-            results.append({**base, "dim": dim, "score_s": ts, **evaluate(qrels, run)})
+            r_ = to_run(S, I, qids, dids)
+            if dim == variants[0][0]:
+                run = r_  # main variant: its top-10 is saved below
+            results.append({**base, "dim": dim, "score_s": ts, **evaluate(qrels, r_)})
             torch.cuda.empty_cache()
     else:
         nan = int(np.isnan(De).any(1).sum() + np.isnan(Qe).any(1).sum())
@@ -214,7 +216,7 @@ def run_job(enc, j):
                     S2, I2 = dense_topk(nq, nd)
                     results.append({**base, "dim": d, "mrl": True, **evaluate(qrels, to_run(S2, I2, qids, dids))})
     # save top-10 run of the main variant for later analysis
-    top10 = {q: dict(sorted(v.items(), key=lambda x: -x[1])[:10]) for q, v in run.items()} if enc.kind != "multivec" else None
+    top10 = {q: dict(sorted(v.items(), key=lambda x: -x[1])[:10]) for q, v in run.items()} if (enc.kind != "multivec" or enc.key.startswith("vintern")) else None
     (R / "runs" / j["model"]).mkdir(exist_ok=True)
     if top10 is not None:
         with gzip.open(R / "runs" / j["model"] / (task.replace(":", "_") + ".json.gz"), "wt") as f:

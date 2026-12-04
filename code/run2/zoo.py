@@ -1,7 +1,10 @@
 """Model recipes for the GPU run (bf16; each model's own input format; max_len = min(model default, 512))."""
 import os
 import numpy as np, torch
-from sentence_transformers import SentenceTransformer
+try:
+    from sentence_transformers import SentenceTransformer
+except Exception:  # the transformers-4.48 venv (Vintern only) has no compatible sentence-transformers
+    SentenceTransformer = None
 
 BF16 = torch.bfloat16
 QWEN_INST = {
@@ -57,7 +60,37 @@ MODELS = {
     "nemotron35-8b-nvfp4": ("nvidia/Nemotron-3.5-Embed-8B-NVFP4", "nemo35_fp4", 512, 16),  # W4A4 emulated (n35.EmuLinear)
     "nemotron35-1b-nvfp4": ("nvidia/Nemotron-3.5-Embed-1B-NVFP4", "nemo35_fp4", 512, 32),
     "granite-311m-multi-r2": ("ibm-granite/granite-embedding-311m-multilingual-r2", "plain", 512, 256),  # CLS pooling, no prompts (ST config)
+    # 2026-12 batch of 19 (<server-b>). "inst" = "Instruct: <task>\nQuery: " + last-token pooling (format from each ST config)
+    "harrier-0.6b": ("microsoft/harrier-oss-v1-0.6b", "inst", 512, 128),
+    "harrier-270m": ("microsoft/harrier-oss-v1-270m", "inst", 512, 256),
+    "f2llm-v2-80m": ("codefuse-ai/F2LLM-v2-80M", "inst", 512, 256),
+    "f2llm-v2-160m": ("codefuse-ai/F2LLM-v2-160M", "inst", 512, 256),
+    "f2llm-v2-330m": ("codefuse-ai/F2LLM-v2-330M", "inst", 512, 256),
+    "f2llm-v2-0.6b": ("codefuse-ai/F2LLM-v2-0.6B", "inst", 512, 128),
+    "f2llm-v2-1.7b": ("codefuse-ai/F2LLM-v2-1.7B", "inst", 512, 64),
+    "f2llm-v2-4b": ("codefuse-ai/F2LLM-v2-4B", "inst", 512, 64),
+    "f2llm-v2-8b": ("codefuse-ai/F2LLM-v2-8B", "inst", 512, 64),
+    "jina-v3": ("jinaai/jina-embeddings-v3", "jina3", 512, 128),           # transformers-4 venv; retrieval.query / retrieval.passage adapters
+    "jina-v4": ("jinaai/jina-embeddings-v4", "jina4", 512, 32),            # transformers-4 venv; task=retrieval, single-vector, text only
+    "jina-v5-small": ("jinaai/jina-embeddings-v5-text-small", "jina5", 512, 64),
+    "jina-v5-nano": ("jinaai/jina-embeddings-v5-text-nano", "jina5", 512, 128),
+    "aiteamvn-vn": ("AITeamVN/Vietnamese_Embedding", "plain", 512, 128),   # BGE-M3 fine-tunes, CLS pooling, no prompts
+    "aiteamvn-vn-v2": ("AITeamVN/Vietnamese_Embedding_v2", "plain", 512, 128),
+    "vintern-emb-1b": ("5CD-AI/Vintern-Embedding-1B", "vintern", 512, 32),  # multi-vector (ColPali style), MaxSim scoring
+    "dvt-vn-emb": ("dangvantuan/vietnamese-embedding", "pyvi", 256, 512),   # PhoBERT: 258 positions; pyvi word segmentation (card)
+    "dvt-vn-doc-emb": ("dangvantuan/vietnamese-document-embedding", "plain_trc", 512, 128),
+    "me5-small": ("intfloat/multilingual-e5-small", "e5", 512, 512),
+    "me5-large": ("intfloat/multilingual-e5-large", "e5", 512, 128),
 }
+TF4_KINDS = ("jina3", "jina4", "jina5", "vintern")  # + dvt-vn-doc-emb: run in a separate venv with an older transformers (see docs/methodology.md)
+JINA_TASK = {"jina3": (("retrieval.query", "retrieval.query"), ("retrieval.passage", "retrieval.passage")),
+             "jina4": (("retrieval", "query"), ("retrieval", "passage")),
+             "jina5": (("retrieval", "query"), ("retrieval", "document"))}  # (task, prompt_name) for query, document
+
+
+def _seg(t):
+    from pyvi.ViTokenizer import tokenize
+    return tokenize(" ".join(t.split()[:400]))  # window is 256 tokens, so later words never reach the model
 
 
 def base(task):
@@ -88,7 +121,12 @@ class Enc:
             self.m = MultiVectorEncoder(self.hf, device="cuda", model_kwargs=mk)
         elif self.kind == "nemotron":  # bidirectional Ministral3 encoder, mean pooling + normalize from its ST config
             self.m = SentenceTransformer(self.hf, device="cuda", model_kwargs={**mk, "attn_implementation": "sdpa"})
-        elif self.kind in ("qwen", "octen"):
+        elif self.kind in ("jina3", "jina4", "jina5"):
+            self.m = SentenceTransformer(self.hf, device="cuda", trust_remote_code=True, model_kwargs={"torch_dtype": mk["dtype"]})
+        elif self.kind == "vintern":
+            import vintern
+            self.m = vintern.Vintern(self.hf, max_len=self.max_len, bs=self.bs)
+        elif self.kind in ("qwen", "octen", "inst"):
             self.m = SentenceTransformer(self.hf, device="cuda", model_kwargs={**mk, "attn_implementation": "sdpa"},
                                          processor_kwargs={"padding_side": "left"})
         elif self.kind == "eg2":
@@ -96,7 +134,7 @@ class Enc:
                                          config_kwargs={"vision_config": None, "audio_config": None})
         else:
             self.m = SentenceTransformer(self.hf, device="cuda", model_kwargs=mk, trust_remote_code=trc)
-        cfg_max = getattr(self.m, "max_seq_length", None) if self.kind not in ("nemo35", "nemo35_fp4") else None
+        cfg_max = getattr(self.m, "max_seq_length", None) if self.kind not in ("nemo35", "nemo35_fp4", "vintern") else None
         if override:  # long-context extra runs (E): explicit window, smaller batch
             self.max_len = override  # only queued for models whose context is >= 2048
             self.bs = max(4, self.bs * 512 // self.max_len)
@@ -109,7 +147,7 @@ class Enc:
         self.tok = getattr(self.m, "tokenizer", None)
         if self.tok is not None and hasattr(self.tok, "tokenizer"):
             self.tok = self.tok.tokenizer
-        if self.kind in ("nemo35", "nemo35_fp4"):
+        if self.kind in ("nemo35", "nemo35_fp4", "vintern"):
             self.tok = self.m.tok
         self.pretrunc = self.kind in ("multivec", "plain_trc", "openembed")  # these repos disable truncation
 
@@ -131,6 +169,10 @@ class Enc:
             return BGE_Q
         if self.kind == "nemotron":
             return NEMO_Q
+        if self.kind == "inst":
+            return f"Instruct: {QWEN_INST.get(b, QWEN_DEFAULT)}\nQuery: "
+        if self.kind == "e5":
+            return "query: "
         return ""
 
     def dtext(self, d):
@@ -140,6 +182,8 @@ class Enc:
         txt = (t + " " + d["text"]).strip() if t else d["text"]
         if self.kind == "nemotron":
             return NEMO_D + txt
+        if self.kind == "e5":
+            return "passage: " + txt
         if self.kind in ("nemo35", "nemo35_fp4"):
             import n35
             return n35.render("passage:", txt)
@@ -150,6 +194,17 @@ class Enc:
         texts = self._cap(texts)
         if self.kind in ("nemo35", "nemo35_fp4"):  # texts are already rendered with the chat-template prefix
             return self.m.encode_ids(self.m.ids(texts))
+        if self.kind == "vintern":
+            return self.m.encode(texts, query)
+        if self.kind in JINA_TASK:
+            task, pn = JINA_TASK[self.kind][0 if query else 1]
+            e = self.m.encode(texts, task=task, prompt_name=pn, batch_size=self.bs, normalize_embeddings=True,
+                              convert_to_numpy=True, show_progress_bar=False)
+            return np.asarray(e, dtype=np.float32)
+        if self.kind == "pyvi":
+            from multiprocessing import get_context
+            with get_context("fork").Pool(min(32, os.cpu_count())) as pool:
+                texts = pool.map(_seg, texts, chunksize=256)
         if self.kind == "multivec":
             f = self.m.encode_query if query else self.m.encode_document
             out = f(texts, batch_size=self.bs, truncate_dim=128, show_progress_bar=False)
