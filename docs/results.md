@@ -32,7 +32,7 @@ One JSON object per query: `{"qid": "...", "top10": [["doc_id", score], ...]}`, 
 ## `results/speed/`
 
 - `speed_unified.csv`: **the main speed table.** Every open model measured one at a time on the same machine with nothing else running on it, **all with the same batch of 32 documents**, weights and activations in bf16 (BGE-M3: fp16, see `precision`), 512-token window (128 for para-multi-minilm-l12), each in its own prompt format and precision. Same workload as below. `peak_vram_gib` = peak memory allocated by PyTorch while encoding (weights + activations); `weights_vram_gib` = memory after loading. Memory and speed are directly comparable across models.
-- The NVFP4 checkpoints (Nemotron-3.5) are not in `speed_unified.csv` or `peak_memory.csv`: they ran as a software emulation, which says nothing about NVFP4 speed or memory.
+- The NVFP4 checkpoints (Nemotron-3.5) are not in `speed_unified.csv` (no throughput). Their rows in `peak_memory.csv` were measured separately with native FP4 kernels (vLLM 0.34.0), batched by 8,192 tokens per step; see `note`.
 - `peak_memory.csv`: **peak memory for every open model** at the unified batch of 32 documents (from `speed_unified.csv`). `precision` = number format of weights and activations while encoding (`bf16`, `fp16`, or `NVFP4 W4A4, emulated`); `batch` = documents per batch, or tokens per length-sorted batch (`tok`); `weights_gib` empty where it was not captured.
 
 Absolute speeds depend on the hardware; compare models within one file only.

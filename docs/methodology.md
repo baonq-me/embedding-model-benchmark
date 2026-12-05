@@ -46,7 +46,7 @@ Query: `). jina models use their retrieval adapters and prompts (`retrieval.quer
 ## 5. Checks before a model is scored
 
 - **Smoke test**: 6 sanity pairs (3 English + 3 Vietnamese) must rank correctly with no NaN; Qwen-family models must use left padding with an EOS last token.
-- **Throughput and memory** (README "Speed and memory"): every open model alone on the same machine, batch 32, 512-token window, bf16 weights and activations (BGE-M3: fp16), 2,048 Zalo Legal documents + 818 queries; peak memory = PyTorch's peak allocation (weights + activations). The NVFP4 checkpoints are excluded there (software emulation). The full accuracy runs shared hardware between jobs, so their timings are not used for speed.
+- **Throughput and memory** (README "Speed and memory"): every open model alone on the same machine, batch 32, 512-token window, bf16 weights and activations (BGE-M3: fp16), 2,048 Zalo Legal documents + 818 queries; peak memory = PyTorch's peak allocation (weights + activations). The NVFP4 checkpoints have no throughput figure; their memory was measured separately on an NVIDIA GB10 with native FP4 kernels (vLLM 0.34.0, no CUDA graphs, 8,192 tokens per batch step), as PyTorch's exact peak allocation while encoding the same documents and queries. Throughput (docs/s, queries/s) of all other open models comes from an NVIDIA GeForce RTX 4090 (24 GB). The full accuracy runs shared hardware between jobs, so their timings are not used for speed.
 - **Harness sanity**: BGE-M3 dense on Zalo Legal reproduces the published MRR@10 (65.4 vs 64.4 in the BKAI paper); SciFact matches MTEB (64.1).
 
 ## 6. Caveats
