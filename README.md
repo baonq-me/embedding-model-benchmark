@@ -2,9 +2,9 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**55 embedding models** (45 open, 10 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+**56 embedding models** (45 open, 11 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
 **Interactive explorer:** [huggingface.co/spaces/quocbao747/embedding-model-benchmark](https://huggingface.co/spaces/quocbao747/embedding-model-benchmark): pick datasets and metric, filter by memory, compare models.
-Updated 2026-12-05 14:43 GMT+7 · complete
+Updated 2026-12-05 15:41 GMT+7 · complete
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
 
@@ -13,8 +13,8 @@ Updated 2026-12-05 14:43 GMT+7 · complete
 
 - **Best overall:** nemotron35-8b (76.9 native-4 nDCG@10). Best API model: gemini-embedding-2 (75.9, #4).
 - **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
-- **Legal text:** aiteamvn-vn-v2 has the top Zalo Legal score of all 55 models (84.8), but scores only 39.9 on the translated sets.
-- **Qwen3-Embedding-4B** ranks #31 (68.3): #7 of 55 on Zalo Legal (76.5) but weak on ViQuAD (16.5), which pulls its average down.
+- **Legal text:** aiteamvn-vn-v2 has the top Zalo Legal score of all 56 models (84.8), but scores only 39.9 on the translated sets.
+- **Qwen3-Embedding-4B** ranks #31 (68.3): #7 of 56 on Zalo Legal (76.5) but weak on ViQuAD (16.5), which pulls its average down.
 - **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
 
 ## Scores per dataset
@@ -81,9 +81,10 @@ Updated 2026-12-05 14:43 GMT+7 · complete
 | 50 | [granite-97m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2) † | **61.9** | 50.4 | 58.3 | 62.8 | 37.7 | 0.5 | bf16 |
 | 51 | [f2llm-v2-80m](https://huggingface.co/codefuse-ai/F2LLM-v2-80M) † | **59.7** | 47.8 | 56.1 | 60.4 | 37.5 | 0.5 | bf16 |
 | 52 | [text-embedding-3-small](https://platform.openai.com/docs/guides/embeddings) | **58.4** | 46.2 | 54.4 | 56.5 | 35.8 | API | API |
-| 53 | [dvt-vn-emb](https://huggingface.co/dangvantuan/vietnamese-embedding) † | **47.4** | 35.5 | 43.4 | 48.2 | 25.0 | 0.4 | bf16 |
-| 54 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
-| 55 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
+| 53 | [titan-embed-text-v2](https://openrouter.ai/amazon/titan-embed-text-v2) | **57.2** | 46.0 | 53.4 | 55.7 | 34.0 | API | API |
+| 54 | [dvt-vn-emb](https://huggingface.co/dangvantuan/vietnamese-embedding) † | **47.4** | 35.5 | 43.4 | 48.2 | 25.0 | 0.4 | bf16 |
+| 55 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
+| 56 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
 
 Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). Translated-4 = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
 
@@ -183,7 +184,7 @@ Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 were also scored on English BEIR
 
 ## Not yet benchmarked
 
-- **2,048-token window:** measured for 12 of 55 models (Zalo Legal + Tables only); openembed-0.8b has Tables only. Not yet run for the other 43, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, pplx-embed-v2-context-0.6b, openembed-9b, pplx-embed-v1-4b, cohere-embed-5-pro, gemini-embedding-001, f2llm-v2-8b.
+- **2,048-token window:** measured for 12 of 56 models (Zalo Legal + Tables only); openembed-0.8b has Tables only. Not yet run for the other 44, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, pplx-embed-v2-context-0.6b, openembed-9b, pplx-embed-v1-4b, cohere-embed-5-pro, gemini-embedding-001, f2llm-v2-8b.
 - **Matryoshka truncation:** measured for 13 models only. Every other model is scored at its full embedding size.
 - **Exact fp32 re-ranking:** 39 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
 - **NVFP4 speed and memory:** the NVFP4 checkpoints are only emulated, so their throughput and peak memory are not reported; accuracy only.
