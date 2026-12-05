@@ -11,11 +11,12 @@ One row per **model × dataset × configuration**.
 | `model`, `hf_id`, `params_b` | model key (see docs/models.md), Hugging Face id, parameters (billions) |
 | `dataset`, `mteb_task`, `dataset_group` | short name, mteb task name, `vi-native` / `vi-translated` / `en` |
 | `max_len` | input window in tokens (512 = default runs; 2048 = long-window runs; 128/256/384 for models whose own limit is lower) |
-| `precision` | `bf16` for most models, `fp16` / `fp32` for some Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 rows, `api` (API models): precision of the encoder |
+| `precision` | `bf16` for most models, `fp16` / `fp32` for some Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 rows, `api` (API models): precision of the encoder; `nvfp4` (Nemotron-3.5 NVFP4 checkpoints); `lexical` (BM25 keyword baseline) |
 | `ranking` | how the top-100 was ranked. `fp32`: exact search in fp32 over the stored embeddings (API models, Qwen3-Embedding-8B, Nemotron-3.5, granite-311m, chunk-merged sets, and re-ranked embeddings of Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2). `bf16`: ranked in bf16 in the encoding pass; scores carry about ±0.5 nDCG@10 tie noise. `fp16`: rows of those three models that were not re-ranked (ranked in fp16). See [methodology.md](methodology.md#ranking-precision) |
 | `dim` | embedding dimensions used for search |
 | `mode` | `dense` for all models. BGE-M3 also has `sparse`, `multivector`, `dense+sparse` (1, 0.3, 0), `all` (1, 0.3, 1), `dense+sparse(long)`, `all(long)` and `grid …` weight-sweep rows (Zalo Legal) |
 | `matryoshka_truncated` | true for rows where the embedding was cut to `dim` and re-normalised |
+| `train_overlap` | true when the model card lists this dataset's source in the model's training data (score may be inflated; § in the README) |
 | `ndcg10`, `p1`, `mrr10`, `recall10`, `recall100` | metrics ×100 (pytrec_eval; MRR@10 computed directly). Empty where a run did not record it |
 | `n_docs`, `n_queries` | corpus and evaluated-query counts |
 | `tok_per_word`, `frac_docs_truncated` | tokens per word with the model's tokenizer on the corpus, and share of documents longer than `max_len` |

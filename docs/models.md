@@ -64,6 +64,13 @@ Query: on queries · last-token pooling · Qwen3 base | Apache-2.0 |
 | `cohere-embed-5-fast` | [cohere/embed-5-fast (API via OpenRouter)](https://openrouter.ai/cohere/embed-5-fast) | n/a | multilingual | input_type search_query / search_document · first 512 cl100k tokens | commercial API |
 | `cohere-embed-5-pro` | [cohere/embed-5-pro (API via OpenRouter)](https://openrouter.ai/cohere/embed-5-pro) | n/a | multilingual | input_type search_query / search_document · first 512 cl100k tokens | commercial API |
 | `titan-embed-text-v2` | [amazon/titan-embed-text-v2 (API via OpenRouter)](https://openrouter.ai/amazon/titan-embed-text-v2) | n/a | multilingual | plain text (input_type has no effect) · first 512 cl100k tokens | commercial API |
+| `halong` | [`contextboxai/halong_embedding`](https://huggingface.co/contextboxai/halong_embedding) | 0.278B | yes (Vietnamese model) | plain text · mean pooling · multilingual-e5-base fine-tune (= hiieu/halong_embedding) | Apache-2.0 |
+| `bkai-vn-bi` | [`bkai-foundation-models/vietnamese-bi-encoder`](https://huggingface.co/bkai-foundation-models/vietnamese-bi-encoder) | 0.135B | yes (Vietnamese model) | pyvi word segmentation · mean pooling · PhoBERT-base-v2, 256 tokens | Apache-2.0 |
+| `dek21-hcmute` | [`huyydangg/huydang-dek21-embedding`](https://huggingface.co/huyydangg/huydang-dek21-embedding) | 0.135B | yes (Vietnamese model) | pyvi word segmentation · mean pooling · fine-tune of bkai-vn-bi, 256 tokens (= huyydangg/DEk21_hcmute_embedding) | Apache-2.0 |
+| `simcse-phobert` | [`VoVanPhuc/sup-SimCSE-VietNamese-phobert-base`](https://huggingface.co/VoVanPhuc/sup-SimCSE-VietNamese-phobert-base) | 0.135B | yes (Vietnamese model) | pyvi word segmentation · mean pooling (the card's sentence-transformers recipe) · PhoBERT-base, 256 tokens | not specified |
+| `greennode-e5-large-vn` | [`GreenNode/GreenNode-Embedding-E5-Large-VN-V1`](https://huggingface.co/GreenNode/GreenNode-Embedding-E5-Large-VN-V1) | 0.56B | yes (Vietnamese model) | plain text (card prompts are empty) · CLS pooling · XLM-R large | not specified |
+| `greennode-large-vn` | [`GreenNode/GreenNode-Embedding-Large-VN-V1`](https://huggingface.co/GreenNode/GreenNode-Embedding-Large-VN-V1) | 0.568B | yes (Vietnamese model) | plain text · CLS pooling · XLM-R large, 8,192-token model scored at 512 | CC-BY-4.0 |
+| `bm25` | [BM25 keyword search (bm25s)](https://github.com/xhluca/bm25s) | n/a | n/a | pyvi word segmentation · lower-case · k1 = 1.5, b = 0.75 (law_search defaults) · no embeddings | n/a |
 
 ## Excluded
 
