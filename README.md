@@ -41,13 +41,13 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | 3 | [nemotron35-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-NVFP4) | **76.8** | 66.3 | 73.6 | 79.6 | 55.7 | 5.7 | NVFP4 W4A4 ‡ |
 | 4 | [gemini-embedding-2](https://openrouter.ai/google/gemini-embedding-2) | **75.9** | 66.0 | 72.9 | 80.2 | 59.2 | API | API |
 | 5 | [pplx-embed-v2-context-0.6b](https://openrouter.ai/perplexity/pplx-embed-v2-context-0.6b) | **74.0** | 63.4 | 70.8 | 74.7 | 50.2 | API | API |
-| 6 | [openembed-9b](https://huggingface.co/UCSC-VLAA/OpenEmbed-9B) † | **73.4** | 62.1 | 70.1 | 74.5 | 51.4 | 19.6 | bf16 |
+| 6 | [openembed-9b](https://huggingface.co/UCSC-VLAA/OpenEmbed-9B) † | **73.4** | 62.1 | 70.1 | 74.5 | 51.4 | 17.8 | bf16 |
 | 7 | [pplx-embed-v1-4b](https://openrouter.ai/perplexity/pplx-embed-v1-4b) | **72.9** | 61.8 | 69.4 | 73.6 | 51.5 | API | API |
 | 8 | [cohere-embed-5-pro](https://openrouter.ai/cohere/embed-5-pro) | **72.8** | 61.2 | 69.2 | 73.3 | 50.1 | API | API |
 | 9 | [gemini-embedding-001](https://openrouter.ai/google/gemini-embedding-001) | **72.8** | 62.3 | 69.6 | 75.3 | 59.9 | API | API |
 | 10 | [f2llm-v2-8b](https://huggingface.co/codefuse-ai/F2LLM-v2-8B) † | **72.7** | 61.8 | 69.4 | 74.5 | 52.0 | 15.9 | bf16 |
 | 11 | [bge-m3-all](https://huggingface.co/BAAI/bge-m3) † | **72.5** | 61.3 | 69.0 | 74.7 | 45.2 | 2.1 | fp16 |
-| 12 | [openembed-4b](https://huggingface.co/UCSC-VLAA/OpenEmbed-4B) † | **72.1** | 60.4 | 68.6 | 73.0 | 50.4 | 12.2 | bf16 |
+| 12 | [openembed-4b](https://huggingface.co/UCSC-VLAA/OpenEmbed-4B) † | **72.1** | 60.4 | 68.6 | 73.0 | 50.4 | 10.4 | bf16 |
 | 13 | [f2llm-v2-4b](https://huggingface.co/codefuse-ai/F2LLM-v2-4B) † | **72.1** | 61.2 | 68.8 | 74.5 | 52.5 | 8.8 | bf16 |
 | 14 | [cohere-embed-5-fast](https://openrouter.ai/cohere/embed-5-fast) | **71.5** | 59.6 | 67.9 | 72.0 | 48.7 | API | API |
 | 15 | [octen-8b](https://huggingface.co/Octen/Octen-Embedding-8B) † | **71.2** | 60.2 | 67.8 | 73.8 | 56.8 | 15.9 | bf16 |
@@ -59,7 +59,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | 21 | [vintern-emb-1b](https://huggingface.co/5CD-AI/Vintern-Embedding-1B) † | **70.2** | 59.4 | 66.8 | 68.1 | 40.6 | 3.5 | bf16 |
 | 22 | [octen-4b](https://huggingface.co/Octen/Octen-Embedding-4B) † | **70.1** | 58.9 | 66.8 | 73.6 | 54.2 | 8.8 | bf16 |
 | 23 | [pplx-embed-v1-0.6b](https://openrouter.ai/perplexity/pplx-embed-v1-0.6b) | **70.0** | 58.7 | 66.5 | 70.1 | 47.5 | API | API |
-| 24 | [openembed-2b](https://huggingface.co/UCSC-VLAA/OpenEmbed-2B) † | **69.7** | 57.8 | 66.2 | 71.8 | 47.3 | 6.2 | bf16 |
+| 24 | [openembed-2b](https://huggingface.co/UCSC-VLAA/OpenEmbed-2B) † | **69.7** | 57.8 | 66.2 | 71.8 | 47.3 | 5.4 | bf16 |
 | 25 | [jina-v5-nano](https://huggingface.co/jinaai/jina-embeddings-v5-text-nano) † | **69.6** | 58.3 | 66.0 | 73.7 | 49.6 | 1.9 | bf16 |
 | 26 | [f2llm-v2-0.6b](https://huggingface.co/codefuse-ai/F2LLM-v2-0.6B) † | **69.4** | 58.0 | 66.0 | 72.0 | 47.5 | 1.6 | bf16 |
 | 27 | [bge-m3](https://huggingface.co/BAAI/bge-m3) † | **69.3** | 57.6 | 65.6 | 71.6 | 44.4 | 1.4 | fp16 |
@@ -77,7 +77,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | 39 | [f2llm-v2-330m](https://huggingface.co/codefuse-ai/F2LLM-v2-330M) † | **67.2** | 56.0 | 63.6 | 68.3 | 44.6 | 1.1 | bf16 |
 | 40 | [granite-311m-multi-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2) | **67.1** | 55.9 | 63.6 | 68.8 | 43.0 | 1.0 | bf16 |
 | 41 | [embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m) † | **66.8** | 54.1 | 63.1 | 67.9 | 47.1 | 0.8 | bf16 |
-| 42 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 3.5 | bf16 |
+| 42 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 2.7 | bf16 |
 | 43 | [text-embedding-3-large](https://platform.openai.com/docs/guides/embeddings) | **66.5** | 53.7 | 62.6 | 65.3 | 46.4 | API | API |
 | 44 | [octen-0.6b](https://huggingface.co/Octen/Octen-Embedding-0.6B) † | **65.1** | 53.4 | 61.5 | 66.3 | 48.0 | 1.6 | bf16 |
 | 45 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
@@ -163,21 +163,21 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | nemotron35-1b | 68.1 | 186 | 53,231 | 1,921 | 3.0 | 2.1 | bf16 |
 | vintern-emb-1b | 70.2 | 181 | 51,228 | 1,337 | 3.5 | 1.7 | bf16 |
 | nemotron3-1b | 68.1 | 165 | 47,234 | 1,592 | 3.0 | 2.1 | bf16 |
+| openembed-0.8b | 66.6 | 165 | 45,083 | 835 | 2.7 | 1.6 | bf16 |
 | jina-v5-small | 71.0 | 139 | 39,304 | 491 | 3.5 | 1.3 | bf16 |
 | f2llm-v2-1.7b | 71.0 | 100 | 28,486 | 733 | 4.1 | 3.2 | bf16 |
-| openembed-0.8b | 66.6 | 88 | 24,111 | 645 | 3.5 | 1.6 | bf16 |
-| openembed-2b | 69.7 | 63 | 17,312 | 485 | 6.2 | 4.1 | bf16 |
+| openembed-2b | 69.7 | 95 | 25,967 | 752 | 5.4 | 4.1 | bf16 |
 | jina-v4 | 67.8 | 46 | 0 | 426 | 14.3 | 7.3 | bf16 |
 | octen-4b | 70.1 | 44 | 12,531 | 319 | 8.8 | 7.5 | bf16 |
 | qwen3-4b | 68.3 | 44 | 12,544 | 319 | 8.8 | 7.5 | bf16 |
 | f2llm-v2-4b | 72.1 | 44 | 12,483 | 316 | 8.8 | 7.5 | bf16 |
+| openembed-4b | 72.1 | 42 | 11,562 | 280 | 10.4 | 8.5 | bf16 |
 | nemotron35-8b | 76.9 | 29 | 8,356 | 315 | 16.8 | 14.8 | bf16 |
 | octen-8b | 71.2 | 27 | 7,548 | 186 | 15.9 | 14.1 | bf16 |
 | qwen3-8b | 70.7 | 27 | 7,553 | 187 | 15.9 | 14.1 | bf16 |
 | f2llm-v2-8b | 72.7 | 26 | 7,524 | 185 | 15.9 | 14.1 | bf16 |
 | nemotron3-8b | 76.9 | 26 | 7,485 | 254 | 16.8 | 14.8 | bf16 |
-| openembed-4b | 72.1 | 26 | 7,058 | 199 | 12.2 | 8.5 | bf16 |
-| openembed-9b | 73.4 | 19 | 5,102 | 146 | 19.6 | 15.6 | bf16 |
+| openembed-9b | 73.4 | 26 | 7,064 | 211 | 17.8 | 15.6 | bf16 |
 | nemotron35-8b-nvfp4 ‡ | 76.8 | — | — | — | 5.7 | 5.0 | NVFP4 W4A4 (native FP4) |
 | nemotron35-1b-nvfp4 ‡ | 67.9 | — | — | — | 1.4 | 1.1 | NVFP4 W4A4 (native FP4) |
 
@@ -188,6 +188,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Precision:** bf16 (bfloat16) weights and activations, except BGE-M3 and its hybrid modes (fp16).
 - **‡ NVFP4 checkpoints:** no throughput figure. Memory measured on an NVIDIA GB10 with native FP4 kernels (vLLM 0.34.0, PyTorch 2.14.0, CUTLASS FP4 matrix multiply, no CUDA graphs), same documents and queries, batched by 8192 tokens per step instead of 32 documents. These models have no KV cache. Average while encoding: 5.03 GiB (nemotron35-8b-nvfp4) and 1.10 GiB (nemotron35-1b-nvfp4).
 - **`bge-m3-all`** computes dense + sparse + ColBERT outputs in one pass.
+- **OpenEmbed** runs its linear-attention layers with the `flash-linear-attention` and `causal-conv1d` kernels; its embeddings match the reference PyTorch path (cosine ≥ 0.9998). Details: [docs/openembed-kernels.md](docs/openembed-kernels.md).
 - **Raw data:** [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
 
 ## Datasets
@@ -223,5 +224,6 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - [docs/datasets.md](docs/datasets.md): every dataset, its source, size, domain and license
 - [docs/models.md](docs/models.md): every model, its size, input format and licence
 - [docs/results.md](docs/results.md): raw-data formats
+- [docs/openembed-kernels.md](docs/openembed-kernels.md): OpenEmbed's fast linear-attention kernels: what was slow, the `fla-core` gotcha, speed before/after, embedding check
 - `results/`: **raw data for analysis**, one schema. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
 - `code/`: the harness
