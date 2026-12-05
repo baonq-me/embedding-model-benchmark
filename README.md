@@ -3,6 +3,7 @@
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
 **51 embedding models** (45 open, 6 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+**Interactive explorer:** [huggingface.co/spaces/quocbao747/embedding-model-benchmark](https://huggingface.co/spaces/quocbao747/embedding-model-benchmark): pick datasets and metric, filter by memory, compare models.
 Updated 2026-12-05 05:01 GMT+7 · complete
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
