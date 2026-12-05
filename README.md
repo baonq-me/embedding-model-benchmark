@@ -16,15 +16,24 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Best overall:** nemotron35-8b (76.9 native-4 nDCG@10). Best API model: gemini-embedding-2 (75.9, #4).
 - **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
 - **NVFP4 on native FP4 hardware** (memory measured on an NVIDIA GB10): nemotron35-8b-nvfp4 scores 76.8 at 5.7 GiB peak, within 0.15 of its bf16 version at 34% of the memory; every open model that scores higher needs at least 16.8 GiB. nemotron35-1b-nvfp4 fits under 2 GiB (67.9, 1.4 GiB) but scores below aiteamvn-vn-v2 (70.9).
-- **Legal text:** aiteamvn-vn-v2 has the top Zalo Legal score of all 57 models (84.8), but scores only 39.9 on the translated sets.
+- **aiteamvn-vn-v2** (#18 of 57 overall) is #1 of 57 on Zalo Legal (84.8) but #48 of 57 on the translated sets (39.9): a legal-text specialist.
 - **Qwen3-Embedding-4B** ranks #32 (68.3): #7 of 57 on Zalo Legal (76.5) but weak on ViQuAD (16.5), which pulls its average down.
 - **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
 
 ## Scores per dataset
 
-![Figure 2: nDCG@10 per model and dataset](assets/heatmap.png)
+![Figure 2: nDCG@10 per model and dataset, outliers outlined](assets/heatmap.png)
 
-*Figure 2. nDCG@10 per model and dataset.*
+*Figure 2. nDCG@10 per model and dataset, outliers outlined.*
+
+Outliers (◆) are cells at least 12 nDCG@10 points away from what the model's and the dataset's averages predict:
+
+- **qwen3-8b, qwen3-0.6b, qwen3-4b, octen-0.6b** ▼ low on ViQuAD (11.9, 11.5, 16.5, 38.3)
+- **dvt-vn-emb, aiteamvn-vn-v2** ▼ low on SciFact-VN (30.3, 50.6)
+- **embeddinggemma-2** ▼ low on PubHealth (66.4)
+- **jina-v3** ▼ low on ArguAna-VN (37.9)
+- **vintern-emb-1b** ▲ high on Tables (57.9)
+- **aiteamvn-vn, aiteamvn-vn-v2** ▲ high on Zalo Legal (84.3, 84.8)
 
 ## Accuracy vs model size
 
@@ -96,8 +105,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 
 - **Native-4** = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). **Translated-4** = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
 - **Peak memory** = PyTorch's peak allocation while encoding 2,048 Zalo Legal documents, batch 32, 512-token window (weights + activations).
-- **Precision** = number format of weights and activations while encoding: `bf16` for almost all models, `fp16` for BGE-M3, `NVFP4 W4A4` for the NVFP4 checkpoints.
-- **‡ NVFP4 memory** was measured with native FP4 kernels on an NVIDIA GB10 (vLLM, 8,192 tokens per step), not on the machine used for the other models. Their scores come from an exact software emulation (see More findings).
+- **‡ NVFP4 memory** was measured with native FP4 kernels on an NVIDIA GB10 (vLLM, 8,192 tokens per step), not on the machine used for the other models.
 - **†** Native-4 includes bf16-ranked scores, which carry about ±0.5 nDCG@10 tie noise: treat smaller gaps involving these models as ties. Unmarked models are ranked by exact fp32 search. See [docs/methodology.md](docs/methodology.md#ranking-precision).
 - **Raw data:** [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
 
@@ -111,13 +119,16 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 
 *Figure 5. Matryoshka truncation.*
 
+- **What Matryoshka truncation is:** some models are trained (Matryoshka Representation Learning) so that the first *d* numbers of an embedding already work as a smaller embedding. You keep only those *d* dimensions and re-normalise; nothing is re-computed.
+- **Why it matters:** the vector index and search cost shrink in proportion, e.g. 4,096 → 1,024 dimensions is 4× less storage.
+- **What the figure shows:** native-4 nDCG@10 at each kept size *d* for the models that support it, and every model at its full size; a flat curve means truncation costs little accuracy.
+
 ![Figure 6: BGE-M3: dense vs hybrid retrieval](assets/bge_m3_modes.png)
 
 *Figure 6. BGE-M3: dense vs hybrid retrieval.*
 
-- **Nemotron-3.5 = Nemotron-3 plus a vision tower.** The 8B text weights are bit-identical to Nemotron-3-Embed-8B (all 308 text tensors); the 1B differs only in its token-embedding table (at most one bf16 step). Native-4: 76.9 vs 76.9 (8B), 68.1 vs 68.1 (1B). For Vietnamese text, upgrade only if you need image inputs.
 - **NVFP4 costs little accuracy.** NVFP4 minus BF16: native-4 -0.15 (8B), -0.15 (1B); all 13 sets -0.24 / -0.41. The largest drop is on the small PublicHealthQA set (77 queries).
-- **How NVFP4 accuracy was measured:** a faithful emulation with the `compressed-tensors` reference code. Weights and each layer's inputs are quantised to FP4 exactly as the checkpoint specifies; the matrix multiply runs in bf16, so only the final accumulation order can differ from FP4 hardware.
+- **How the NVFP4 scores were computed:** weights and each layer's inputs are quantised to FP4 exactly as the checkpoint specifies (`compressed-tensors` reference code) and multiplied in bf16; only the final accumulation order can differ from FP4 hardware. NVFP4 memory comes from native FP4 kernels (see Speed and memory).
 
 ![Figure 7: NVFP4 minus BF16 per dataset, Nemotron-3.5](assets/nvfp4_vs_bf16.png)
 
@@ -129,9 +140,13 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 
 *Figure 8. Peak memory per model.*
 
-![Figure 9: Throughput and peak memory](assets/speed.png)
+![Figure 9: Throughput: documents per second](assets/speed_docs.png)
 
-*Figure 9. Throughput and peak memory.*
+*Figure 9. Throughput: documents per second.*
+
+![Figure 10: Throughput: queries per second](assets/speed_queries.png)
+
+*Figure 10. Throughput: queries per second.*
 
 | Model | Native-4 nDCG@10 | Docs/s | Doc tokens/s | Queries/s | Peak memory (GiB) | Weights (GiB) | Precision |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -216,7 +231,21 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Exact fp32 re-ranking:** 39 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
 - **NVFP4 throughput:** the NVFP4 checkpoints have memory figures (native FP4, measured on a separate machine) but no throughput in the speed table.
 - **Hybrid / sparse retrieval:** only BGE-M3 has sparse and multi-vector modes measured; its hybrid scores on the translated sets are carried over and not yet re-run with the current harness.
-- **Rerankers:** no reranker stage has been benchmarked; every score is first-stage retrieval.
+- **Rerankers:** every score is first-stage retrieval; no reranker has been benchmarked. 35 rerankers from the families of the benchmarked embedding models are candidates:
+  - **Nemotron:** Nemotron-3.5-Rerank-8B (BF16, NVFP4) 8.38B, Nemotron-3.5-Rerank-1B (BF16, NVFP4) 1.55B, llama-nemotron-rerank-1b-v2 1.24B
+  - **Qwen3 Embedding:** Qwen3-Reranker-8B 8.19B, Qwen3-Reranker-4B 4.02B, Qwen3-Reranker-0.6B 0.6B, Qwen3-VL-Reranker-8B 8.77B, Qwen3-VL-Reranker-2B 2.13B
+  - **BAAI BGE:** bge-reranker-v2-m3 0.57B, bge-reranker-v2-gemma 2.51B, bge-reranker-v2-minicpm-layerwise 2.72B, bge-reranker-v2.5-gemma2-lightweight 9.24B
+  - **Jina AI:** jina-reranker-v3.5 0.6B, jina-reranker-v3 0.6B, jina-reranker-m0 2.44B, jina-reranker-v2-base-multilingual 0.28B
+  - **IBM Granite:** granite-embedding-reranker-english-r2 0.15B
+  - **AITeamVN:** Vietnamese_Reranker 0.57B
+  - **intfloat E5:** simlm-msmarco-reranker
+  - **sentence-transformers / cross-encoder:** mmarco-mMiniLMv2-L12-H384-v1 0.12B
+  - **Cohere:** Rerank 5.0 Pro, Rerank 5.0 Fast, Rerank 4.0 Pro, Rerank 4.0 Fast, Rerank 3.5, Rerank Multilingual 3.0
+  - **Voyage AI:** Voyage rerank-3, Voyage rerank-3-lite, Voyage rerank-2.5, Voyage rerank-2.5-lite
+  - **Google:** semantic-ranker-default-005, semantic-ranker-fast-005
+  - **Amazon Bedrock:** Amazon Rerank 1.0
+  - **No reranker released:** harrier, F2LLM, OpenEmbed, Octen, Skill-Venus, Vintern, dvt, Mistral, OpenAI, Perplexity.
+  - Full list with licences, languages and links: [docs/rerankers.md](docs/rerankers.md)
 
 ## Documentation
 
@@ -224,6 +253,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - [docs/datasets.md](docs/datasets.md): every dataset, its source, size, domain and license
 - [docs/models.md](docs/models.md): every model, its size, input format and licence
 - [docs/results.md](docs/results.md): raw-data formats
+- [docs/rerankers.md](docs/rerankers.md): reranker candidates from the same model families (not yet benchmarked)
 - [docs/openembed-kernels.md](docs/openembed-kernels.md): OpenEmbed's fast linear-attention kernels: what was slow, the `fla-core` gotcha, speed before/after, embedding check
 - `results/`: **raw data for analysis**, one schema. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
 - `code/`: the harness
