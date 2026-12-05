@@ -265,3 +265,10 @@ Outliers (◆) are cells at least 12 nDCG@10 points away from what the model's a
 - [docs/openembed-kernels.md](docs/openembed-kernels.md): OpenEmbed's fast linear-attention kernels: what was slow, the `fla-core` gotcha, speed before/after, embedding check
 - `results/`: **raw data for analysis**, one schema. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
 - `code/`: the harness
+
+## References
+
+- Duc-Nhan Nguyen, [*The Data Leakage Challenge in Vietnamese Legal Information Retrieval*](https://github.com/Iambestfeed/law_search/blob/main/Report_Law_research%20(1).pdf) (May 2024; code: [Iambestfeed/law_search](https://github.com/Iambestfeed/law_search))
+  - Compares BM25 with four Vietnamese embedding models (AITeamVN, BKAI, Halong, HCMUTE) on a clean hand-labelled legal set and on the Zalo AI legal set
+  - BKAI and HCMUTE score far higher on the Zalo AI set than on the clean set, a sign that Zalo legal data reached their training data
+  - Relevant here: Zalo Legal is one of our datasets, so scores of models trained on Zalo legal data can be inflated on it
