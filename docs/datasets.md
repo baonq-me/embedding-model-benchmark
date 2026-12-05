@@ -20,7 +20,7 @@ The **native-4** average used on the leaderboard covers the four large sets (Zal
 
 ## Machine-translated Vietnamese (VN-MTEB)
 
-VN-MTEB (GreenNode, EACL 2026 Findings) translates English MTEB tasks with LLMs. Useful for continuity with English benchmarks, but it carries translation artifacts, and models that have seen the English originals can look better than they are. Run-2 queries are the VN-MTEB subset, whose relevance labels are identical to the English originals.
+VN-MTEB (GreenNode, EACL 2026 Findings) translates English MTEB tasks with LLMs. Useful for continuity with English benchmarks, but it carries translation artifacts, and models that have seen the English originals can look better than they are. Queries are the VN-MTEB subset, whose relevance labels are identical to the English originals.
 
 | Dataset | mteb task | Hugging Face source | Domain | Docs | Queries | License |
 |---|---|---|---|---:|---:|---|
@@ -28,9 +28,9 @@ VN-MTEB (GreenNode, EACL 2026 Findings) translates English MTEB tasks with LLMs.
 | NFCorpus-VN | `NFCorpus-VN` | [`GreenNode/nfcorpus-vn`](https://huggingface.co/datasets/GreenNode/nfcorpus-vn) | Medical | 3,618 | 166 | CC-BY-SA-4.0 |
 | ArguAna-VN | `ArguAna-VN` | [`GreenNode/arguana-vn`](https://huggingface.co/datasets/GreenNode/arguana-vn) | Counter-arguments | 8,674 | 1,295 | CC-BY-SA-4.0 |
 | FiQA-VN | `FiQA2018-VN` | [`GreenNode/fiqa-vn`](https://huggingface.co/datasets/GreenNode/fiqa-vn) | Finance Q&A | 57,638 | 384 | CC-BY-SA-4.0 |
-| TREC-COVID-VN | `TRECCOVID-VN` | [`GreenNode/trec-covid-vn`](https://huggingface.co/datasets/GreenNode/trec-covid-vn) | Biomedical (run 1 only) | 171,332 | 44 | CC-BY-SA-4.0 |
+| TREC-COVID-VN | `TRECCOVID-VN` | [`GreenNode/trec-covid-vn`](https://huggingface.co/datasets/GreenNode/trec-covid-vn) | Biomedical (3 models only) | 171,332 | 44 | CC-BY-SA-4.0 |
 
-## English (run 1 only)
+## English (Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 only)
 
 | Dataset | Hugging Face source | Docs | Queries | License |
 |---|---|---:|---:|---|
