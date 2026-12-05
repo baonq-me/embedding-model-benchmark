@@ -6,7 +6,9 @@ Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 **Interactive explorer:** [huggingface.co/spaces/quocbao747/embedding-model-benchmark](https://huggingface.co/spaces/quocbao747/embedding-model-benchmark): pick datasets and metric, filter by memory, compare models.
 Updated 2026-12-05 19:14 GMT+7 · run in progress
 
-![Vietnamese retrieval leaderboard](assets/leaderboard.png)
+![Figure 1: Vietnamese retrieval leaderboard (native-4 nDCG@10)](assets/leaderboard.png)
+
+*Figure 1. Vietnamese retrieval leaderboard (native-4 nDCG@10).*
 
 
 ## Key findings
@@ -20,11 +22,15 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 
 ## Scores per dataset
 
-![nDCG@10 heatmap](assets/heatmap.png)
+![Figure 2: nDCG@10 per model and dataset](assets/heatmap.png)
+
+*Figure 2. nDCG@10 per model and dataset.*
 
 ## Accuracy vs model size
 
-![model size vs accuracy](assets/size_vs_accuracy.png)
+![Figure 3: Model size vs native-4 accuracy](assets/size_vs_accuracy.png)
+
+*Figure 3. Model size vs native-4 accuracy.*
 
 ## Leaderboard table
 
@@ -88,33 +94,44 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | 56 | [mistral-embed-1b](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) † | **39.9** | 27.6 | 35.8 | 35.2 | 28.2 | 2.9 | bf16 |
 | 57 | [para-multi-minilm-l12](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) † | **39.4** | 28.6 | 35.7 | 41.3 | 28.1 | 0.3 | bf16 |
 
-Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). Translated-4 = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
-
-**Peak memory** = peak memory allocated by PyTorch while encoding 2,048 Zalo Legal documents with the same batch of 32 documents for every model (512-token window), i.e. weights + activations. **Precision** is the number format of the weights and activations during encoding: `bf16` (bfloat16) for almost all models, `fp16` for BGE-M3, and `NVFP4 W4A4` for the NVFP4 checkpoints. ‡ NVFP4 memory was measured with native FP4 kernels on an NVIDIA GB10 (vLLM, batched by 8,192 tokens), not on the machine used for the other models; their scores come from an exact software emulation (see Nemotron-3.5 and NVFP4, and Speed and memory). Raw data: [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
-
-† Native-4 includes bf16-ranked scores, which carry about ±0.5 nDCG@10 tie noise: treat smaller gaps involving these models as ties. Unmarked models are ranked by exact fp32 search. See [docs/methodology.md](docs/methodology.md#ranking-precision).
+- **Native-4** = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). **Translated-4** = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
+- **Peak memory** = PyTorch's peak allocation while encoding 2,048 Zalo Legal documents, batch 32, 512-token window (weights + activations).
+- **Precision** = number format of weights and activations while encoding: `bf16` for almost all models, `fp16` for BGE-M3, `NVFP4 W4A4` for the NVFP4 checkpoints.
+- **‡ NVFP4 memory** was measured with native FP4 kernels on an NVIDIA GB10 (vLLM, 8,192 tokens per step), not on the machine used for the other models. Their scores come from an exact software emulation (see More findings).
+- **†** Native-4 includes bf16-ranked scores, which carry about ±0.5 nDCG@10 tie noise: treat smaller gaps involving these models as ties. Unmarked models are ranked by exact fp32 search. See [docs/methodology.md](docs/methodology.md#ranking-precision).
+- **Raw data:** [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
 
 ## More findings
 
-![long-context gains](assets/long_context.png)
+![Figure 4: Long-context gains, 512 → 2,048 tokens](assets/long_context.png)
 
-![Matryoshka truncation](assets/mrl.png)
+*Figure 4. Long-context gains, 512 → 2,048 tokens.*
 
-![dense vs hybrid retrieval](assets/bge_m3_modes.png)
+![Figure 5: Matryoshka truncation](assets/mrl.png)
 
-## Nemotron-3.5 and NVFP4
+*Figure 5. Matryoshka truncation.*
 
-![NVFP4 vs BF16 per dataset](assets/nvfp4_vs_bf16.png)
+![Figure 6: BGE-M3: dense vs hybrid retrieval](assets/bge_m3_modes.png)
 
-**Nemotron-3.5 is Nemotron-3 plus a vision tower.** The text weights of Nemotron-3.5-Embed-8B are bit-identical to Nemotron-3-Embed-8B (all 308 text tensors), and the 1B differs only in its token-embedding table (by at most one bf16 step). Scores match accordingly: native-4 76.9 vs 76.9 (8B), 68.1 vs 68.1 (1B). For Vietnamese text retrieval, upgrade only if you need image inputs.
+*Figure 6. BGE-M3: dense vs hybrid retrieval.*
 
-**NVFP4 costs little accuracy.** NVIDIA's NVFP4 checkpoints (4-bit weights and activations) were run as a faithful emulation: weights and each layer's inputs are quantised to FP4 exactly as the checkpoint specifies (using the `compressed-tensors` reference code), and the matrix multiply runs in bf16. NVFP4 minus BF16: native-4 -0.15 (8B), -0.15 (1B); all 13 sets -0.24 / -0.41. The largest drop is on the small PublicHealthQA set (77 queries). FP4 hardware may differ slightly in the order of the final accumulation.
+- **Nemotron-3.5 = Nemotron-3 plus a vision tower.** The 8B text weights are bit-identical to Nemotron-3-Embed-8B (all 308 text tensors); the 1B differs only in its token-embedding table (at most one bf16 step). Native-4: 76.9 vs 76.9 (8B), 68.1 vs 68.1 (1B). For Vietnamese text, upgrade only if you need image inputs.
+- **NVFP4 costs little accuracy.** NVFP4 minus BF16: native-4 -0.15 (8B), -0.15 (1B); all 13 sets -0.24 / -0.41. The largest drop is on the small PublicHealthQA set (77 queries).
+- **How NVFP4 accuracy was measured:** a faithful emulation with the `compressed-tensors` reference code. Weights and each layer's inputs are quantised to FP4 exactly as the checkpoint specifies; the matrix multiply runs in bf16, so only the final accumulation order can differ from FP4 hardware.
+
+![Figure 7: NVFP4 minus BF16 per dataset, Nemotron-3.5](assets/nvfp4_vs_bf16.png)
+
+*Figure 7. NVFP4 minus BF16 per dataset, Nemotron-3.5.*
 
 ## Speed and memory
 
-![peak memory, all models](assets/peak_memory.png)
+![Figure 8: Peak memory per model](assets/peak_memory.png)
 
-![throughput and peak memory](assets/speed.png)
+*Figure 8. Peak memory per model.*
+
+![Figure 9: Throughput and peak memory](assets/speed.png)
+
+*Figure 9. Throughput and peak memory.*
 
 | Model | Native-4 nDCG@10 | Docs/s | Doc tokens/s | Queries/s | Peak memory (GiB) | Weights (GiB) | Precision |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -164,9 +181,18 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | nemotron35-8b-nvfp4 ‡ | 76.8 | — | — | — | 5.7 | 5.0 | NVFP4 W4A4 (native FP4) |
 | nemotron35-1b-nvfp4 ‡ | 67.9 | — | — | — | 1.4 | 1.1 | NVFP4 W4A4 (native FP4) |
 
-**Where it was measured.** Docs/s, doc tokens/s and queries/s were measured on an NVIDIA GeForce RTX 4090 (24 GB). ‡ The NVFP4 checkpoints are left out of the throughput columns. Their memory was measured separately on an NVIDIA GB10 with native FP4 kernels (vLLM 0.34.0, PyTorch 2.14.0, CUTLASS FP4 matrix multiply, no CUDA graphs) on the same 2,048 documents and 818 queries, 512-token window, batched by tokens (8192 tokens per step) instead of 32 documents. Peak memory is PyTorch's exact peak allocation while encoding (weights + activations; these models have no KV cache), weights = memory after loading; the average while encoding was 5.03 GiB (nemotron35-8b-nvfp4) and 1.10 GiB (nemotron35-1b-nvfp4). Their accuracy comes from the emulation described in the Nemotron-3.5 section.
+**Notes**
 
-**Setup and precision.** Every other open model was measured one at a time on the same machine with nothing else running on it (PyTorch 2.15.0). Weights and activations are in **bf16** (bfloat16) for every model except BGE-M3 and its hybrid modes, which run in **fp16** (half precision); the Precision column shows it per model. All models use **the same batch size (32 documents per batch)**: 2,048 Zalo Legal documents and 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), each model in its own prompt format. A fixed batch makes memory and speed comparable across models; small models could run faster with larger batches. Absolute numbers depend on the hardware; the ranking and ratios are what transfer. OpenEmbed models (Qwen3.5 base) ran their linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so they are slower here than they can be. Nemotron-3.5 runs slightly faster than Nemotron-3 with the same text weights because it is encoded through the card's Transformers path (our own length-sorted batching) rather than sentence-transformers. `bge-m3-all` computes dense + sparse + ColBERT outputs in one pass. Raw data: [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
+- **Throughput** (docs/s, doc tokens/s, queries/s): measured on an NVIDIA GeForce RTX 4090 (24 GB), one model at a time with nothing else running (PyTorch 2.15.0).
+- **Workload:** 2,048 Zalo Legal documents + 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), **batch 32** for every model, each in its own prompt format. A fixed batch keeps models comparable; small models could run faster with larger batches.
+- **Precision:** bf16 (bfloat16) weights and activations, except BGE-M3 and its hybrid modes (fp16).
+- **Peak memory** = PyTorch's exact peak allocation while encoding (weights + activations); **Weights** = memory after loading.
+- **‡ NVFP4 checkpoints:** no throughput figure. Memory measured on an NVIDIA GB10 with native FP4 kernels (vLLM 0.34.0, PyTorch 2.14.0, CUTLASS FP4 matrix multiply, no CUDA graphs), same documents and queries, batched by 8192 tokens per step instead of 32 documents. These models have no KV cache. Average while encoding: 5.03 GiB (nemotron35-8b-nvfp4) and 1.10 GiB (nemotron35-1b-nvfp4).
+- **Absolute numbers depend on the hardware;** the ranking and ratios are what transfer.
+- **OpenEmbed** (Qwen3.5 base) ran its linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so it is slower here than it can be.
+- **Nemotron-3.5 vs Nemotron-3:** same text weights; 3.5 is slightly faster because it runs through the card's Transformers path with length-sorted batching instead of sentence-transformers.
+- **`bge-m3-all`** computes dense + sparse + ColBERT outputs in one pass.
+- **Raw data:** [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
 
 ## Datasets
 
