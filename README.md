@@ -2,7 +2,7 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**57 embedding models** (45 open, 12 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+**57 embedding models** (45 open, 12 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 320k documents, 63k queries). Exact search, no reranker.
 **Interactive explorer:** [huggingface.co/spaces/quocbao747/embedding-model-benchmark](https://huggingface.co/spaces/quocbao747/embedding-model-benchmark): pick datasets and metric, filter by memory, compare models.
 Updated 2026-12-05 19:14 GMT+7 · run in progress
 
@@ -17,7 +17,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
 - **NVFP4 on native FP4 hardware** (memory measured on an NVIDIA GB10): nemotron35-8b-nvfp4 scores 76.8 at 5.7 GiB peak, within 0.15 of its bf16 version at 34% of the memory; every open model that scores higher needs at least 16.8 GiB. nemotron35-1b-nvfp4 fits under 2 GiB (67.9, 1.4 GiB) but scores below aiteamvn-vn-v2 (70.9).
 - **aiteamvn-vn-v2** (#18 of 57 overall) is #1 of 57 on Zalo Legal (84.8) but #48 of 57 on the translated sets (39.9): a legal-text specialist.
-- **Qwen3-Embedding on ViQuAD** (qwen3-0.6b 11.5, qwen3-4b 16.5, qwen3-8b 11.9): not a broken model. The task stores each answer span as its own one-line document, and Qwen3 with its query instruction ranks such a snippet first for 97% of questions. On passages only it scores 70.0 / 70.5 (qwen3-0.6b, qwen3-4b); see Figure 2 notes.
+- **Qwen3-Embedding on ViQuAD** (qwen3-0.6b 11.5, qwen3-4b 16.5, qwen3-8b 11.9): not a broken model. The task stores each answer span as a separate document, and Qwen3 with its query instruction ranks another question's snippet first for 91% of questions (qwen3-0.6b). On passages only it scores 72.6 / 73.8 (qwen3-0.6b, qwen3-4b); see Figure 2 notes.
 - **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
 
 ## Scores per dataset
@@ -37,11 +37,11 @@ Outliers (◆) are cells at least 12 nDCG@10 points away from what the model's a
 
 **Why Qwen3-Embedding fails on ViQuAD** (re-run on the same data, nDCG@10):
 
-- **The task design:** every question has two relevant documents, the passage and the answer span stored as a separate document (e.g. "tháng 12 năm 1939"). 1,705 of the 2,490 documents are such snippets, and they are distractors for every other question.
-- **What Qwen3 does:** with its query instruction it ranks a snippet first for 97% (0.6B) and 94% (4B) of questions, usually a name from the question ("Stalin", "Iraq").
+- **The task design:** every question has two relevant documents, the passage and the answer span stored as a separate document (e.g. "tháng 12 năm 1939"). 1,936 of the 2,490 documents are such snippets (the other 554 are passages), and they are distractors for every other question.
+- **What Qwen3 does:** with its query instruction it ranks **another question's** snippet first for 91% (0.6B) and 85% (4B) of questions (harrier-0.6b: 13%), e.g. "1873" for a "when" question; only 16% (0.6B) and 8% (4B) of these wrong picks are a word taken straight from the question, such as "Stalin".
 - **Not a setup error:** the scores reproduce (11.5 and 16.5) with Qwen3's documented `Instruct: …\nQuery:` format on the official `mteb/VieQuADRetrieval` data.
-- **Not a general weakness:** on passages only (snippets removed) Qwen3 scores 70.0 (0.6B) and 70.5 (4B), 7–15 points below its fine-tunes (octen-0.6b 76.0, f2llm-v2-0.6b 77.5, harrier-0.6b 85.6).
-- **The instruction is the trigger:** without it Qwen3 scores 48.6 (0.6B) and 60.4 (4B), while removing it lowers f2llm-v2-0.6b (55.2 → 43.1), harrier-0.6b (61.3 → 35.0). This matters only for corpora full of very short snippets.
+- **Not a general weakness:** on passages only (snippets removed) Qwen3 scores 72.6 (0.6B) and 73.8 (4B), 6–16 points below its 0.6B fine-tunes (octen-0.6b 78.9, f2llm-v2-0.6b 80.7, harrier-0.6b 88.3).
+- **The instruction is the trigger:** without it Qwen3 scores 48.6 (0.6B) and 60.4 (4B), while removing it lowers f2llm-v2-0.6b (55.2 → 43.1), harrier-0.6b (61.3 → 35.0). This matters mainly for corpora that mix short snippets with passages.
 
 ## Accuracy vs model size
 
@@ -234,12 +234,12 @@ Outliers (◆) are cells at least 12 nDCG@10 points away from what the model's a
 
 ## Not yet benchmarked
 
-- **2,048-token window:** measured for 12 of 57 models (Zalo Legal + Tables only); openembed-0.8b has Tables only. Not yet run for the other 45, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, pplx-embed-v2-context-0.6b, openembed-9b, pplx-embed-v1-4b, cohere-embed-5-pro, gemini-embedding-001, f2llm-v2-8b.
+- **2,048-token window:** measured for 12 of 57 models on the long-document sets (Zalo Legal and Tables; TVPL too for 10 of them); openembed-0.8b has Tables only. Not yet run for the other 45, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, pplx-embed-v2-context-0.6b, openembed-9b, pplx-embed-v1-4b, cohere-embed-5-pro, gemini-embedding-001, f2llm-v2-8b.
 - **Matryoshka truncation:** measured for 13 models only. Every other model is scored at its full embedding size.
 - **Exact fp32 re-ranking:** 39 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
 - **NVFP4 throughput:** the NVFP4 checkpoints have memory figures (native FP4, measured on a separate machine) but no throughput in the speed table.
 - **Hybrid / sparse retrieval:** only BGE-M3 has sparse and multi-vector modes measured; its hybrid scores on the translated sets are carried over and not yet re-run with the current harness.
-- **Rerankers:** every score is first-stage retrieval; no reranker has been benchmarked. 35 rerankers from the families of the benchmarked embedding models are candidates:
+- **Rerankers:** every score is first-stage retrieval; no reranker has been benchmarked. 33 rerankers from the families of the benchmarked embedding models are candidates:
   - **Nemotron:** Nemotron-3.5-Rerank-8B (BF16, NVFP4) 8.38B, Nemotron-3.5-Rerank-1B (BF16, NVFP4) 1.55B, llama-nemotron-rerank-1b-v2 1.24B
   - **Qwen3 Embedding:** Qwen3-Reranker-8B 8.19B, Qwen3-Reranker-4B 4.02B, Qwen3-Reranker-0.6B 0.6B, Qwen3-VL-Reranker-8B 8.77B, Qwen3-VL-Reranker-2B 2.13B
   - **BAAI BGE:** bge-reranker-v2-m3 0.57B, bge-reranker-v2-gemma 2.51B, bge-reranker-v2-minicpm-layerwise 2.72B, bge-reranker-v2.5-gemma2-lightweight 9.24B
