@@ -1,5 +1,0 @@
-model,precision,n_queries,p50_ms,p95_ms,p99_ms,mean_ms
-bge-m3,fp16,1000,18.0,22.58,25.45,18.46
-embeddinggemma-2,fp32,1000,52.73,68.83,77.09,54.73
-embeddinggemma-2,fp16,1000,59.44,73.12,79.06,60.97
-qwen3-4b,fp16,1000,59.41,71.78,79.72,61.07

@@ -1,9 +1,0 @@
-model,hf_id,mode,precision,batch,max_len,n_docs,n_queries,docs_per_s,doc_tokens_per_s,queries_per_s,peak_vram_gib,weights_vram_gib,load_s,torch
-nemotron35-1b,nvidia/Nemotron-3.5-Embed-1B-BF16,dense,bf16,"length-sorted, token budget 32768 per batch",512,2048,818,177.24,50719.6,1685.3,3.89,2.13,1.49,2.15.0+cu132
-nemotron35-1b-nvfp4,nvidia/Nemotron-3.5-Embed-1B-NVFP4,dense,nvfp4-emulated,"length-sorted, token budget 16384 per batch",512,2048,818,78.65,22506.4,684.89,4.19,2.8,4.98,2.15.0+cu132
-granite-311m-multi-r2,ibm-granite/granite-embedding-311m-multilingual-r2,dense,bf16,256,512,2048,818,499.57,138969.2,5290.79,3.71,0.58,1.26,2.15.0+cu132
-granite-97m-multi-r2,ibm-granite/granite-embedding-97m-multilingual-r2,dense,bf16,512,512,2048,818,936.78,267279.2,10453.78,4.56,0.18,1.0,2.15.0+cu132
-nemotron3-1b,nvidia/Nemotron-3-Embed-1B-BF16,dense,bf16,128,512,2048,818,155.3,44440.6,1605.88,5.66,2.13,1.41,2.15.0+cu132
-nemotron35-8b,nvidia/Nemotron-3.5-Embed-8B-BF16,dense,bf16,"length-sorted, token budget 16384 per batch",512,2048,818,28.7,8212.2,259.73,16.76,14.81,2.54,2.15.0+cu132
-nemotron35-8b-nvfp4,nvidia/Nemotron-3.5-Embed-8B-NVFP4,dense,nvfp4-emulated,"length-sorted, token budget 8192 per batch",512,2048,818,15.74,4504.0,148.64,17.16,14.81,9.12,2.15.0+cu132
-nemotron3-8b,nvidia/Nemotron-3-Embed-8B-BF16,dense,bf16,64,512,2048,818,25.43,7277.7,253.46,18.71,14.81,2.7,2.15.0+cu132

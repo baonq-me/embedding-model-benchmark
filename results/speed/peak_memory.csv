@@ -1,4 +1,4 @@
-model,hf_id,precision,batch,max_len,n_docs,peak_gpu_memory_gib,weights_gib,note
+model,hf_id,precision,batch,max_len,n_docs,peak_memory_gib,weights_gib,note
 para-multi-minilm-l12,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,bf16,32,128,2048,0.25,0.22,
 me5-small,intfloat/multilingual-e5-small,bf16,32,512,2048,0.37,0.22,
 dvt-vn-emb,dangvantuan/vietnamese-embedding,bf16,32,256,2048,0.39,0.25,
