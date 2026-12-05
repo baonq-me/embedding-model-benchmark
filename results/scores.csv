@@ -174,6 +174,7 @@ text-embedding-3-small,OpenAI,,belebele-vie,BelebeleRetrieval,vi-native,512,api,
 text-embedding-3-small,OpenAI,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,1024,dense,True,82.9108,74.2222,80.0842,91.7778,98.1111,488,900,,,
 text-embedding-3-small,OpenAI,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,512,dense,True,81.2136,71.7778,78.1657,90.7778,97.7778,488,900,,,
 text-embedding-3-small,OpenAI,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,256,dense,True,77.546,68.4444,74.5093,87.1111,97.3333,488,900,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,1024,dense,False,84.4978,77.8889,82.322,91.3333,97.3333,488,900,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16,128,dense,False,95.906,92.3333,94.853,99.1111,99.7778,488,900,1.281,0.0,95.906
 voyage-4-lite,mongodb/voyage-4-lite,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,1024,dense,False,94.8704,90.7778,93.6938,98.4444,99.7778,488,900,,,
 voyage-4-lite,mongodb/voyage-4-lite,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,512,dense,True,94.1316,90.0,92.928,97.7778,99.6667,488,900,,,
@@ -270,6 +271,7 @@ text-embedding-3-small,OpenAI,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,153
 text-embedding-3-small,OpenAI,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,1024,dense,True,70.8095,58.9041,66.9313,82.9746,95.8904,451,511,,,
 text-embedding-3-small,OpenAI,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,512,dense,True,70.7507,59.4912,66.8602,83.1703,95.1076,451,511,,,
 text-embedding-3-small,OpenAI,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,256,dense,True,66.6948,54.0117,62.5772,79.6477,94.3249,451,511,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,1024,dense,False,68.0322,56.9472,64.5998,78.6693,93.1507,451,511,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16,128,dense,False,84.2073,74.9511,81.3837,92.955,98.4344,451,511,1.41,0.102,84.2073
 voyage-4-lite,mongodb/voyage-4-lite,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,1024,dense,False,82.9888,73.7769,80.1333,91.7808,98.2387,451,511,,,
 voyage-4-lite,mongodb/voyage-4-lite,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,512,dense,True,82.0224,72.6027,79.0121,91.3894,97.8474,451,511,,,
@@ -365,6 +367,7 @@ text-embedding-3-small,OpenAI,,publichealthqa-vi,PublicHealthQA,vi-native,512,ap
 text-embedding-3-small,OpenAI,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,1024,dense,True,71.67,54.5455,65.9936,89.6104,100.0,77,77,,,
 text-embedding-3-small,OpenAI,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,512,dense,True,72.6812,55.8442,66.9676,90.9091,100.0,77,77,,,
 text-embedding-3-small,OpenAI,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,256,dense,True,67.9098,49.3506,62.1697,85.7143,100.0,77,77,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,1024,dense,False,69.6835,51.9481,63.3601,89.6104,100.0,77,77,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16,128,dense,False,71.7593,51.9481,64.8877,93.5065,100.0,77,77,1.323,0.0649,71.7593
 voyage-4-lite,mongodb/voyage-4-lite,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,1024,dense,False,84.6547,70.1299,80.4597,97.4026,100.0,77,77,,,
 voyage-4-lite,mongodb/voyage-4-lite,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,512,dense,True,82.9958,64.9351,77.8824,98.7013,100.0,77,77,,,
@@ -474,6 +477,7 @@ text-embedding-3-small,OpenAI,,table-markdown,GreenNodeTableMarkdownRetrieval,vi
 text-embedding-3-small,OpenAI,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,1024,dense,True,32.6502,24.3776,29.6951,42.1223,62.5828,44678,35791,,,
 text-embedding-3-small,OpenAI,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,512,dense,True,31.2289,23.1567,28.3288,40.5381,60.9846,44678,35791,,,
 text-embedding-3-small,OpenAI,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,256,dense,True,28.4294,20.6309,25.6193,37.4563,57.2714,44678,35791,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,1024,dense,False,27.7091,20.4632,25.0959,36.0985,54.1784,44678,35791,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16,128,dense,False,57.8956,48.9704,54.854,67.5533,82.4453,44678,35791,1.774,0.3314,57.8991
 voyage-4-lite,mongodb/voyage-4-lite,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,1024,dense,False,43.7021,33.5503,40.1396,55.0641,75.315,44678,35791,,,
 voyage-4-lite,mongodb/voyage-4-lite,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,512,dense,True,42.1507,32.022,38.6142,53.4185,74.0549,44678,35791,,,
@@ -582,6 +586,7 @@ text-embedding-3-small,OpenAI,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1536,de
 text-embedding-3-small,OpenAI,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1024,dense,True,69.7394,57.6665,66.7927,82.554,94.1794,10576,9985,,,
 text-embedding-3-small,OpenAI,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,512,dense,True,68.2896,56.0541,65.313,81.247,93.3479,10576,9985,,,
 text-embedding-3-small,OpenAI,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,256,dense,True,64.8703,52.3085,61.7219,78.3327,91.8843,10576,9985,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1024,dense,False,70.6441,58.4677,67.5493,83.413,94.1346,10576,9985,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16,128,dense,False,78.7078,68.5929,76.5628,89.08,97.139,10576,9985,1.298,0.0822,78.7099
 voyage-4-lite,mongodb/voyage-4-lite,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1024,dense,False,82.0886,71.6575,79.8999,92.4816,98.4114,10576,9985,,,
 voyage-4-lite,mongodb/voyage-4-lite,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,512,dense,True,81.4312,70.8563,79.1486,92.1477,98.2228,10576,9985,,,
@@ -677,6 +682,7 @@ text-embedding-3-small,OpenAI,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,15
 text-embedding-3-small,OpenAI,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,1024,dense,True,43.8169,43.7012,55.2397,51.2451,80.6641,2490,2048,,,
 text-embedding-3-small,OpenAI,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,512,dense,True,42.3531,41.3086,53.0881,50.2197,79.7119,2490,2048,,,
 text-embedding-3-small,OpenAI,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,256,dense,True,39.3401,38.4277,49.4331,46.7529,76.9775,2490,2048,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,42.2571,44.043,55.3657,48.0957,72.9004,2490,2048,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16,128,dense,False,59.1628,81.4941,87.8449,55.8594,73.2178,2490,2048,1.568,0.0016,59.1742
 voyage-4-lite,mongodb/voyage-4-lite,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,63.5086,65.918,76.6109,71.5088,92.749,2490,2048,,,
 voyage-4-lite,mongodb/voyage-4-lite,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,512,dense,True,62.0993,64.3066,75.0663,69.9707,92.1387,2490,2048,,,
@@ -772,6 +778,7 @@ text-embedding-3-small,OpenAI,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32
 text-embedding-3-small,OpenAI,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,1024,dense,True,73.2554,62.21,69.6789,84.34,94.49,123972,10000,,,
 text-embedding-3-small,OpenAI,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,512,dense,True,71.7455,60.84,68.2247,82.76,93.68,123972,10000,,,
 text-embedding-3-small,OpenAI,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,256,dense,True,68.3401,57.53,64.8145,79.44,91.63,123972,10000,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,1024,dense,False,74.5953,64.03,71.1959,85.21,94.46,123972,10000,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16,128,dense,False,76.243,66.23,73.0284,86.22,94.71,123972,10000,1.375,0.0049,76.2285
 voyage-4-lite,mongodb/voyage-4-lite,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,1024,dense,False,82.3017,72.4,79.2159,91.84,98.14,123972,10000,,,
 voyage-4-lite,mongodb/voyage-4-lite,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,512,dense,True,81.1389,70.9,77.9252,91.11,97.82,123972,10000,,,
@@ -867,6 +874,7 @@ text-embedding-3-small,OpenAI,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,15
 text-embedding-3-small,OpenAI,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,1024,dense,True,89.0356,81.1337,86.606,96.5313,99.6616,240,1182,,,
 text-embedding-3-small,OpenAI,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,512,dense,True,87.7984,78.8494,85.0622,96.2775,99.4924,240,1182,,,
 text-embedding-3-small,OpenAI,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,256,dense,True,84.5779,74.2809,81.4051,94.3316,99.6616,240,1182,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,86.4276,77.3266,83.6961,94.8393,99.4924,240,1182,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16,128,dense,False,97.9726,95.4315,97.3197,99.9154,100.0,240,1182,1.329,0.0208,97.9726
 voyage-4-lite,mongodb/voyage-4-lite,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,96.6101,92.7242,95.587,99.6616,100.0,240,1182,,,
 voyage-4-lite,mongodb/voyage-4-lite,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,512,dense,True,96.4167,92.3858,95.3608,99.577,100.0,240,1182,,,
@@ -1008,6 +1016,7 @@ text-embedding-3-small,OpenAI,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,ap
 text-embedding-3-small,OpenAI,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,1024,dense,True,55.4265,38.3249,49.1577,74.7462,91.7513,61425,818,,,
 text-embedding-3-small,OpenAI,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,512,dense,True,53.3288,37.3096,47.526,71.3198,90.8629,61425,818,,,
 text-embedding-3-small,OpenAI,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,256,dense,True,46.1107,29.8223,40.2695,64.7208,87.1193,61425,818,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,1024,dense,False,55.7307,40.8629,49.8631,72.7792,89.3401,61425,818,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16,128,dense,False,68.1238,53.6802,62.8677,83.1853,96.764,61425,818,1.307,0.2002,67.708
 voyage-4-lite,mongodb/voyage-4-lite,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,1024,dense,False,68.1695,52.5381,63.1575,83.6929,96.2563,61425,818,,,
 voyage-4-lite,mongodb/voyage-4-lite,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,512,dense,True,67.6055,51.7766,62.3845,83.4391,95.6853,61425,818,,,
@@ -1106,6 +1115,7 @@ text-embedding-3-small,OpenAI,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,
 text-embedding-3-small,OpenAI,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,1024,dense,True,39.6378,19.0734,31.9674,64.3243,92.1236,8674,1295,,,
 text-embedding-3-small,OpenAI,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,512,dense,True,38.7627,18.6873,31.2754,62.8571,90.9653,8674,1295,,,
 text-embedding-3-small,OpenAI,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,256,dense,True,36.3903,17.1429,29.0944,60.0,88.3398,8674,1295,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,1024,dense,False,33.4244,15.2896,26.521,55.7529,86.1776,8674,1295,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16,128,dense,False,40.421,19.6139,32.6532,65.4826,90.8108,8674,1295,1.223,0.0604,40.4186
 voyage-4-lite,mongodb/voyage-4-lite,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,1024,dense,False,56.8341,31.8919,48.0594,84.7104,98.0695,8674,1295,,,
 voyage-4-lite,mongodb/voyage-4-lite,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,512,dense,True,55.8794,31.6602,47.3127,83.166,97.9151,8674,1295,,,
@@ -1208,6 +1218,7 @@ text-embedding-3-small,OpenAI,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,15
 text-embedding-3-small,OpenAI,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,1024,dense,True,20.3372,18.4697,25.1012,26.0274,48.5444,57638,384,,,
 text-embedding-3-small,OpenAI,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,512,dense,True,19.6112,19.5251,25.0812,23.3672,47.2507,57638,384,,,
 text-embedding-3-small,OpenAI,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,256,dense,True,17.6532,17.1504,22.24,21.732,41.596,57638,384,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,1024,dense,False,22.3513,21.8997,28.4403,26.569,46.0316,57638,384,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16,128,dense,False,26.0023,26.3852,33.6127,30.3489,52.9111,57638,384,1.266,0.0622,26.0376
 voyage-4-lite,mongodb/voyage-4-lite,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,1024,dense,False,41.5042,40.8971,49.2722,48.156,72.3308,57638,384,,,
 voyage-4-lite,mongodb/voyage-4-lite,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,512,dense,True,39.7619,38.2586,47.8574,45.8635,71.4064,57638,384,,,
@@ -1307,6 +1318,7 @@ text-embedding-3-small,OpenAI,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp3
 text-embedding-3-small,OpenAI,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,1024,dense,True,26.4835,34.9398,43.3625,13.9368,26.2849,3618,166,,,
 text-embedding-3-small,OpenAI,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,512,dense,True,25.6292,33.7349,42.0171,13.1595,25.7375,3618,166,,,
 text-embedding-3-small,OpenAI,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,256,dense,True,23.5772,33.1325,39.9077,12.7757,22.8433,3618,166,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,1024,dense,False,26.7852,36.1446,44.3189,13.8191,21.9984,3618,166,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16,128,dense,False,31.5192,44.5783,51.1319,14.8603,25.7693,3618,166,1.383,0.4099,31.5208
 voyage-4-lite,mongodb/voyage-4-lite,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,1024,dense,False,34.5593,43.9759,53.0852,17.2074,32.8537,3618,166,,,
 voyage-4-lite,mongodb/voyage-4-lite,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,512,dense,True,33.1662,40.3614,50.8393,16.7217,31.8605,3618,166,,,
@@ -1410,6 +1422,7 @@ text-embedding-3-small,OpenAI,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,
 text-embedding-3-small,OpenAI,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,1024,dense,True,55.3395,43.2836,52.4449,66.8284,88.806,5183,134,,,
 text-embedding-3-small,OpenAI,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,512,dense,True,54.3787,44.0299,51.7676,65.398,88.806,5183,134,,,
 text-embedding-3-small,OpenAI,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,256,dense,True,49.0124,36.5672,45.5757,61.9154,83.3955,5183,134,,,
+titan-embed-text-v2,amazon/titan-embed-text-v2,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,1024,dense,False,53.5845,41.791,51.1555,64.7761,86.3184,5183,134,,,
 vintern-emb-1b,5CD-AI/Vintern-Embedding-1B,0.938,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16,128,dense,False,64.4838,55.9701,61.7055,76.0199,88.2836,5183,134,1.338,0.2608,64.4928
 voyage-4-lite,mongodb/voyage-4-lite,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,1024,dense,False,70.4893,58.209,67.3496,82.6244,94.7761,5183,134,,,
 voyage-4-lite,mongodb/voyage-4-lite,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,512,dense,True,67.6783,55.2239,64.7738,79.6393,94.7761,5183,134,,,
