@@ -2,11 +2,19 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**51 open embedding models** scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
+**51 embedding models** (45 open, 6 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 340k documents, 80k queries). Exact search, no reranker.
 Updated 2026-12-05 05:01 GMT+7 · complete
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
 
+
+## Key findings
+
+- **Best overall:** nemotron35-8b (76.9 native-4 nDCG@10). Best API model: gemini-embedding-2 (75.9, #4).
+- **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
+- **Legal text:** aiteamvn-vn-v2 has the top Zalo Legal score of all 51 models (84.8), but scores only 39.9 on the translated sets.
+- **Qwen3-Embedding-4B** ranks #27 (68.3): #7 of 51 on Zalo Legal (76.5) but weak on ViQuAD (16.5), which pulls its average down.
+- **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
 
 ## Scores per dataset
 
@@ -174,5 +182,5 @@ Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 were also scored on English BEIR
 - [docs/datasets.md](docs/datasets.md): every dataset, its source, size, domain and license
 - [docs/models.md](docs/models.md): every model, its size, input format and licence
 - [docs/results.md](docs/results.md): raw-data formats
-- `results/`: **raw data for analysis**, both runs merged. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
+- `results/`: **raw data for analysis**, one schema. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
 - `code/`: the harness
