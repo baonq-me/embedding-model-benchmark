@@ -81,6 +81,14 @@ MODELS = {
     "dvt-vn-doc-emb": ("dangvantuan/vietnamese-document-embedding", "plain_trc", 512, 128),
     "me5-small": ("intfloat/multilingual-e5-small", "e5", 512, 512),
     "me5-large": ("intfloat/multilingual-e5-large", "e5", 512, 128),
+    # 2026-12-06: law_search models (Iambestfeed/law_search), Halong and GreenNode. Formats from each card / ST config.
+    "halong": ("contextboxai/halong_embedding", "plain", 512, 256),                          # me5-base fine-tune, mean pooling, no prefixes
+    "bkai-vn-bi": ("bkai-foundation-models/vietnamese-bi-encoder", "pyvi", 256, 512),          # PhoBERT-base-v2, pyvi, mean pooling
+    "dek21-hcmute": ("huyydangg/huydang-dek21-embedding", "pyvi", 256, 512),                  # = DEk21_hcmute_embedding (renamed); bkai fine-tune
+    "simcse-phobert": ("VoVanPhuc/sup-SimCSE-VietNamese-phobert-base", "pyvi", 256, 512),     # card's sentence-transformers recipe (mean pooling)
+    "greennode-e5-large-vn": ("GreenNode/GreenNode-Embedding-E5-Large-VN-V1", "plain", 512, 128),  # CLS; card prompts are empty
+    "greennode-large-vn": ("GreenNode/GreenNode-Embedding-Large-VN-V1", "plain", 512, 128),        # CLS, 8k model scored at 512
+    "greennode-large-vn-mixed": ("GreenNode/GreenNode-Embedding-Large-VN-Mixed-V1", "plain", 512, 128),  # gated
 }
 def _jina4_text_only(mod):
     """jina-v4's custom_st.tokenize treats any string starting with "http" as an image URL (downloads it) and any string
