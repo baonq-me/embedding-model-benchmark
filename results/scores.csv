@@ -98,6 +98,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,belebele-vie,BelebeleRetrieval,vi-native,
 cohere-embed-5-pro,cohere/embed-5-pro,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,1024,dense,True,95.6916,92.1111,94.6975,98.6667,99.6667,488,900,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,512,dense,True,95.114,91.1111,93.9519,98.6667,99.5556,488,900,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,256,dense,True,93.7464,89.4444,92.4359,97.7778,99.5556,488,900,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,belebele-vie,BelebeleRetrieval,vi-native,512,api,fp32,1024,dense,False,94.4573,90.0,93.1822,98.3333,99.6667,488,900,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16,768,dense,False,92.4444,86.1111,90.6786,97.7778,99.5556,488,900,1.203,0.0,92.4402
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,belebele-vie,BelebeleRetrieval,vi-native,256,bf16,bf16,768,dense,False,84.0574,73.0,80.6369,94.4444,98.5556,488,900,1.19,0.0143,
 embeddinggemma-2,google/embeddinggemma-2,0.271,belebele-vie,BelebeleRetrieval,vi-native,512,bf16,bf16,768,dense,False,94.0746,89.6667,92.8469,98.0,99.6667,488,900,1.238,0.0,94.1413
@@ -194,6 +195,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,mlqa-vie,MLQARetrieval,vi-native,512,api,
 cohere-embed-5-pro,cohere/embed-5-pro,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,1024,dense,True,84.0166,74.1683,80.9501,93.5421,99.0215,451,511,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,512,dense,True,83.3126,73.3855,80.3208,92.5636,99.2172,451,511,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,256,dense,True,80.3554,69.863,77.1702,90.2153,97.8474,451,511,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,mlqa-vie,MLQARetrieval,vi-native,512,api,fp32,1024,dense,False,81.1594,70.2544,77.7979,91.5851,98.6301,451,511,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16,768,dense,False,81.9005,71.4286,78.4432,92.3679,99.0215,451,511,1.266,0.0887,81.82
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,mlqa-vie,MLQARetrieval,vi-native,256,bf16,bf16,768,dense,False,69.4029,54.5988,64.6058,84.9315,95.3033,451,511,1.285,0.2905,
 embeddinggemma-2,google/embeddinggemma-2,0.271,mlqa-vie,MLQARetrieval,vi-native,512,bf16,bf16,768,dense,False,81.327,70.2544,78.2013,91.7808,98.0431,451,511,1.351,0.0976,81.5611
@@ -291,6 +293,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,publichealthqa-vi,PublicHealthQA,vi-nativ
 cohere-embed-5-pro,cohere/embed-5-pro,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,1024,dense,True,84.001,70.1299,80.0015,96.1039,100.0,77,77,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,512,dense,True,83.2879,67.5325,79.026,96.1039,100.0,77,77,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,256,dense,True,82.9673,67.5325,78.2143,97.4026,100.0,77,77,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,publichealthqa-vi,PublicHealthQA,vi-native,512,api,fp32,1024,dense,False,84.2647,70.1299,80.0593,97.4026,100.0,77,77,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16,768,dense,False,76.8971,61.039,72.6732,90.9091,100.0,77,77,1.23,0.039,77.1495
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,publichealthqa-vi,PublicHealthQA,vi-native,256,bf16,bf16,768,dense,False,68.5647,49.3506,62.2325,88.3117,100.0,77,77,1.238,0.2208,
 embeddinggemma-2,google/embeddinggemma-2,0.271,publichealthqa-vi,PublicHealthQA,vi-native,512,bf16,bf16,768,dense,False,66.3773,48.0519,61.3502,84.4156,100.0,77,77,1.323,0.0649,66.9311
@@ -392,6 +395,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,table-markdown,GreenNodeTableMarkdownRetr
 cohere-embed-5-pro,cohere/embed-5-pro,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,1024,dense,True,48.2019,38.1576,44.6835,59.4283,78.964,44678,35791,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,512,dense,True,46.914,36.9842,43.4136,58.104,77.8184,44678,35791,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,256,dense,True,44.0163,34.355,40.589,54.9747,75.1474,44678,35791,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,api,fp32,1024,dense,False,39.3217,30.3065,36.1507,49.451,68.9643,44678,35791,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16,768,dense,False,32.9048,24.4112,29.8411,42.6588,62.7029,44678,35791,1.506,0.1645,32.8842
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,256,bf16,bf16,768,dense,False,21.8052,14.8725,19.218,30.1165,49.7946,44678,35791,1.509,0.8936,
 embeddinggemma-2,google/embeddinggemma-2,0.271,table-markdown,GreenNodeTableMarkdownRetrieval,vi-native,512,bf16,bf16,768,dense,False,41.0979,31.8181,37.8465,51.5688,71.0905,44678,35791,1.777,0.3437,41.099
@@ -502,6 +506,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,tvpl,TVPLRetrieval,vi-native,512,api,fp32
 cohere-embed-5-pro,cohere/embed-5-pro,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1024,dense,True,84.1493,74.0811,82.0744,94.198,98.9067,10576,9985,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,512,dense,True,83.5099,73.2999,81.381,93.7648,98.8015,10576,9985,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,256,dense,True,81.8549,71.1067,79.5845,92.6344,98.4034,10576,9985,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,tvpl,TVPLRetrieval,vi-native,512,api,fp32,1024,dense,False,81.7367,70.8463,79.3776,92.5463,98.118,10576,9985,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16,768,dense,False,75.2644,63.1147,72.2595,87.9529,96.7268,10576,9985,1.171,0.0548,75.1965
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,tvpl,TVPLRetrieval,vi-native,256,bf16,bf16,768,dense,False,65.8714,51.7576,62.2571,80.9878,94.5512,10576,9985,1.238,0.3984,
 embeddinggemma-2,google/embeddinggemma-2,0.271,tvpl,TVPLRetrieval,vi-native,512,bf16,bf16,768,dense,False,76.676,64.8873,74.0176,88.7857,97.301,10576,9985,1.286,0.0827,76.6735
@@ -606,6 +611,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,viquad,VieQuADRetrieval,vi-native,512,api
 cohere-embed-5-pro,cohere/embed-5-pro,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,1024,dense,True,60.6817,73.3398,82.6721,62.8906,89.2578,2490,2048,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,512,dense,True,59.6693,72.8027,82.0805,61.499,87.8662,2490,2048,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,256,dense,True,56.7809,69.0918,78.8548,58.8135,84.9609,2490,2048,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,viquad,VieQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,60.0814,71.5332,80.5442,63.208,87.8174,2490,2048,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16,768,dense,False,49.5446,48.5352,62.927,57.5195,83.9844,2490,2048,1.544,0.0012,49.72
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,viquad,VieQuADRetrieval,vi-native,256,bf16,bf16,768,dense,False,35.8752,31.8359,44.9926,44.6045,77.6367,2490,2048,1.504,0.0422,
 embeddinggemma-2,google/embeddinggemma-2,0.271,viquad,VieQuADRetrieval,vi-native,512,bf16,bf16,768,dense,False,56.6502,65.8203,76.1542,59.8877,83.1055,2490,2048,1.588,0.0012,56.6384
@@ -702,6 +708,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,webfaq-vie,WebFAQRetrieval,vi-native,512,
 cohere-embed-5-pro,cohere/embed-5-pro,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,1024,dense,True,84.1266,74.09,81.0432,93.68,99.18,123972,10000,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,512,dense,True,83.1395,73.04,80.0048,92.78,99.02,123972,10000,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,256,dense,True,81.0957,70.46,77.7443,91.44,98.47,123972,10000,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,webfaq-vie,WebFAQRetrieval,vi-native,512,api,fp32,1024,dense,False,84.8158,75.32,81.8663,93.94,99.38,123972,10000,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16,768,dense,False,75.5169,63.6,71.7525,87.16,96.12,123972,10000,1.278,0.0034,75.5067
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,webfaq-vie,WebFAQRetrieval,vi-native,256,bf16,bf16,768,dense,False,53.8245,41.95,49.7204,66.83,83.42,123972,10000,1.293,0.028,
 embeddinggemma-2,google/embeddinggemma-2,0.271,webfaq-vie,WebFAQRetrieval,vi-native,512,bf16,bf16,768,dense,False,73.1415,61.17,69.2747,85.27,96.03,123972,10000,1.366,0.0039,73.1464
@@ -798,6 +805,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,xquad-vi,XQuADRetrieval,vi-native,512,api
 cohere-embed-5-pro,cohere/embed-5-pro,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,1024,dense,True,96.9429,93.1472,96.0336,99.577,100.0,240,1182,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,512,dense,True,96.6921,92.555,95.6544,99.7462,100.0,240,1182,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,256,dense,True,95.9406,91.1168,94.6894,99.6616,100.0,240,1182,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,xquad-vi,XQuADRetrieval,vi-native,512,api,fp32,1024,dense,False,95.7778,91.286,94.543,99.4924,100.0,240,1182,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16,768,dense,False,94.4641,88.5787,93.1211,99.2386,100.0,240,1182,1.214,0.0125,94.6675
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,xquad-vi,XQuADRetrieval,vi-native,256,bf16,bf16,768,dense,False,86.4591,75.1269,83.2612,96.4467,99.4078,240,1182,1.225,0.2292,
 embeddinggemma-2,google/embeddinggemma-2,0.271,xquad-vi,XQuADRetrieval,vi-native,512,bf16,bf16,768,dense,False,95.1442,89.9323,93.7959,99.4924,100.0,240,1182,1.277,0.0125,95.2136
@@ -919,6 +927,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,zalo-legal,ZacLegalTextRetrieval,vi-nativ
 cohere-embed-5-pro,cohere/embed-5-pro,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,1024,dense,True,72.906,55.8376,67.1171,89.8477,98.6675,61425,818,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,512,dense,True,72.6863,55.8376,67.0696,89.0228,98.2868,61425,818,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,256,dense,True,66.3707,49.6193,60.1471,84.6447,96.2563,61425,818,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,zalo-legal,ZacLegalTextRetrieval,vi-native,512,api,fp32,1024,dense,False,69.1828,51.7766,63.2784,87.6904,97.3985,61425,818,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,zalo-legal,ZacLegalTextRetrieval,vi-native,512,bf16,bf16,768,dense,False,64.8589,47.9695,59.0366,82.0431,95.0508,61425,818,1.149,0.168,64.5574
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,zalo-legal,ZacLegalTextRetrieval,vi-native,256,bf16,bf16,768,dense,False,48.1725,33.3756,42.3153,63.769,86.6117,61425,818,1.197,0.4424,
 embeddinggemma-2,google/embeddinggemma-2,0.271,zalo-legal,ZacLegalTextRetrieval,vi-native,512,fp16,fp16,768,dense,False,69.5956,53.934,64.3544,84.1371,96.764,61425,818,,,69.2671
@@ -1039,6 +1048,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,arguana-vn,ArguAna-VN,vi-translated,512,a
 cohere-embed-5-pro,cohere/embed-5-pro,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,1024,dense,True,49.7042,23.9382,39.9924,81.0811,98.0695,8674,1295,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,512,dense,True,48.589,23.3205,39.1584,78.9961,97.8378,8674,1295,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,256,dense,True,46.0299,21.4672,36.7284,76.139,97.2201,8674,1295,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,arguana-vn,ArguAna-VN,vi-translated,512,api,fp32,1024,dense,False,54.228,28.4942,45.4784,81.9305,97.3745,8674,1295,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,arguana-vn,ArguAna-VN,vi-translated,512,bf16,bf16,768,dense,False,54.6359,29.6525,46.4482,82.471,97.6062,8674,1295,1.139,0.0433,55.1729
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,arguana-vn,ArguAna-VN,vi-translated,256,bf16,bf16,768,dense,False,39.0071,17.1429,31.379,66.0232,93.2819,8674,1295,1.166,0.461,
 embeddinggemma-2,google/embeddinggemma-2,0.271,arguana-vn,ArguAna-VN,vi-translated,512,fp32,fp32,768,dense,False,53.9183,28.3398,44.8627,82.7799,97.7606,8674,1295,,,53.9183
@@ -1138,6 +1148,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,fiqa-vn,FiQA2018-VN,vi-translated,512,api
 cohere-embed-5-pro,cohere/embed-5-pro,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,1024,dense,True,38.1361,36.4116,45.6894,45.4212,71.5079,57638,384,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,512,dense,True,37.8581,36.6755,45.5695,44.9934,69.8409,57638,384,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,256,dense,True,34.8277,32.7177,42.2625,42.8198,67.5864,57638,384,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,fiqa-vn,FiQA2018-VN,vi-translated,512,api,fp32,1024,dense,False,33.66,32.4538,40.9816,40.4209,65.005,57638,384,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,fiqa-vn,FiQA2018-VN,vi-translated,512,bf16,bf16,768,dense,False,31.1246,30.0792,38.2521,37.4421,60.0787,57638,384,1.218,0.0559,30.9571
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,fiqa-vn,FiQA2018-VN,vi-translated,256,bf16,bf16,768,dense,False,11.6183,10.0264,14.7789,15.7254,36.0381,57638,384,1.234,0.2443,
 embeddinggemma-2,google/embeddinggemma-2,0.271,fiqa-vn,FiQA2018-VN,vi-translated,512,fp16,fp16,768,dense,False,27.9677,25.8575,34.3874,34.9411,57.3157,57638,384,,,28.1683
@@ -1241,6 +1252,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,nfcorpus-vn,NFCorpus-VN,vi-translated,512
 cohere-embed-5-pro,cohere/embed-5-pro,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,1024,dense,True,38.685,46.988,56.5378,19.2361,36.1094,3618,166,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,512,dense,True,38.5571,48.1928,57.9384,19.2948,35.8279,3618,166,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,256,dense,True,37.1722,46.988,56.975,18.3429,34.1191,3618,166,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,nfcorpus-vn,NFCorpus-VN,vi-translated,512,api,fp32,1024,dense,False,32.7152,37.3494,49.4456,16.825,29.8676,3618,166,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,nfcorpus-vn,NFCorpus-VN,vi-translated,512,bf16,bf16,768,dense,False,30.483,35.5422,47.0704,16.0084,30.3091,3618,166,1.259,0.2645,30.5704
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,nfcorpus-vn,NFCorpus-VN,vi-translated,256,bf16,bf16,768,dense,False,19.2424,27.1084,34.8097,7.9894,20.4185,3618,166,1.249,0.8767,
 embeddinggemma-2,google/embeddinggemma-2,0.271,nfcorpus-vn,NFCorpus-VN,vi-translated,512,fp32,fp32,768,dense,False,32.9777,40.9639,50.7368,16.6751,31.3729,3618,166,,,32.9777
@@ -1341,6 +1353,7 @@ cohere-embed-5-pro,cohere/embed-5-pro,,scifact-vn,SciFact-VN,vi-translated,512,a
 cohere-embed-5-pro,cohere/embed-5-pro,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,1024,dense,True,72.4455,58.209,68.4242,87.0647,97.7612,5183,134,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,512,dense,True,70.8824,58.209,67.2735,84.8259,95.5224,5183,134,,,
 cohere-embed-5-pro,cohere/embed-5-pro,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,256,dense,True,68.792,55.2239,64.7655,82.9602,94.0299,5183,134,,,
+cohere-embed-multilingual-v3,cohere/embed-multilingual-v3.0,,scifact-vn,SciFact-VN,vi-translated,512,api,fp32,1024,dense,False,63.2393,52.9851,60.9669,73.8557,92.5373,5183,134,,,
 dvt-vn-doc-emb,dangvantuan/vietnamese-document-embedding,0.305,scifact-vn,SciFact-VN,vi-translated,512,bf16,bf16,768,dense,False,62.8944,51.4925,60.4951,74.7264,94.7761,5183,134,1.258,0.1813,63.1181
 dvt-vn-emb,dangvantuan/vietnamese-embedding,0.135,scifact-vn,SciFact-VN,vi-translated,256,bf16,bf16,768,dense,False,30.2653,19.403,28.2522,43.4826,67.7612,5183,134,1.26,0.836,
 embeddinggemma-2,google/embeddinggemma-2,0.271,scifact-vn,SciFact-VN,vi-translated,512,fp32,fp32,768,dense,False,68.357,56.7164,65.1093,78.7065,93.2836,5183,134,,,68.357
