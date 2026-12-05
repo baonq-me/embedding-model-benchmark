@@ -186,11 +186,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Throughput** (docs/s, doc tokens/s, queries/s): measured on an NVIDIA GeForce RTX 4090 (24 GB), one model at a time with nothing else running (PyTorch 2.15.0).
 - **Workload:** 2,048 Zalo Legal documents + 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), **batch 32** for every model, each in its own prompt format. A fixed batch keeps models comparable; small models could run faster with larger batches.
 - **Precision:** bf16 (bfloat16) weights and activations, except BGE-M3 and its hybrid modes (fp16).
-- **Peak memory** = PyTorch's exact peak allocation while encoding (weights + activations); **Weights** = memory after loading.
 - **‡ NVFP4 checkpoints:** no throughput figure. Memory measured on an NVIDIA GB10 with native FP4 kernels (vLLM 0.34.0, PyTorch 2.14.0, CUTLASS FP4 matrix multiply, no CUDA graphs), same documents and queries, batched by 8192 tokens per step instead of 32 documents. These models have no KV cache. Average while encoding: 5.03 GiB (nemotron35-8b-nvfp4) and 1.10 GiB (nemotron35-1b-nvfp4).
-- **Absolute numbers depend on the hardware;** the ranking and ratios are what transfer.
-- **OpenEmbed** (Qwen3.5 base) ran its linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so it is slower here than it can be.
-- **Nemotron-3.5 vs Nemotron-3:** same text weights; 3.5 is slightly faster because it runs through the card's Transformers path with length-sorted batching instead of sentence-transformers.
 - **`bge-m3-all`** computes dense + sparse + ColBERT outputs in one pass.
 - **Raw data:** [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
 
@@ -212,17 +208,13 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 | ArguAna-VN (translated) | Counter-arguments | 8,674 | 1,295 | [`GreenNode/arguana-vn`](https://huggingface.co/datasets/GreenNode/arguana-vn) |
 | FiQA-VN (translated) | Finance Q&A | 57,638 | 384 | [`GreenNode/fiqa-vn`](https://huggingface.co/datasets/GreenNode/fiqa-vn) |
 
-Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 were also scored on English BEIR (SciFact, NFCorpus, ArguAna, FiQA, TREC-COVID) and TREC-COVID-VN; see [docs/datasets.md](docs/datasets.md).
-
 ## Not yet benchmarked
 
 - **2,048-token window:** measured for 12 of 57 models (Zalo Legal + Tables only); openembed-0.8b has Tables only. Not yet run for the other 45, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, pplx-embed-v2-context-0.6b, openembed-9b, pplx-embed-v1-4b, cohere-embed-5-pro, gemini-embedding-001, f2llm-v2-8b.
 - **Matryoshka truncation:** measured for 13 models only. Every other model is scored at its full embedding size.
 - **Exact fp32 re-ranking:** 39 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
 - **NVFP4 throughput:** the NVFP4 checkpoints have memory figures (native FP4, measured on a separate machine) but no throughput in the speed table.
-- **API models:** no throughput or latency figures (network-bound, not comparable).
 - **Hybrid / sparse retrieval:** only BGE-M3 has sparse and multi-vector modes measured; its hybrid scores on the translated sets are carried over and not yet re-run with the current harness.
-- **English BEIR and TREC-COVID-VN:** scored for 3 models only (Qwen3-Embedding-4B, BGE-M3, EmbeddingGemma 2).
 - **Rerankers:** no reranker stage has been benchmarked; every score is first-stage retrieval.
 
 ## Documentation
