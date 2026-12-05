@@ -17,7 +17,7 @@ Updated 2026-12-05 19:14 GMT+7 · run in progress
 - **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
 - **NVFP4 on native FP4 hardware** (memory measured on an NVIDIA GB10): nemotron35-8b-nvfp4 scores 76.8 at 5.7 GiB peak, within 0.15 of its bf16 version at 34% of the memory; every open model that scores higher needs at least 16.8 GiB. nemotron35-1b-nvfp4 fits under 2 GiB (67.9, 1.4 GiB) but scores below aiteamvn-vn-v2 (70.9).
 - **aiteamvn-vn-v2** (#18 of 57 overall) is #1 of 57 on Zalo Legal (84.8) but #48 of 57 on the translated sets (39.9): a legal-text specialist.
-- **Qwen3-Embedding-4B** ranks #32 (68.3): #7 of 57 on Zalo Legal (76.5) but weak on ViQuAD (16.5), which pulls its average down.
+- **Qwen3-Embedding on ViQuAD** (qwen3-0.6b 11.5, qwen3-4b 16.5, qwen3-8b 11.9): not a broken model. The task stores each answer span as its own one-line document, and Qwen3 with its query instruction ranks such a snippet first for 97% of questions. On passages only it scores 70.0 / 70.5 (qwen3-0.6b, qwen3-4b); see Figure 2 notes.
 - **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
 
 ## Scores per dataset
@@ -34,6 +34,14 @@ Outliers (◆) are cells at least 12 nDCG@10 points away from what the model's a
 - **jina-v3** ▼ low on ArguAna-VN (37.9)
 - **vintern-emb-1b** ▲ high on Tables (57.9)
 - **aiteamvn-vn, aiteamvn-vn-v2** ▲ high on Zalo Legal (84.3, 84.8)
+
+**Why Qwen3-Embedding fails on ViQuAD** (re-run on the same data, nDCG@10):
+
+- **The task design:** every question has two relevant documents, the passage and the answer span stored as a separate document (e.g. "tháng 12 năm 1939"). 1,705 of the 2,490 documents are such snippets, and they are distractors for every other question.
+- **What Qwen3 does:** with its query instruction it ranks a snippet first for 97% (0.6B) and 94% (4B) of questions, usually a name from the question ("Stalin", "Iraq").
+- **Not a setup error:** the scores reproduce (11.5 and 16.5) with Qwen3's documented `Instruct: …\nQuery:` format on the official `mteb/VieQuADRetrieval` data.
+- **Not a general weakness:** on passages only (snippets removed) Qwen3 scores 70.0 (0.6B) and 70.5 (4B), 7–15 points below its fine-tunes (octen-0.6b 76.0, f2llm-v2-0.6b 77.5, harrier-0.6b 85.6).
+- **The instruction is the trigger:** without it Qwen3 scores 48.6 (0.6B) and 60.4 (4B), while removing it lowers f2llm-v2-0.6b (55.2 → 43.1), harrier-0.6b (61.3 → 35.0). This matters only for corpora full of very short snippets.
 
 ## Accuracy vs model size
 
