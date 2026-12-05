@@ -58,6 +58,12 @@ Query: on queries · last-token pooling · Qwen3 base | Apache-2.0 |
 | `gemini-embedding-001` | [google/gemini-embedding-001 (API via OpenRouter)](https://openrouter.ai/google/gemini-embedding-001) | n/a | multilingual | input_type query / document (provider pinned to Google Vertex, where document mode takes effect) · first 512 cl100k tokens | commercial API |
 | `voyage-4-lite` | [mongodb/voyage-4-lite (API via OpenRouter)](https://openrouter.ai/mongodb/voyage-4-lite) | n/a | multilingual | input_type query / document · first 512 cl100k tokens | commercial API |
 | `pplx-embed-v1-0.6b` | [perplexity/pplx-embed-v1-0.6b (API via OpenRouter)](https://openrouter.ai/perplexity/pplx-embed-v1-0.6b) | 0.6B | multilingual | plain text (input_type has no effect) · first 512 cl100k tokens | commercial API |
+| `pplx-embed-v1-4b` | [perplexity/pplx-embed-v1-4b (API via OpenRouter)](https://openrouter.ai/perplexity/pplx-embed-v1-4b) | 4.02B | multilingual | plain text (input_type has no effect) · first 512 cl100k tokens | commercial API |
+| `pplx-embed-v2-context-0.6b` | [perplexity/pplx-embed-v2-context-0.6b (API via OpenRouter)](https://openrouter.ai/perplexity/pplx-embed-v2-context-0.6b) | 0.6B | multilingual | input_type query / document (required) · each document embedded on its own (no multi-chunk context) · first 512 cl100k tokens | commercial API |
+| `cohere-embed-multilingual-v3` | [cohere/embed-multilingual-v3.0 (API via OpenRouter)](https://openrouter.ai/cohere/embed-multilingual-v3.0) | n/a | multilingual | input_type search_query / search_document · first 512 cl100k tokens | commercial API |
+| `cohere-embed-5-fast` | [cohere/embed-5-fast (API via OpenRouter)](https://openrouter.ai/cohere/embed-5-fast) | n/a | multilingual | input_type search_query / search_document · first 512 cl100k tokens | commercial API |
+| `cohere-embed-5-pro` | [cohere/embed-5-pro (API via OpenRouter)](https://openrouter.ai/cohere/embed-5-pro) | n/a | multilingual | input_type search_query / search_document · first 512 cl100k tokens | commercial API |
+| `titan-embed-text-v2` | [amazon/titan-embed-text-v2 (API via OpenRouter)](https://openrouter.ai/amazon/titan-embed-text-v2) | n/a | multilingual | plain text (input_type has no effect) · first 512 cl100k tokens | commercial API |
 
 ## Excluded
 
