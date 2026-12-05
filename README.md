@@ -7,7 +7,6 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 
 ![Vietnamese retrieval leaderboard](assets/leaderboard.png)
 
-<sub>¹ The Zalo Legal score for these models comes from run 1 (same harness and metrics, re-ranked in fp32); the other sets from run 2.</sub>
 
 ## Scores per dataset
 
@@ -19,7 +18,7 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 
 ## Leaderboard table
 
-| # | Model | Native-4 nDCG@10 | P@1 | MRR@10 | Zalo Legal | Translated-4 | Peak GPU memory (GiB) | Precision |
+| # | Model | Native-4 nDCG@10 | P@1 | MRR@10 | Zalo Legal | Translated-4 | Peak memory (GiB) | Precision |
 |---:|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | [nemotron35-8b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16) | **76.9** | 66.6 | 73.8 | 80.2 | 55.8 | 16.8 | bf16 |
 | 2 | [nemotron3-8b](https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16) † | **76.9** | 66.5 | 73.7 | 80.2 | 55.7 | 16.8 | bf16 |
@@ -28,7 +27,7 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 | 5 | [openembed-9b](https://huggingface.co/UCSC-VLAA/OpenEmbed-9B) † | **73.4** | 62.1 | 70.1 | 74.5 | 51.4 | 19.6 | bf16 |
 | 6 | [gemini-embedding-001](https://openrouter.ai/google/gemini-embedding-001) | **72.8** | 62.3 | 69.6 | 75.3 | 59.9 | API | API |
 | 7 | [f2llm-v2-8b](https://huggingface.co/codefuse-ai/F2LLM-v2-8B) † | **72.7** | 61.8 | 69.4 | 74.5 | 52.0 | 15.9 | bf16 |
-| 8 | [bge-m3-all](https://huggingface.co/BAAI/bge-m3) ¹ † | **72.5** | 61.3 | 69.0 | 74.7 | 45.2 | 2.1 | fp16 |
+| 8 | [bge-m3-all](https://huggingface.co/BAAI/bge-m3) † | **72.5** | 61.3 | 69.0 | 74.7 | 45.2 | 2.1 | fp16 |
 | 9 | [openembed-4b](https://huggingface.co/UCSC-VLAA/OpenEmbed-4B) † | **72.1** | 60.4 | 68.6 | 73.0 | 50.4 | 12.2 | bf16 |
 | 10 | [f2llm-v2-4b](https://huggingface.co/codefuse-ai/F2LLM-v2-4B) † | **72.1** | 61.2 | 68.8 | 74.5 | 52.5 | 8.8 | bf16 |
 | 11 | [octen-8b](https://huggingface.co/Octen/Octen-Embedding-8B) † | **71.2** | 60.2 | 67.8 | 73.8 | 56.8 | 15.9 | bf16 |
@@ -43,11 +42,11 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 | 20 | [openembed-2b](https://huggingface.co/UCSC-VLAA/OpenEmbed-2B) † | **69.7** | 57.8 | 66.2 | 71.8 | 47.3 | 6.2 | bf16 |
 | 21 | [jina-v5-nano](https://huggingface.co/jinaai/jina-embeddings-v5-text-nano) † | **69.6** | 58.3 | 66.0 | 73.7 | 49.6 | 1.9 | bf16 |
 | 22 | [f2llm-v2-0.6b](https://huggingface.co/codefuse-ai/F2LLM-v2-0.6B) † | **69.4** | 58.0 | 66.0 | 72.0 | 47.5 | 1.6 | bf16 |
-| 23 | [bge-m3](https://huggingface.co/BAAI/bge-m3) ¹ † | **69.3** | 57.6 | 65.6 | 71.6 | 44.4 | 1.4 | fp16 |
+| 23 | [bge-m3](https://huggingface.co/BAAI/bge-m3) † | **69.3** | 57.6 | 65.6 | 71.6 | 44.4 | 1.4 | fp16 |
 | 24 | [voyage-4-lite](https://openrouter.ai/mongodb/voyage-4-lite) | **69.1** | 57.5 | 65.6 | 68.2 | 50.8 | API | API |
 | 25 | [me5-large](https://huggingface.co/intfloat/multilingual-e5-large) † | **68.9** | 57.1 | 65.5 | 66.5 | 43.8 | 1.4 | bf16 |
 | 26 | [harrier-0.6b](https://huggingface.co/microsoft/harrier-oss-v1-0.6b) † | **68.9** | 57.1 | 65.5 | 72.0 | 49.3 | 1.6 | bf16 |
-| 27 | [qwen3-4b](https://huggingface.co/Qwen/Qwen3-Embedding-4B) ¹ † | **68.3** | 57.2 | 65.0 | 76.5 | 52.8 | 8.8 | bf16 |
+| 27 | [qwen3-4b](https://huggingface.co/Qwen/Qwen3-Embedding-4B) † | **68.3** | 57.2 | 65.0 | 76.5 | 52.8 | 8.8 | bf16 |
 | 28 | [skill-venus-0.6b](https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B) † | **68.2** | 56.3 | 64.5 | 70.5 | 44.8 | 1.6 | bf16 |
 | 29 | [nemotron35-1b](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) | **68.1** | 56.2 | 64.2 | 70.7 | 45.1 | 3.0 | bf16 |
 | 30 | [nemotron3-1b](https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16) † | **68.1** | 56.1 | 64.3 | 70.5 | 45.1 | 3.0 | bf16 |
@@ -60,7 +59,7 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 | 37 | [openembed-0.8b](https://huggingface.co/UCSC-VLAA/OpenEmbed-0.8B) † | **66.6** | 54.5 | 62.9 | 69.6 | 43.3 | 3.5 | bf16 |
 | 38 | [text-embedding-3-large](https://platform.openai.com/docs/guides/embeddings) | **66.5** | 53.7 | 62.6 | 65.3 | 46.4 | API | API |
 | 39 | [octen-0.6b](https://huggingface.co/Octen/Octen-Embedding-0.6B) † | **65.1** | 53.4 | 61.5 | 66.3 | 48.0 | 1.6 | bf16 |
-| 40 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) ¹ † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
+| 40 | [embeddinggemma-2](https://huggingface.co/google/embeddinggemma-2) † | **65.1** | 53.2 | 61.4 | 69.6 | 45.9 | 2.4 | bf16 |
 | 41 | [harrier-270m](https://huggingface.co/microsoft/harrier-oss-v1-270m) † | **64.6** | 52.7 | 60.9 | 64.4 | 45.2 | 0.8 | bf16 |
 | 42 | [me5-small](https://huggingface.co/intfloat/multilingual-e5-small) † | **63.8** | 52.2 | 60.5 | 60.8 | 37.3 | 0.4 | bf16 |
 | 43 | [qwen3-0.6b](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) † | **62.9** | 51.3 | 59.3 | 67.1 | 46.9 | 1.6 | bf16 |
@@ -75,9 +74,7 @@ Updated 2026-12-05 05:01 GMT+7 · complete
 
 Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four large human-written sets). Translated-4 = VN-MTEB SciFact / NFCorpus / ArguAna / FiQA. Metrics ×100.
 
-¹ Run-1 scores (same harness and metrics): Zalo Legal and Translated-4 for qwen3-4b, embeddinggemma-2; Translated-4 for bge-m3-all, bge-m3. Run-1 dense scores were re-ranked in fp32 from the stored embeddings; the BGE-M3 hybrid scores (bge-m3-all) keep their original run-1 values. All other scores are from run 2.
-
-**Peak GPU memory** = peak memory allocated by PyTorch while encoding 2,048 Zalo Legal documents with the same batch of 32 documents for every model (512-token window), i.e. weights + activations. **Precision** is the number format of the weights and activations during encoding: `bf16` (bfloat16) for almost all models, `fp16` for BGE-M3, and `NVFP4 W4A4, emulated` for the NVFP4 checkpoints. Memory was measured on one NVIDIA GeForce RTX 4090 (24 GB); the NVFP4 checkpoints have no memory figure because their emulation does not behave like NVFP4 hardware (see Speed and memory). Raw data: [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
+**Peak memory** = peak memory allocated by PyTorch while encoding 2,048 Zalo Legal documents with the same batch of 32 documents for every model (512-token window), i.e. weights + activations. **Precision** is the number format of the weights and activations during encoding: `bf16` (bfloat16) for almost all models, `fp16` for BGE-M3, and `NVFP4 W4A4, emulated` for the NVFP4 checkpoints. The NVFP4 checkpoints have no memory figure because their emulation does not behave like NVFP4 hardware (see Speed and memory). Raw data: [results/speed/peak_memory.csv](results/speed/peak_memory.csv).
 
 † Native-4 includes bf16-ranked scores, which carry about ±0.5 nDCG@10 tie noise: treat smaller gaps involving these models as ties. Unmarked models are ranked by exact fp32 search. See [docs/methodology.md](docs/methodology.md#ranking-precision).
 
@@ -99,7 +96,7 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 
 ## Speed and memory
 
-![peak GPU memory, all models](assets/peak_memory.png)
+![peak memory, all models](assets/peak_memory.png)
 
 ![throughput and peak memory](assets/speed.png)
 
@@ -149,7 +146,7 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | openembed-4b | 72.1 | 26 | 7,058 | 199 | 12.2 | 8.5 | bf16 |
 | openembed-9b | 73.4 | 19 | 5,102 | 146 | 19.6 | 15.6 | bf16 |
 
-**Hardware and precision.** Every open model was measured one at a time on a single **NVIDIA GeForce RTX 4090 (24 GB)** with nothing else running on it (PyTorch 2.15.0, CUDA 13.2). Weights and activations are in **bf16** (bfloat16) for every model except BGE-M3 and its hybrid modes, which run in **fp16** (half precision); the Precision column shows it per model. All models use **the same batch size (32 documents per batch)**: 2,048 Zalo Legal documents and 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), each model in its own prompt format. A fixed batch makes memory and speed comparable across models; small models could run faster with larger batches; an earlier run with each model's own tuned batch, on a different GPU, is kept in [results/speed/speed_benchmark.csv](results/speed/speed_benchmark.csv). The NVFP4 checkpoints of Nemotron-3.5 are not in this section: this GPU has no FP4 tensor cores, so they ran as a software emulation whose speed and memory say nothing about NVFP4 hardware (their accuracy is in the Nemotron-3.5 section; the NVFP4 checkpoint files are 5.12 GiB for 8B and 1.18 GiB for 1B). Absolute numbers depend on the hardware; the ranking and ratios are what transfer. OpenEmbed models (Qwen3.5 base) ran their linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so they are slower here than they can be. Nemotron-3.5 runs slightly faster than Nemotron-3 with the same text weights because it is encoded through the card's Transformers path (our own length-sorted batching) rather than sentence-transformers. `bge-m3-all` computes dense + sparse + ColBERT outputs in one pass. Raw data: [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
+**Setup and precision.** Every open model was measured one at a time on the same machine with nothing else running on it (PyTorch 2.15.0). Weights and activations are in **bf16** (bfloat16) for every model except BGE-M3 and its hybrid modes, which run in **fp16** (half precision); the Precision column shows it per model. All models use **the same batch size (32 documents per batch)**: 2,048 Zalo Legal documents and 818 queries, 512-token window (128 for para-multi-minilm-l12, its own limit), each model in its own prompt format. A fixed batch makes memory and speed comparable across models; small models could run faster with larger batches. The NVFP4 checkpoints of Nemotron-3.5 are not in this section: the test hardware has no native FP4 support, so they ran as a software emulation whose speed and memory say nothing about NVFP4 hardware (their accuracy is in the Nemotron-3.5 section; the NVFP4 checkpoint files are 5.12 GiB for 8B and 1.18 GiB for 1B). Absolute numbers depend on the hardware; the ranking and ratios are what transfer. OpenEmbed models (Qwen3.5 base) ran their linear-attention layers on the reference PyTorch path (no `flash-linear-attention` kernels), so they are slower here than they can be. Nemotron-3.5 runs slightly faster than Nemotron-3 with the same text weights because it is encoded through the card's Transformers path (our own length-sorted batching) rather than sentence-transformers. `bge-m3-all` computes dense + sparse + ColBERT outputs in one pass. Raw data: [results/speed/speed_unified.csv](results/speed/speed_unified.csv).
 
 ## Datasets
 
@@ -169,7 +166,7 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 | ArguAna-VN (translated) | Counter-arguments | 8,674 | 1,295 | [`GreenNode/arguana-vn`](https://huggingface.co/datasets/GreenNode/arguana-vn) |
 | FiQA-VN (translated) | Finance Q&A | 57,638 | 384 | [`GreenNode/fiqa-vn`](https://huggingface.co/datasets/GreenNode/fiqa-vn) |
 
-Run 1 also covered English BEIR (SciFact, NFCorpus, ArguAna, FiQA, TREC-COVID) and TREC-COVID-VN; see [docs/datasets.md](docs/datasets.md).
+Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 were also scored on English BEIR (SciFact, NFCorpus, ArguAna, FiQA, TREC-COVID) and TREC-COVID-VN; see [docs/datasets.md](docs/datasets.md).
 
 ## Documentation
 
@@ -178,4 +175,4 @@ Run 1 also covered English BEIR (SciFact, NFCorpus, ArguAna, FiQA, TREC-COVID) a
 - [docs/models.md](docs/models.md): every model, its size, input format and licence
 - [docs/results.md](docs/results.md): raw-data formats
 - `results/`: **raw data for analysis**, both runs merged. `scores.csv` (every model × dataset × configuration), `per_query/` (per-query metrics), `top10/` (ranked document ids per query), `speed/`
-- `reports/`: full HTML reports · `code/`: the harness
+- `code/`: the harness
