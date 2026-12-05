@@ -176,6 +176,17 @@ Native-4 = mean over **Zalo Legal, TVPL, Table-Markdown, WebFAQ** (the four larg
 
 Qwen3-Embedding-4B, BGE-M3 and EmbeddingGemma 2 were also scored on English BEIR (SciFact, NFCorpus, ArguAna, FiQA, TREC-COVID) and TREC-COVID-VN; see [docs/datasets.md](docs/datasets.md).
 
+## Not yet benchmarked
+
+- **2,048-token window:** measured for 12 of 51 models (Zalo Legal + Tables only); openembed-0.8b has Tables only. Not yet run for the other 39, including top-10 models nemotron35-8b, nemotron3-8b, nemotron35-8b-nvfp4, gemini-embedding-2, openembed-9b, gemini-embedding-001, f2llm-v2-8b, openembed-4b, f2llm-v2-4b.
+- **Matryoshka truncation:** measured for 10 models only. Every other model is scored at its full embedding size.
+- **Exact fp32 re-ranking:** 39 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
+- **NVFP4 speed and memory:** the NVFP4 checkpoints are only emulated, so their throughput and peak memory are not reported; accuracy only.
+- **API models:** no throughput or latency figures (network-bound, not comparable).
+- **Hybrid / sparse retrieval:** only BGE-M3 has sparse and multi-vector modes measured; its hybrid scores on the translated sets are carried over and not yet re-run with the current harness.
+- **English BEIR and TREC-COVID-VN:** scored for 3 models only (Qwen3-Embedding-4B, BGE-M3, EmbeddingGemma 2).
+- **Rerankers:** no reranker stage has been benchmarked; every score is first-stage retrieval.
+
 ## Documentation
 
 - [docs/methodology.md](docs/methodology.md): how each model is benchmarked (input formats, pooling, precision, search, metrics, checks)
