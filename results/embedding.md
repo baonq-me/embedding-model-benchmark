@@ -228,19 +228,5 @@ Outliers (◆) are cells at least 13 nDCG@10 points away from what the model's a
 - **Exact fp32 re-ranking:** 45 models (marked †) are ranked in bf16, so gaps under about 0.5 nDCG@10 between them are ties until they are re-scored with fp32 search.
 - **NVFP4 throughput:** the NVFP4 checkpoints have memory figures (native FP4, measured on a separate machine) but no throughput in the speed table.
 - **Hybrid / sparse retrieval:** only BGE-M3 has sparse and multi-vector modes measured; its hybrid scores on the translated sets are carried over and not yet re-run with the current harness.
-- **Rerankers:** every score is first-stage retrieval; no reranker has been benchmarked. 33 rerankers from the families of the benchmarked embedding models are candidates:
-  - **NVIDIA Nemotron:** Nemotron-3.5-Rerank-8B (BF16, NVFP4) 8.38B, Nemotron-3.5-Rerank-1B (BF16, NVFP4) 1.55B, llama-nemotron-rerank-1b-v2 1.24B
-  - **Qwen3 Embedding:** Qwen3-Reranker-8B 8.19B, Qwen3-Reranker-4B 4.02B, Qwen3-Reranker-0.6B 0.6B, Qwen3-VL-Reranker-8B 8.77B, Qwen3-VL-Reranker-2B 2.13B
-  - **BAAI BGE:** bge-reranker-v2-m3 0.57B, bge-reranker-v2-gemma 2.51B, bge-reranker-v2-minicpm-layerwise 2.72B, bge-reranker-v2.5-gemma2-lightweight 9.24B
-  - **Jina AI:** jina-reranker-v3.5 0.6B, jina-reranker-v3 0.6B, jina-reranker-m0 2.44B, jina-reranker-v2-base-multilingual 0.28B
-  - **IBM Granite:** granite-embedding-reranker-english-r2 0.15B
-  - **AITeamVN:** Vietnamese_Reranker 0.57B
-  - **intfloat E5:** simlm-msmarco-reranker
-  - **sentence-transformers / cross-encoder:** mmarco-mMiniLMv2-L12-H384-v1 0.12B
-  - **Cohere:** Rerank 5.0 Pro, Rerank 5.0 Fast, Rerank 4.0 Pro, Rerank 4.0 Fast, Rerank 3.5, Rerank Multilingual 3.0
-  - **Voyage AI:** Voyage rerank-3, Voyage rerank-3-lite, Voyage rerank-2.5, Voyage rerank-2.5-lite
-  - **Google:** semantic-ranker-default-005, semantic-ranker-fast-005
-  - **Amazon Bedrock:** Amazon Rerank 1.0
-  - **No reranker released:** harrier, F2LLM, OpenEmbed, Octen, Skill-Venus, Vintern, dvt, Mistral, OpenAI, Perplexity.
-  - Full list with licences, languages and links: [docs/rerankers.md](../docs/rerankers.md)
+- **Rerankers:** benchmarked separately, see [results/rerankers.md](rerankers.md) and [results/combinations.md](combinations.md).
 

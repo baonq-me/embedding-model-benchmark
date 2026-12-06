@@ -1,0 +1,16 @@
+reranker,engine,dtype,batch,n_pairs,max_len,pairs_per_s,queries_per_s_k50,pair_tok_per_s,tok_per_pair,frac_truncated,load_s,mem_weights_gib,mem_avg_gib,mem_peak_gib,speed_ratio_to_bf16_same_engine,note
+aiteamvn-rr,transformers,bf16,32,2048,512,311.483,6.230,87800.833,281.880,0.202,5.211,1.060,1.065,1.411,,
+bge-minicpm-lw,transformers,bf16,32,2048,512,45.245,0.905,20729.915,458.168,0.694,10.539,5.115,5.291,6.498,,
+bge-v2-gemma,transformers,bf16,32,2048,512,52.965,1.059,15998.427,302.059,0.239,9.759,4.668,4.747,6.868,,
+bge-v2-m3,transformers,bf16,32,2048,512,310.382,6.208,87490.395,281.880,0.202,3.772,1.060,1.064,1.411,,
+gte-ml-rr-base,transformers,bf16,32,2048,512,537.604,10.752,151539.829,281.880,0.202,3.459,0.570,0.592,0.953,,
+jina-rr-m0,transformers,bf16,32,2048,512,66.729,1.335,20110.719,301.378,0.238,9.342,4.119,4.439,6.421,,
+jina-rr-v2-ml,transformers,bf16,32,2048,512,487.323,9.746,137366.624,281.880,0.202,4.490,0.520,0.534,1.067,,
+llama-nemo-rr-1b,transformers,bf16,32,2048,512,102.640,2.053,30118.301,293.436,0.221,3.184,2.302,2.311,3.310,,
+mmarco-minilm-l12,transformers,bf16,32,2048,512,1064.401,21.288,300033.203,281.880,0.202,3.506,0.219,0.231,0.356,,
+nemo-rr-1b-nvfp4,vllm,nvfp4,32,,512,,,,305.800,,,2.150,3.270,3.560,1.529,memory measured with native FP4 kernels on a separate machine; no throughput figure
+nemo-rr-8b-nvfp4,vllm,nvfp4,32,,512,,,,305.800,,,5.870,9.040,9.470,2.607,memory measured with native FP4 kernels on a separate machine; no throughput figure
+qwen3-rr-4b,transformers,bf16,32,2048,512,26.617,0.532,9372.405,352.127,0.288,13.322,7.491,8.742,10.953,,
+qwen3-rr-8b,transformers,bf16,32,2048,512,16.301,0.326,5740.162,352.127,0.288,22.137,15.252,16.684,19.136,,
+qwen3-vl-rr-2b,transformers,bf16,32,2048,512,57.838,1.157,20299.354,350.968,0.286,8.630,3.963,4.160,4.799,,
+qwen3-vl-rr-8b,transformers,bf16,32,2048,512,15.984,0.320,5609.980,350.968,0.286,25.831,15.171,15.694,16.828,,
