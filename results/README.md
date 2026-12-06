@@ -5,6 +5,11 @@ Everything behind the README charts and tables, in one schema. Column reference:
 - **1548 score rows**, **63 models** (including the BM25 keyword baseline), **877 per-query files**
 - Vietnamese datasets only in the README; the few English rows (`dataset_group = en`) are kept for completeness
 
+## Result pages
+
+- [embedding.md](embedding.md): **full embedding results**: every model, scores per dataset, model size, long inputs, Matryoshka truncation, hybrid retrieval, NVFP4, speed and memory (figures in `figures/`)
+- The [README](../README.md) shows only the top 5 by quality and the top 5 on the quality–throughput frontier
+
 ## Files
 
 | Path | What | Use it for |
