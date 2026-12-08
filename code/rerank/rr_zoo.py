@@ -296,12 +296,19 @@ class BgeLightweight(Base):
 
 
 # ------------------------------------------------------------------------------------------------ jina
+JINA_FLASH = {"jina-rr-v3.5"}
+
+
 class JinaList(Base):
     listwise = True
 
     def build(self):
         from transformers import AutoModel, AutoTokenizer
-        self.m = AutoModel.from_pretrained(self.path, dtype=BF16, trust_remote_code=True).to(self.dev).eval()
+        # jina-reranker-v3.5 packs up to a full context window of documents into one pass; the default attention path
+        # then needs more than — on long documents. The flash-attention path is the same computation without the
+        # full token-by-token matrix (checked: scores differ by rounding noise only, see attn_test/).
+        kw = {"attn_implementation": "flash_attention_2"} if self.key in JINA_FLASH else {}
+        self.m = AutoModel.from_pretrained(self.path, dtype=BF16, trust_remote_code=True, **kw).to(self.dev).eval()
         self.tok = AutoTokenizer.from_pretrained(self.path, trust_remote_code=True)
 
     @torch.inference_mode()
