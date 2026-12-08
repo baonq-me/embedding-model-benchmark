@@ -1,12 +1,13 @@
 # Rerankers
 
-- 24 rerankers are in the benchmark; 19 are scored so far, the others are running.
+- 24 rerankers are in the benchmark.
 - Results: [../results/rerankers.md](../results/rerankers.md) and [../results/combinations.md](../results/combinations.md).
 
 ## Benchmarked rerankers
 
 | Key | Model | Params | Licence | Languages | Input recipe | Window | Status |
 |---|---|---:|---|---|---|---|---|
+| nemo-rr-8b | [Nemotron-3.5-Rerank-8B](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 8.38B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit | 512 tokens per pair | scored |
 | mongodb-rerank-3 | [rerank-3 (Voyage AI, served as mongodb/rerank-3)](https://docs.voyageai.com/docs/reranker) | — | commercial API | not stated | rerank endpoint: query + document list | about 512 model tokens per pair (930 cl100k tokens) | scored |
 | nemo-rr-8b-nvfp4 | [Nemotron-3.5-Rerank-8B (NVFP4)](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) | 8.38B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit; NVFP4 checkpoint, native FP4 kernels (vLLM) | 512 tokens per pair | scored |
 | qwen3-vl-rr-8b | [Qwen3-VL-Reranker-8B](https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B) | 8.77B | Apache-2.0 | multilingual | the repo's reranker script (text path), default instruction | 512 tokens per pair | scored |
@@ -14,23 +15,22 @@
 | llama-nemo-rr-1b | [llama-nemotron-rerank-1b-v2](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 1.24B | OpenMDW-1.1 | multilingual | card prompt question: / passage:, classifier logit | 512 tokens per pair | scored |
 | cohere-rerank-5-pro | [Cohere Rerank 5.0 Pro](https://docs.cohere.com/docs/rerank) | — | commercial API | multilingual | rerank endpoint: query + document list | about 512 model tokens per pair (930 cl100k tokens) | scored |
 | jina-rr-m0 | [jina-reranker-m0](https://huggingface.co/jinaai/jina-reranker-m0) | 2.44B | CC-BY-NC-4.0 | multilingual | compute_score, text mode | 512 tokens per pair | scored |
+| jina-rr-v3.5 | [jina-reranker-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 0.6B | CC-BY-NC-4.0 | multilingual | listwise model.rerank(query, documents), loaded with flash attention | 512 tokens per pair | scored |
 | bge-v2-m3 | [bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 0.57B | Apache-2.0 | multilingual | query + document pair, classifier logit | 512 tokens per pair | scored |
+| nemo-rr-1b | [Nemotron-3.5-Rerank-1B](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16) | 1.55B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit | 512 tokens per pair | scored |
 | cohere-rerank-5-fast | [Cohere Rerank 5.0 Fast](https://docs.cohere.com/docs/rerank) | — | commercial API | multilingual | rerank endpoint: query + document list | about 512 model tokens per pair (930 cl100k tokens) | scored |
 | nemo-rr-1b-nvfp4 | [Nemotron-3.5-Rerank-1B (NVFP4)](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-NVFP4) | 1.55B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit; NVFP4 checkpoint, native FP4 kernels (vLLM) | 512 tokens per pair | scored |
 | qwen3-vl-rr-2b | [Qwen3-VL-Reranker-2B](https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B) | 2.13B | Apache-2.0 | multilingual | the repo's reranker script (text path), default instruction | 512 tokens per pair | scored |
 | bge-v2-gemma | [bge-reranker-v2-gemma](https://huggingface.co/BAAI/bge-reranker-v2-gemma) | 2.51B | Apache-2.0 | multilingual | card prompt A: / B:, 'Yes' logit | 512 tokens per pair | scored |
+| jina-rr-v3 | [jina-reranker-v3](https://huggingface.co/jinaai/jina-reranker-v3) † | 0.6B | CC-BY-NC-4.0 | multilingual | listwise model.rerank(query, documents) | 512 tokens per pair | scored |
 | aiteamvn-rr | [Vietnamese_Reranker](https://huggingface.co/AITeamVN/Vietnamese_Reranker) | 0.57B | Apache-2.0 | Vietnamese listed | query + document pair, classifier logit | 512 tokens per pair | scored |
 | qwen3-rr-8b | [Qwen3-Reranker-8B](https://huggingface.co/Qwen/Qwen3-Reranker-8B) | 8.19B | Apache-2.0 | multilingual | card prompt with its default instruction, yes / no log-odds | 512 tokens per pair | scored |
 | qwen3-rr-4b | [Qwen3-Reranker-4B](https://huggingface.co/Qwen/Qwen3-Reranker-4B) | 4.02B | Apache-2.0 | multilingual | card prompt with its default instruction, yes / no log-odds | 512 tokens per pair | scored |
+| qwen3-rr-0.6b | [Qwen3-Reranker-0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) | 0.6B | Apache-2.0 | multilingual | card prompt with its default instruction, yes / no log-odds | 512 tokens per pair | scored |
 | jina-rr-v2-ml | [jina-reranker-v2-base-multilingual](https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual) | 0.28B | CC-BY-NC-4.0 | multilingual | query + document pair, classifier logit | 512 tokens per pair | scored |
 | mmarco-minilm-l12 | [mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1) | 0.12B | Apache-2.0 | Vietnamese listed | query + document pair, classifier logit | 512 tokens per pair | scored |
 | gte-ml-rr-base | [gte-multilingual-reranker-base](https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base) | 0.31B | Apache-2.0 | Vietnamese listed | query + document pair, classifier logit | 512 tokens per pair | scored |
 | bge-minicpm-lw | [bge-reranker-v2-minicpm-layerwise](https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise) | 2.72B | Apache-2.0 | multilingual | card prompt A: / B:, layer 28 (card example) | 512 tokens per pair | scored |
-| nemo-rr-8b | [Nemotron-3.5-Rerank-8B](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 8.38B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit | 512 tokens per pair | running |
-| nemo-rr-1b | [Nemotron-3.5-Rerank-1B](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16) | 1.55B | OpenMDW-1.1 | Vietnamese listed | card chat template (query / document roles), classifier logit | 512 tokens per pair | running |
-| qwen3-rr-0.6b | [Qwen3-Reranker-0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) | 0.6B | Apache-2.0 | multilingual | card prompt with its default instruction, yes / no log-odds | 512 tokens per pair | running |
-| jina-rr-v3 | [jina-reranker-v3](https://huggingface.co/jinaai/jina-reranker-v3) † | 0.6B | CC-BY-NC-4.0 | multilingual | listwise model.rerank(query, documents) | 512 tokens per pair | running |
-| jina-rr-v3.5 | [jina-reranker-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 0.6B | CC-BY-NC-4.0 | multilingual | listwise model.rerank(query, documents) | 512 tokens per pair | running |
 
 - † listwise: scores depend on the other candidates in the list.
 - NVFP4 keys are the 4-bit checkpoints of the same models, served with native FP4 kernels.
