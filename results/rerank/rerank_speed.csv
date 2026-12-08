@@ -6,10 +6,15 @@ bge-v2-m3,transformers,bf16,32,2048,512,310.382,6.208,87490.395,281.880,0.202,3.
 gte-ml-rr-base,transformers,bf16,32,2048,512,537.604,10.752,151539.829,281.880,0.202,3.459,0.570,0.592,0.953,,
 jina-rr-m0,transformers,bf16,32,2048,512,66.729,1.335,20110.719,301.378,0.238,9.342,4.119,4.439,6.421,,
 jina-rr-v2-ml,transformers,bf16,32,2048,512,487.323,9.746,137366.624,281.880,0.202,4.490,0.520,0.534,1.067,,
+jina-rr-v3,transformers,bf16,32,2048,512,136.354,2.727,41104.791,301.456,0.238,4.447,1.112,1.512,2.024,,listwise: one query with its whole candidate list per call
+jina-rr-v3.5,transformers,bf16,32,2048,512,160.913,3.218,48508.166,301.456,0.238,2.693,1.112,1.414,2.024,,listwise: one query with its whole candidate list per call
 llama-nemo-rr-1b,transformers,bf16,32,2048,512,102.640,2.053,30118.301,293.436,0.221,3.184,2.302,2.311,3.310,,
 mmarco-minilm-l12,transformers,bf16,32,2048,512,1064.401,21.288,300033.203,281.880,0.202,3.506,0.219,0.231,0.356,,
+nemo-rr-1b,transformers,bf16,32,2048,512,125.332,2.507,38136.875,304.287,0.246,3.294,2.896,3.170,3.701,,
 nemo-rr-1b-nvfp4,vllm,nvfp4,32,,512,,,,305.800,,,2.150,3.270,3.560,1.529,memory measured with native FP4 kernels on a separate machine; no throughput figure
+nemo-rr-8b,transformers,bf16,32,2048,512,18.804,0.376,5721.777,304.287,0.246,21.275,15.611,16.148,17.406,,
 nemo-rr-8b-nvfp4,vllm,nvfp4,32,,512,,,,305.800,,,5.870,9.040,9.470,2.607,memory measured with native FP4 kernels on a separate machine; no throughput figure
+qwen3-rr-0.6b,transformers,bf16,32,2048,512,113.716,2.274,40042.675,352.127,0.288,4.091,1.110,1.720,3.274,,
 qwen3-rr-4b,transformers,bf16,32,2048,512,26.617,0.532,9372.405,352.127,0.288,13.322,7.491,8.742,10.953,,
 qwen3-rr-8b,transformers,bf16,32,2048,512,16.301,0.326,5740.162,352.127,0.288,22.137,15.252,16.684,19.136,,
 qwen3-vl-rr-2b,transformers,bf16,32,2048,512,57.838,1.157,20299.354,350.968,0.286,8.630,3.963,4.160,4.799,,
