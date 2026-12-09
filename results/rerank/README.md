@@ -1,6 +1,6 @@
 # Reranking raw data
 
-Everything behind [../rerankers.md](../rerankers.md) and [../combinations.md](../combinations.md). 24 of 24 rerankers, 11 first stages, 13 datasets, 3,370 sampled queries.
+Everything behind [../rerankers.md](../rerankers.md) and [../combinations.md](../combinations.md). 39 of 39 rerankers, 11 first stages, 13 datasets, 3,370 sampled queries.
 
 | File | One row / line per | Columns |
 |---|---|---|

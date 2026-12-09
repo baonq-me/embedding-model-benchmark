@@ -2,7 +2,7 @@
 
 - **64 embedding models** (52 open, 12 API) on 13 Vietnamese retrieval datasets; the [README](../README.md) shows only the top 5 by quality and the top 5 on the quality–throughput frontier
 - Raw data behind every number: [results/README.md](README.md)
-- Updated 2026-12-06 00:54 GMT+7 · run in progress
+- Updated 2026-12-06 00:54 GMT+7 · complete
 
 ![Figure 1: Vietnamese retrieval leaderboard (native-4 nDCG@10)](figures/leaderboard.png)
 

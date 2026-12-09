@@ -1,6 +1,6 @@
 # Embedding + reranker combination results
 
-- **Scope:** 11 first stages × 24 rerankers = 264 pairs, plus the 11 first stages alone (reranker "none") as the baseline.
+- **Scope:** 11 first stages × 39 rerankers = 429 pairs, plus the 11 first stages alone (reranker "none") as the baseline.
 - **Quality of a pair:** native-4 nDCG@10 after the reranker re-orders the first stage's top 50.
 - **Sample, not the full sets:** up to 300 queries per dataset (3,370 queries over 13 datasets), top-50 candidates per first stage. These numbers are **not comparable** to the full-set embedding leaderboard.
 - **See also:** [rerankers.md](rerankers.md) (rerankers on their own, sampling and truncation notes); full list of pairs in [rerank/combinations.csv](rerank/combinations.csv), every depth and dataset in [rerank/combos.csv](rerank/combos.csv).
@@ -35,10 +35,10 @@
 | 14 | bm25+aiteamvn-vn-v2 | [mongodb-rerank-3](https://docs.voyageai.com/docs/reranker) (API) | 82.2 ± 1.8 | +9.4 | 74.5 | 77.3 | — | — | behind |
 | 15 | bm25+bge-m3 | [nemo-rr-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) · NVFP4 | 82.2 ± 1.8 | +11.3 | 72.8 | 77.6 | — | 10.9 ‡ | behind |
 | 16 | jina-v5-small | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 82.1 ± 1.9 | +10.8 | 73.8 | 78.5 | 0.38 | 20.9 | behind |
-| 17 | bm25+nemotron35-8b | [mongodb-rerank-3-lite](https://docs.voyageai.com/docs/reranker) (API) | 81.7 ± 1.8 | +7.8 | 72.2 | 77.1 | — | — | behind |
-| 18 | pplx-embed-v2-context-0.6b (API) | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 81.7 ± 1.9 | +5.8 | 73.3 | 78.9 | — | — | behind |
-| 19 | jina-v5-small | [nemo-rr-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) · NVFP4 | 81.5 ± 1.8 | +10.1 | 72.4 | 78.1 | — | 13.0 ‡ | behind |
-| 20 | bm25+nemotron35-8b | [qwen3-vl-rr-8b](https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B) | 81.5 ± 1.7 | +7.5 | 70.7 | 76.1 | 0.32 | 33.6 | behind |
+| 17 | bm25+nemotron35-8b | [yuanbao-rr-8b](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-8B) | 81.8 ± 1.7 | +7.9 | 71.9 | 78.2 | 0.32 | 36.0 | behind |
+| 18 | bm25+nemotron35-8b | [mongodb-rerank-3-lite](https://docs.voyageai.com/docs/reranker) (API) | 81.7 ± 1.8 | +7.8 | 72.2 | 77.1 | — | — | behind |
+| 19 | bm25+nemotron35-8b | [yuanbao-rr-4b](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-4B) | 81.7 ± 1.8 | +7.8 | 71.8 | 77.7 | 0.53 | 26.9 | behind |
+| 20 | pplx-embed-v2-context-0.6b (API) | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 81.7 ± 1.9 | +5.8 | 73.3 | 78.9 | — | — | behind |
 
 - **Ties:** #1 and #2 are a tie (paired bootstrap, difference +0.6, 95% interval −0.3 to +1.4); 1 combination is not separated from #1.
 - **vs #1:** "tie" = the paired 95% interval of the difference to #1 includes 0; "behind" = it does not.
@@ -68,16 +68,18 @@
 | # | First stage | Reranker | native-4 nDCG@10 | Gain over first stage alone | Queries/s | Combined memory (GiB) |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | bm25+nemotron35-8b | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 83.8 ± 1.7 | +9.9 | 0.38 | 34.2 |
-| 2 | bm25+nemotron35-8b | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 80.6 ± 1.9 | +6.6 | 2.04 | 20.1 |
-| 3 | bm25+nemotron35-8b | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 79.9 ± 1.8 | +6.0 | 3.19 | 18.8 |
-| 4 | bm25+nemotron35-8b | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 79.2 ± 1.8 | +5.3 | 6.09 | 18.2 |
-| 5 | bm25+aiteamvn-vn-v2 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 78.6 ± 1.9 | +5.8 | 6.19 | 2.9 |
-| 6 | bm25+bge-m3 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 78.3 ± 1.9 | +7.4 | 6.20 | 2.9 |
-| 7 | nemotron35-8b | none (first stage alone) | 78.0 ± 1.9 | — | 315 | 16.8 |
-| 8 | bm25+aiteamvn-vn-v2 | none (first stage alone) | 72.8 ± 2.0 | — | 2,843 | 1.4 |
-| 9 | bm25+bge-m3 | none (first stage alone) | 70.9 ± 2.0 | — | 3,056 | 1.4 |
+| 2 | bm25+nemotron35-8b | [yuanbao-rr-4b](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-4B) | 81.7 ± 1.8 | +7.8 | 0.53 | 26.9 |
+| 3 | bm25+nemotron35-8b | [kalm-rr-large](https://huggingface.co/KaLM-Embedding/KaLM-Reranker-V1-Large-R2) | 81.4 ± 1.8 | +7.5 | 0.53 | 33.4 |
+| 4 | bm25+nemotron35-8b | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 80.6 ± 1.9 | +6.6 | 2.04 | 20.1 |
+| 5 | bm25+nemotron35-8b | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 79.9 ± 1.8 | +6.0 | 3.19 | 18.8 |
+| 6 | bm25+nemotron35-8b | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 79.2 ± 1.8 | +5.3 | 6.09 | 18.2 |
+| 7 | bm25+aiteamvn-vn-v2 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 78.6 ± 1.9 | +5.8 | 6.19 | 2.9 |
+| 8 | bm25+bge-m3 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 78.3 ± 1.9 | +7.4 | 6.20 | 2.9 |
+| 9 | nemotron35-8b | none (first stage alone) | 78.0 ± 1.9 | — | 315 | 16.8 |
+| 10 | bm25+aiteamvn-vn-v2 | none (first stage alone) | 72.8 ± 2.0 | — | 2,843 | 1.4 |
+| 11 | bm25+bge-m3 | none (first stage alone) | 70.9 ± 2.0 | — | 3,056 | 1.4 |
 
-- Every combination on the quality–throughput frontier (nothing else is both more accurate and faster), most accurate first; 170 combinations have a throughput figure.
+- Every combination on the quality–throughput frontier (nothing else is both more accurate and faster), most accurate first; 305 combinations have a throughput figure.
 - **Queries/s** = 1 / (1 / embedding queries per second + 50 / reranker pairs per second); both parts measured on one NVIDIA GeForce RTX 4090 (24 GB), one model at a time. The search over the index is not included.
 - BM25 runs on CPU and is counted as no added time; a hybrid counts its embedding model only. First stages alone: the embedding model's queries/s (BM25 alone has no figure).
 - No figure for pairs with an API part or an NVFP4 part.
@@ -94,14 +96,14 @@
 |---|---|---:|---:|---|---:|---|
 | ≤ 2 GiB | bm25 → bge-v2-m3 | 76.5 ± 2.1 | 1.4 | bm25 → aiteamvn-rr (75.5) | +1.0 (−0.2 to +2.1) | tie (1 pair not separated) |
 | ≤ 4 GiB | bm25+aiteamvn-vn-v2 → jina-rr-v3.5 † | 79.1 ± 1.8 | 3.5 | bm25+bge-m3 → jina-rr-v3.5 † (79.1) | 0.0 (−0.3 to +0.4) | tie (3 pairs not separated) |
-| ≤ 8 GiB | bm25+aiteamvn-vn-v2 → llama-nemo-rr-1b | 79.8 ± 1.9 | 4.8 | bm25+bge-m3 → llama-nemo-rr-1b (79.5) | +0.2 (−0.1 to +0.6) | tie (7 pairs not separated) |
+| ≤ 8 GiB | bm25+aiteamvn-vn-v2 → llama-nemo-rr-1b | 79.8 ± 1.9 | 4.8 | bm25+aiteamvn-vn-v2 → mxbai-rr-large-v2 (79.5) | +0.2 (−0.8 to +1.3) | tie (9 pairs not separated) |
 | ≤ 16 GiB | nemotron35-8b-nvfp4 → nemo-rr-8b-nvfp4 · NVFP4 | 82.5 ± 1.8 | 15.2 ‡ | bm25+aiteamvn-vn-v2 → nemo-rr-8b-nvfp4 · NVFP4 (82.2) | +0.2 (−0.6 to +1.0) | tie (2 pairs not separated) |
 | ≤ 24 GiB | nemotron35-8b-nvfp4 → nemo-rr-8b | 83.2 ± 1.7 | 23.1 ‡ | bm25+aiteamvn-vn-v2 → nemo-rr-8b (82.9) | +0.3 (−0.6 to +1.1) | tie (2 pairs not separated) |
 | any size | bm25+nemotron35-8b → nemo-rr-8b | 83.8 ± 1.7 | 34.2 | nemotron35-8b-nvfp4 → nemo-rr-8b (83.2) | +0.6 (+0.1 to +1.2) | separated |
 
 - **Combined memory** = embedding model peak + reranker peak (GiB), each measured alone; BM25 counts as zero. A first stage alone is a candidate too.
 - **Winner vs runner-up:** paired bootstrap, 2,000 resamples; "tie" = the 95% interval of the difference includes 0, with the number of pairs inside the budget that are not separated from the winner.
-- 210 of 275 rows have a memory figure; pairs with an API part are left out, so "any size" means any locally run pair. ‡ = includes an NVFP4 part, measured with native FP4 kernels on a separate machine.
+- 360 of 440 rows have a memory figure; pairs with an API part are left out, so "any size" means any locally run pair. ‡ = includes an NVFP4 part, measured with native FP4 kernels on a separate machine.
 
 ## Notes
 
