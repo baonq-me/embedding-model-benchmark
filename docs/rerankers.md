@@ -50,7 +50,7 @@
 - † listwise: scores depend on the other candidates in the list.
 - NVFP4 keys are the 4-bit checkpoints of the same models, served with native FP4 kernels.
 - phoranker: inputs are word-segmented with VnCoreNLP first, as its card requires; its throughput figure includes the segmentation.
-- tyuanbao keys: the prompt on the model card is used as printed; the card text may have lost markup, so these scores may understate the models.
+- tyuanbao keys: scored with the card's prompt (colon-prefixed fields, four newlines after the assistant header), checked against the raw card file and the authors' code; the card's example scores are reproduced. This layout differs from the tagged layout of the earlier Yuanbao-Reranker models, and the 0.4B model ranks below no reranking, so its score may understate the model.
 - zerank-2: the card lists English only; it is included for comparison.
 - Training data: phoranker's card lists mMARCO (MS MARCO translated to Vietnamese), which is not among the 13 datasets here; viranker's card names no training dataset.
 
