@@ -10,7 +10,8 @@ the benchmark only sorts within a query.
 
 Input formats (from the cards, checked 2026-12-06):
 - seqcls            tokenizer(pairs, truncation=True, max_length=512) -> logits            (bge-reranker-v2-m3,
-                    AITeamVN/Vietnamese_Reranker, gte-multilingual-reranker-base, mmarco-mMiniLMv2, jina-reranker-v2:
+                    AITeamVN/Vietnamese_Reranker, gte-multilingual-reranker-base, mmarco-mMiniLMv2, ViRanker,
+                    Horizon-Labs multilingual-reranker-base (card: logits[:, 0].sigmoid(), same order), jina-reranker-v2:
                     its compute_score() is the same call followed by a sigmoid, which doesn't change the order)
 - qwen              Qwen3-Reranker card: system prompt + "<Instruct>: ..\n<Query>: ..\n<Document>: ..", left padding,
                     P(yes) from the yes / no logits at the last position; default instruction of the card
@@ -28,6 +29,11 @@ Input formats (from the cards, checked 2026-12-06):
                     AutoModelForSequenceClassification logit. Batched: the template is rendered to text, the document
                     is cut so the pair fits 512 tokens, then tokenized with padding (checked equal to the card's
                     one-pair path in the smoke test)
+- ce                sentence-transformers CrossEncoder(id).predict(pairs) as on the card (mxbai-rerank-v2, Yuanbao-Reranker,
+                    zerank-2, KaLM-Reranker-V1); the library applies the model's prompt; pair cut to 512 tokens beforehand
+- tyuanbao          Tencent-Yuanbao-Reranker-v1.5 card prompt, sigmoid(logit yes - logit no) read as the log-odds
+- lb                lightblue/lb-reranker card: expected value of the 1-7 score tokens
+- phoranker         VnCoreNLP word segmentation, then the logit with max_length 256
 - llama-nemo        card: "question:{q} \n \n passage:{p}", left padding, max_length 512, logit
 """
 import os, sys, json, importlib.util
@@ -59,6 +65,22 @@ REG = {
     "jina-rr-v3.5":      ("jinaai/jina-reranker-v3.5", "jina-list", "main", 1, 1),
     "jina-rr-m0":        ("jinaai/jina-reranker-m0", "jina-m0", "main", 96, 32),
     "llama-nemo-rr-1b":  ("nvidia/llama-nemotron-rerank-1b-v2", "llama-nemo", "main", 128, 64),
+    # added 2026-12-08
+    "viranker":          ("namdp-ptit/ViRanker", "seqcls", "main", 256, 128),
+    "horizon-rr-base":   ("Horizon-Labs/multilingual-reranker-base", "seqcls", "main", 256, 128),
+    "phoranker":         ("itdainb/PhoRanker", "phoranker", "main", 256, 128),
+    "mxbai-rr-base-v2":  ("mixedbread-ai/mxbai-rerank-base-v2", "ce", "main", 256, 128),
+    "mxbai-rr-large-v2": ("mixedbread-ai/mxbai-rerank-large-v2", "ce", "main", 128, 64),
+    "yuanbao-rr-0.6b":   ("Yuanbao-Search/Yuanbao-Reranker-0.6B", "ce", "main", 256, 128),
+    "yuanbao-rr-4b":     ("Yuanbao-Search/Yuanbao-Reranker-4B", "ce", "main", 96, 32),
+    "yuanbao-rr-8b":     ("Yuanbao-Search/Yuanbao-Reranker-8B", "ce", "main", 64, 16),
+    "tyuanbao-rr-0.4b":  ("tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B", "tyuanbao", "main", 256, 128),
+    "tyuanbao-rr-2b":    ("tencent/Tencent-Yuanbao-Reranker-v1.5-2B", "tyuanbao", "main", 128, 48),
+    "kalm-rr-nano":      ("KaLM-Embedding/KaLM-Reranker-V1-Nano-R2", "ce", "main", 256, 128),
+    "kalm-rr-small":     ("KaLM-Embedding/KaLM-Reranker-V1-Small-R2", "ce", "main", 128, 48),
+    "kalm-rr-large":     ("KaLM-Embedding/KaLM-Reranker-V1-Large-R2", "ce", "main", 64, 16),
+    "lb-rr-0.5b":        ("lightblue/lb-reranker-0.5B-v1.0", "lb", "main", 256, 128),
+    "zerank-2":          ("zeroentropy/zerank-2-reranker", "ce", "main", 96, 32),
 }
 if (HERE / "zoo_env.json").exists():  # per-key env overrides found by the smoke tests: {key: env}
     for _k, _e in json.load(open(HERE / "zoo_env.json")).items():
@@ -177,6 +199,9 @@ class Qwen(Base):
               "Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
     SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
+    def fmt(self, q, d):
+        return f"<Instruct>: {self.TASK}\n<Query>: {q}\n<Document>: {d}"
+
     def build(self):
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(self.path, padding_side="left")
@@ -190,7 +215,7 @@ class Qwen(Base):
 
     @torch.inference_mode()
     def score(self, pairs):
-        texts = [f"<Instruct>: {self.TASK}\n<Query>: {q}\n<Document>: {d}" for q, d in pairs]
+        texts = [self.fmt(q, d) for q, d in pairs]
         room = ML - len(self.pre) - len(self.suf)
         x = self.tok(texts, padding=False, truncation="longest_first", return_attention_mask=False, max_length=room)
         self.note([len(e) + len(self.pre) + len(self.suf) for e in x["input_ids"]])
@@ -325,6 +350,157 @@ class JinaList(Base):
             s[int(r["index"])] = float(r["relevance_score"])
         return s
 
+class TYuanbao(Qwen):
+    """Tencent-Yuanbao-Reranker-v1.5 card: the same system prompt and yes / no read-out as Qwen3-Reranker, but the user
+    turn is ": {instruction}\n: {query}\n: {document}" (as printed on the card) and the assistant turn ends with four
+    extra newlines instead of an empty think block."""
+    SUFFIX = "<|im_end|>\n<|im_start|>assistant\n" + "\n" * 4
+
+    def build(self):
+        super().build()
+        assert (self.yes, self.no) == (9693, 2152), (self.yes, self.no)  # ids given on the card
+
+    def fmt(self, q, d):
+        return f": {self.TASK}\n: {q}\n: {d}"
+
+
+class CE(Base):
+    """sentence-transformers CrossEncoder path of the card: CrossEncoder(id).predict(pairs) (mxbai-rerank-v2,
+    Yuanbao-Reranker, zerank-2, KaLM-Reranker-V1 with trust_remote_code). The model's own prompt and default instruction
+    are applied by the library. Query (at most 256 tokens) and document are cut beforehand so prompt + pair fit 512 tokens;
+    the raw score is returned (before the sigmoid, same order) and the output layer runs in fp32 where it is a plain
+    lm_head."""
+    TRC = {"kalm-rr-nano", "kalm-rr-small", "kalm-rr-large"}
+    KW = {"kalm-rr-nano": {"chunk_size": 4}, "kalm-rr-small": {"chunk_size": 4}, "kalm-rr-large": {"chunk_size": 4}}  # card example
+
+    def build(self):
+        import inspect
+        from sentence_transformers import CrossEncoder
+        self.ce = CrossEncoder(self.path, model_kwargs={"dtype": BF16, **self.KW.get(self.key, {})}, device=self.dev, trust_remote_code=self.key in self.TRC)
+        self.ce.eval(); self.tok = self.ce.tokenizer
+        inner = next((getattr(self.ce[0], n) for n in ("auto_model", "model") if isinstance(getattr(self.ce[0], n, None), torch.nn.Module)), None)
+        self.head = None
+        lm = getattr(inner, "lm_head", None)
+        if isinstance(lm, torch.nn.Linear) and os.environ.get("RR_CE_FP32", "1") == "1":
+            # output layer in fp32 on the bf16 hidden state of the kept (last) positions; the weight is tied to the input
+            # embedding, so the module itself stays bf16 and an fp32 copy of the weight is used here
+            Wf = lm.weight.detach().float(); bf = None if lm.bias is None else lm.bias.detach().float()
+            def _fp32(mod, args, out):
+                x = args[0]
+                return out if (x.dim() == 3 and x.shape[1] > 4) else torch.nn.functional.linear(x.float(), Wf, bf)
+            lm.register_forward_hook(_fp32); self.head = "lm_head"
+        if self.key in self.TRC and os.environ.get("RR_CE_FP32", "1") == "1":
+            self.head = self.kalm_fp32()
+        name = getattr(self.ce, "default_prompt_name", None)
+        self.prompt = (getattr(self.ce, "prompts", None) or {}).get(name) if name else None
+        self.pp = {"prompt": self.prompt} if self.prompt and "prompt" in inspect.signature(self.ce.preprocess).parameters else {}
+        extra = 0 if self.pp or not self.prompt else len(self.tok(self.prompt, add_special_tokens=False)["input_ids"])
+        self.over = self.lens([["", ""]])[0] + extra
+
+    def kalm_fp32(self):
+        """KaLM's module takes the yes / no logits out of a bf16 logits tensor (many tied scores). Here the two rows of
+        the output layer are applied in fp32 to the same hidden state, at the same position (last decoder token). The
+        first batch is checked against the module's own bf16 score."""
+        mod = self.ce[0]; lm = mod.model.lm_head
+        lin = lm if isinstance(lm, torch.nn.Linear) else next(m for m in lm.modules() if isinstance(m, torch.nn.Linear))
+        ids = [mod.yes_token_id, mod.no_token_id]
+        W2 = lin.weight[ids].detach().float(); b2 = None if lin.bias is None else lin.bias[ids].detach().float()
+        box = {}
+        lin.register_forward_hook(lambda m, a, o: box.__setitem__("yn", torch.nn.functional.linear(a[0].float(), W2, b2)))
+
+        def post(m, args, out):
+            yn = box.pop("yn"); idx = out["decoder_attention_mask"].sum(1) - 1
+            v = yn[torch.arange(yn.shape[0], device=yn.device), idx]; new = (v[:, 0] - v[:, 1]).unsqueeze(1)
+            if "ok" not in box:
+                d = float((out["scores"].float() - new).abs().max()); assert d < 0.3, f"fp32 head differs from the module score by {d}"
+                box["ok"] = True
+            out["scores"] = new
+            return out
+        mod.register_forward_hook(post)
+        return "lm_head rows (yes, no)"
+
+    def lens(self, pairs):
+        f = self.ce.preprocess(pairs, **self.pp)
+        n = f["attention_mask"].sum(1)
+        if "decoder_attention_mask" in f:
+            n = n + f["decoder_attention_mask"].sum(1)
+        return [int(x) for x in n]
+
+    @torch.inference_mode()
+    def score(self, pairs):
+        cut, flag = [], []
+        for q, d in pairs:
+            q2, _ = cut_doc(self.tok, q, ML // 2)
+            nq = len(self.tok(q2, add_special_tokens=False)["input_ids"])
+            d2, c = cut_doc(self.tok, d, ML - self.over - nq)
+            cut.append([q2, d2 if d2 else " "]); flag.append(c)
+        self.note([ML if c else n for c, n in zip(flag, self.lens(cut))])
+        s = self.ce.predict(cut, batch_size=len(cut), activation_fn=torch.nn.Identity(), convert_to_tensor=True, show_progress_bar=False)
+        return self.out(s)
+
+
+class LB(Base):
+    """lightblue/lb-reranker card: system prompt asking for a 1-7 score, user turn "<<<Query>>>\n{q}\n\n<<<Context>>>\n{d}",
+    score = expected value over the probabilities of the tokens "1".."7" at the first generated position. The card reads
+    the probabilities from the top-14 log-probs of a serving engine; here they come from the full softmax (fp32)."""
+    SYS = "Given a query and a piece of text, output a score of 1-7 based on how related the query is to the text. 1 means least related and 7 is most related."
+
+    def build(self):
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        self.tok = AutoTokenizer.from_pretrained(self.path, padding_side="left")
+        self.m = AutoModelForCausalLM.from_pretrained(self.path, torch_dtype=BF16).to(self.dev).eval()
+        self.ids = [self.tok.encode(str(i))[0] for i in range(1, 8)]
+        self.W = self.m.lm_head.weight.float(); assert getattr(self.m.lm_head, "bias", None) is None
+        self.val = torch.arange(1, 8, device=self.dev, dtype=torch.float32)
+        t = self.tok.apply_chat_template([{"role": "system", "content": self.SYS}, {"role": "user", "content": "<<<Query>>>\n\x00Q\n\n<<<Context>>>\n\x00D"}], tokenize=False, add_generation_prompt=True)
+        self.pre, rest = t.split("\x00Q"); self.mid, self.suf = rest.split("\x00D")
+        self.over = len(self.tok(self.pre + self.mid + self.suf, add_special_tokens=False)["input_ids"])
+
+    @torch.inference_mode()
+    def score(self, pairs):
+        texts, lens = [], []
+        for q, d in pairs:
+            q2, _ = cut_doc(self.tok, q, ML // 2)
+            nq = len(self.tok(q2, add_special_tokens=False)["input_ids"])
+            d2, c = cut_doc(self.tok, d, ML - self.over - nq)
+            texts.append(self.pre + q2 + self.mid + d2 + self.suf); lens.append(c)
+        x = self.tok(texts, padding=True, add_special_tokens=False, return_tensors="pt").to(self.dev)
+        self.note([ML if c else int(n) for c, n in zip(lens, x["attention_mask"].sum(1))])
+        h = self.m.model(**x).last_hidden_state[:, -1].float()
+        p = torch.softmax(h @ self.W.T, dim=-1)[:, self.ids]
+        return self.out(p @ self.val)
+
+
+class PhoRanker(Base):
+    """itdainb/PhoRanker card: VnCoreNLP word segmentation of query and passage, then the sequence-classification logit
+    with max_length 256 (the model's own limit), truncation longest_first. The card's sigmoid is left out (same order)."""
+    LIMIT = 256
+    _seg = None
+
+    def build(self):
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        import py_vncorenlp
+        self.tok = AutoTokenizer.from_pretrained(self.path)
+        self.m = AutoModelForSequenceClassification.from_pretrained(self.path, torch_dtype=BF16).to(self.dev).eval()
+        self.head = fp32_head(self.m)
+        d = os.path.expanduser(os.environ.get("VNCORENLP_DIR", "~/embed4090/vncorenlp")); cwd = os.getcwd()
+        if PhoRanker._seg is None:
+            PhoRanker._seg = py_vncorenlp.VnCoreNLP(annotators=["wseg"], save_dir=d)  # changes the working directory
+            os.chdir(cwd)
+        self.memo = {}
+
+    def seg(self, t):
+        if t not in self.memo:
+            self.memo[t] = " ".join(PhoRanker._seg.word_segment(t)) if t.strip() else t
+        return self.memo[t]
+
+    @torch.inference_mode()
+    def score(self, pairs):
+        x = self.tok([[self.seg(q), self.seg(d)] for q, d in pairs], padding=True, truncation="longest_first", return_tensors="pt", max_length=self.LIMIT).to(self.dev)
+        self.note(x["attention_mask"].sum(1).tolist(), limit=self.LIMIT)
+        return self.out(self.m(**x, return_dict=True).logits)
+
+
 
 class JinaM0(Base):
     def build(self):
@@ -398,7 +574,7 @@ class Nemo(Base):
 
 
 KINDS = {"seqcls": SeqCls, "qwen": Qwen, "qwen-vl": QwenVL, "bge-gemma": BgeGemma, "bge-layerwise": BgeLayerwise,
-         "bge-lightweight": BgeLightweight, "jina-list": JinaList, "jina-m0": JinaM0, "nemo": Nemo, "llama-nemo": LlamaNemo}
+         "bge-lightweight": BgeLightweight, "jina-list": JinaList, "jina-m0": JinaM0, "ce": CE, "tyuanbao": TYuanbao, "lb": LB, "phoranker": PhoRanker, "nemo": Nemo, "llama-nemo": LlamaNemo}
 
 
 def load(key, device="cuda:0"):
