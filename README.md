@@ -2,9 +2,9 @@
 
 Mirror of https://huggingface.co/quocbao747/embedding-model-benchmark
 
-**64 embedding models** (52 open, 12 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 320k documents, 63k queries). **24 rerankers** and every embedding + reranker combination are scored on a sample of the same datasets.
+**64 embedding models** (52 open, 12 API) scored on **Vietnamese retrieval**: 9 human-written Vietnamese datasets plus 4 machine-translated ones (≈ 320k documents, 63k queries). **39 rerankers** and every embedding + reranker combination are scored on a sample of the same datasets.
 **Interactive explorer:** [huggingface.co/spaces/quocbao747/embedding-model-benchmark](https://huggingface.co/spaces/quocbao747/embedding-model-benchmark): pick datasets and metric, filter by memory, compare models.
-Updated 2026-12-06 00:54 GMT+7 · run in progress
+Updated 2026-12-06 00:54 GMT+7 · complete
 
 ## Key findings
 
@@ -12,9 +12,9 @@ Updated 2026-12-06 00:54 GMT+7 · run in progress
 - **Best small models:** bge-m3-all is the best open model under 5 GiB peak memory (72.5, 2.1 GiB); aiteamvn-vn-v2 is the best under 2 GiB (70.9, 1.4 GiB).
 - **NVFP4 on native FP4 hardware** (memory measured on an NVIDIA GB10): nemotron35-8b-nvfp4 scores 76.8 at 5.7 GiB peak, within 0.15 of its bf16 version at 34% of the memory; every open model that scores higher needs at least 16.8 GiB. nemotron35-1b-nvfp4 fits under 2 GiB (67.9, 1.4 GiB) but scores below aiteamvn-vn-v2 (70.9).
 - **Ties:** models marked † carry about ±0.5 nDCG@10 ranking noise, so smaller gaps are ties.
-- Best reranker: nemo-rr-8b at 81.2 native-4 nDCG@10 (+9.4 over no reranking), a tie with mongodb-rerank-3 (24 rerankers).
+- Best reranker: nemo-rr-8b at 81.2 native-4 nDCG@10 (+9.4 over no reranking), a tie with mongodb-rerank-3 (39 rerankers).
 - Best combination: bm25+nemotron35-8b → nemo-rr-8b at 83.8 ± 1.7, a tie with 1 other combination.
-- 21 of 24 rerankers improve the average first stage; gains range from −4.6 (bge-minicpm-lw) to +9.4 points.
+- 34 of 39 rerankers improve the average first stage; gains range from −13.4 (tyuanbao-rr-0.4b) to +9.4 points.
 - Most accurate reranker with a measured throughput: nemo-rr-8b (81.2 at 18.8 pairs/s); fastest on the frontier: mmarco-minilm-l12 (70.5 at 1,060 pairs/s).
 
 ## Embedding models
@@ -63,7 +63,7 @@ Updated 2026-12-06 00:54 GMT+7 · run in progress
 
 ## Rerankers
 
-- **What was measured:** 24 rerankers; each re-orders the top 50 candidates of 8 first stages (BM25 and 7 embedding models). Quality = native-4 nDCG@10 (Zalo Legal, TVPL, Tables, WebFAQ) after reranking, averaged over the 8 first stages; gain = points over the same first stages without a reranker.
+- **What was measured:** 39 rerankers; each re-orders the top 50 candidates of 8 first stages (BM25 and 7 embedding models). Quality = native-4 nDCG@10 (Zalo Legal, TVPL, Tables, WebFAQ) after reranking, averaged over the 8 first stages; gain = points over the same first stages without a reranker.
 - **Sample, not the full sets:** up to 300 queries per dataset (3,370 queries over 13 datasets), top-50 candidates per first stage. These numbers are **not comparable** to the full-set embedding leaderboard.
 - **Details:** [results/rerankers.md](results/rerankers.md) (full leaderboard, 13 datasets, depth, speed and memory); raw data in [results/rerank/](results/rerank/).
 
@@ -82,18 +82,18 @@ Updated 2026-12-06 00:54 GMT+7 · run in progress
 | 1 | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 81.2 | +9.4 | 18.8 | 17.4 |
 | 2 | [mongodb-rerank-3](https://docs.voyageai.com/docs/reranker) (API) | 80.6 | +8.8 | — | — |
 | 3 | [nemo-rr-8b-nvfp4](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-NVFP4) · NVFP4 | 80.6 | +8.8 | — | 9.5 ‡ |
-| 4 | [qwen3-vl-rr-8b](https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B) | 79.2 | +7.4 | 16.0 | 16.8 |
-| 5 | [mongodb-rerank-3-lite](https://docs.voyageai.com/docs/reranker) (API) | 79.0 | +7.2 | — | — |
+| 4 | [yuanbao-rr-8b](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-8B) | 79.5 | +7.7 | 16.3 | 19.2 |
+| 5 | [kalm-rr-large](https://huggingface.co/KaLM-Embedding/KaLM-Reranker-V1-Large-R2) | 79.5 | +7.7 | 26.3 | 16.6 |
 
 **Top 5 on the quality–throughput frontier** (no other reranker is both more accurate and faster; most accurate first)
 
 | # | Reranker | native-4 nDCG@10 | Gain | Pairs/s | Peak memory (GiB) |
 |---:|---|---:|---:|---:|---:|
 | 1 | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 81.2 | +9.4 | 18.8 | 17.4 |
-| 2 | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 78.5 | +6.6 | 103 | 3.3 |
-| 3 | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 77.9 | +6.1 | 161 | 2.0 |
-| 4 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 77.2 | +5.4 | 310 | 1.4 |
-| 5 | [aiteamvn-rr](https://huggingface.co/AITeamVN/Vietnamese_Reranker) | 75.8 | +4.0 | 311 | 1.4 |
+| 2 | [kalm-rr-large](https://huggingface.co/KaLM-Embedding/KaLM-Reranker-V1-Large-R2) | 79.5 | +7.7 | 26.3 | 16.6 |
+| 3 | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 78.5 | +6.6 | 103 | 3.3 |
+| 4 | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 77.9 | +6.1 | 161 | 2.0 |
+| 5 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 77.2 | +5.4 | 310 | 1.4 |
 
 - **Throughput and memory:** query–document pairs per second and peak memory on one NVIDIA GeForce RTX 4090 (24 GB), one model at a time. API models: not measured; NVFP4 checkpoints: memory only (‡ measured with native FP4 kernels on a separate machine).
 - **Ties:** #1 and #2 are a tie (paired bootstrap, difference +0.6, 95% interval −0.1 to +1.3); 1 reranker is not separated from #1: mongodb-rerank-3.
@@ -101,7 +101,7 @@ Updated 2026-12-06 00:54 GMT+7 · run in progress
 
 ## Embedding + reranker combinations
 
-- **What was measured:** every pair of 11 first stages (BM25, 7 embedding models, 3 BM25 + embedding hybrids fused by reciprocal rank, k = 60) and 24 rerankers: 264 pairs plus the 11 first stages alone as the baseline. Quality = native-4 nDCG@10 after the reranker re-orders the first stage's top 50; ± = 95% bootstrap interval.
+- **What was measured:** every pair of 11 first stages (BM25, 7 embedding models, 3 BM25 + embedding hybrids fused by reciprocal rank, k = 60) and 39 rerankers: 429 pairs plus the 11 first stages alone as the baseline. Quality = native-4 nDCG@10 after the reranker re-orders the first stage's top 50; ± = 95% bootstrap interval.
 - **Sample, not the full sets:** up to 300 queries per dataset (3,370 queries over 13 datasets), top-50 candidates per first stage. These numbers are **not comparable** to the full-set embedding leaderboard.
 - **Details:** [results/combinations.md](results/combinations.md) (all pairs, best pair per memory budget); raw data in [results/rerank/](results/rerank/).
 
@@ -132,10 +132,10 @@ Updated 2026-12-06 00:54 GMT+7 · run in progress
 | # | First stage | Reranker | native-4 nDCG@10 | Gain over first stage alone | Queries/s | Combined memory (GiB) |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | bm25+nemotron35-8b | [nemo-rr-8b](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16) | 83.8 ± 1.7 | +9.9 | 0.38 | 34.2 |
-| 2 | bm25+nemotron35-8b | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 80.6 ± 1.9 | +6.6 | 2.04 | 20.1 |
-| 3 | bm25+nemotron35-8b | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 79.9 ± 1.8 | +6.0 | 3.19 | 18.8 |
-| 4 | bm25+nemotron35-8b | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 79.2 ± 1.8 | +5.3 | 6.09 | 18.2 |
-| 5 | bm25+aiteamvn-vn-v2 | [bge-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | 78.6 ± 1.9 | +5.8 | 6.19 | 2.9 |
+| 2 | bm25+nemotron35-8b | [yuanbao-rr-4b](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-4B) | 81.7 ± 1.8 | +7.8 | 0.53 | 26.9 |
+| 3 | bm25+nemotron35-8b | [kalm-rr-large](https://huggingface.co/KaLM-Embedding/KaLM-Reranker-V1-Large-R2) | 81.4 ± 1.8 | +7.5 | 0.53 | 33.4 |
+| 4 | bm25+nemotron35-8b | [llama-nemo-rr-1b](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2) | 80.6 ± 1.9 | +6.6 | 2.04 | 20.1 |
+| 5 | bm25+nemotron35-8b | [jina-rr-v3.5](https://huggingface.co/jinaai/jina-reranker-v3.5) † | 79.9 ± 1.8 | +6.0 | 3.19 | 18.8 |
 
 - **Throughput and memory:** queries/s = 1 / (time to embed the query + time to rerank 50 pairs), both parts on one NVIDIA GeForce RTX 4090 (24 GB); combined memory = embedding peak + reranker peak. BM25 runs on CPU and counts as zero memory and no added time; pairs with an API part or an NVFP4 part have no throughput (‡ memory of an NVFP4 part: native FP4 kernels, separate machine).
 - **Ties:** #1 and #2 are a tie (paired bootstrap, difference +0.6, 95% interval −0.3 to +1.4); 1 combination is not separated from #1.
