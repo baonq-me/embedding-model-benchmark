@@ -52,7 +52,7 @@
 - phoranker: inputs are word-segmented with VnCoreNLP first, as its card requires; its throughput figure includes the segmentation.
 - tyuanbao keys: the prompt on the model card is used as printed; the card text may have lost markup, so these scores may understate the models.
 - zerank-2: the card lists English only; it is included for comparison.
-- Training-data overlap: phoranker was trained on machine-translated MS MARCO, which shares its source with several translated datasets here; viranker does not state its training data.
+- Training data: phoranker's card lists mMARCO (MS MARCO translated to Vietnamese), which is not among the 13 datasets here; viranker's card names no training dataset.
 
 ## How reranking was benchmarked
 
