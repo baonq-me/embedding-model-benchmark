@@ -50,9 +50,24 @@
 - † listwise: scores depend on the other candidates in the list.
 - NVFP4 keys are the 4-bit checkpoints of the same models, served with native FP4 kernels.
 - phoranker: inputs are word-segmented with VnCoreNLP first, as its card requires; its throughput figure includes the segmentation.
-- tyuanbao keys: scored with the card's prompt (colon-prefixed fields, four newlines after the assistant header), checked against the raw card file and the authors' code; the card's example scores are reproduced. This layout differs from the tagged layout of the earlier Yuanbao-Reranker models, and the 0.4B model ranks below no reranking, so its score may understate the model.
+- tyuanbao keys: scored with the card's prompt (colon-prefixed fields, four newlines after the assistant header), checked against the raw card file and the authors' code; the card's example scores are reproduced. This layout differs from the tagged layout of the earlier Yuanbao-Reranker models; see [the prompt layout check](#prompt-layout-check) below.
 - zerank-2: the card lists English only; it is included for comparison.
 - Training data: phoranker's card lists mMARCO (MS MARCO translated to Vietnamese), which is not among the 13 datasets here; viranker's card names no training dataset.
+
+## Prompt layout check
+
+- The two Tencent-Yuanbao-Reranker-v1.5 models were scored a second time with the tagged layout that Qwen3-Reranker and the earlier Yuanbao-Reranker cards use: `<Instruct>:` / `<Query>:` / `<Document>:` fields and an empty think block. Same weights, same instruction, same yes / no read-out.
+- These rows are **outside the ranking**: every model is ranked with the recipe of its own card, and this layout is not on the card of these two models. They appear in no leaderboard, chart or pair table, and they have no throughput figure.
+
+| Model | Prompt layout | nDCG@10 (native-4, K = 50) | vs no reranker | nDCG@10 (13 datasets) | Ranked |
+|---|---|---:|---:|---:|---|
+| Tencent-Yuanbao-Reranker-v1.5-0.4B | card | 58.4 | -13.4 | 62.1 | yes |
+| Tencent-Yuanbao-Reranker-v1.5-0.4B | tagged (not the card's) | 74.2 | +2.4 | 70.3 | no |
+| Tencent-Yuanbao-Reranker-v1.5-2B | card | 75.9 | +4.1 | 70.5 | yes |
+| Tencent-Yuanbao-Reranker-v1.5-2B | tagged (not the card's) | 77.4 | +5.6 | 73.3 | no |
+
+- nDCG@10 is the mean of the 8 single first stages, as in the leaderboard; no reranker = 71.8.
+- Per dataset: [../results/rerank/prompt_check.csv](../results/rerank/prompt_check.csv).
 
 ## How reranking was benchmarked
 
