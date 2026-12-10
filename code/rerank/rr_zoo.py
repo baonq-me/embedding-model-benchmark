@@ -31,6 +31,7 @@ Input formats (from the cards, checked 2026-12-06):
                     one-pair path in the smoke test)
 - ce                sentence-transformers CrossEncoder(id).predict(pairs) as on the card (mxbai-rerank-v2, Yuanbao-Reranker,
                     zerank-2, KaLM-Reranker-V1); the library applies the model's prompt; pair cut to 512 tokens beforehand
+- tyuanbao-tag      the same models with the Qwen3-Reranker tagged layout (extra rows only)
 - tyuanbao          Tencent-Yuanbao-Reranker-v1.5 card prompt, sigmoid(logit yes - logit no) read as the log-odds
 - lb                lightblue/lb-reranker card: expected value of the 1-7 score tokens
 - phoranker         VnCoreNLP word segmentation, then the logit with max_length 256
@@ -76,6 +77,9 @@ REG = {
     "yuanbao-rr-8b":     ("Yuanbao-Search/Yuanbao-Reranker-8B", "ce", "main", 64, 16),
     "tyuanbao-rr-0.4b":  ("tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B", "tyuanbao", "main", 256, 128),
     "tyuanbao-rr-2b":    ("tencent/Tencent-Yuanbao-Reranker-v1.5-2B", "tyuanbao", "main", 128, 48),
+    # alternative prompt layout for the two models above (extra rows, outside the main ranking)
+    "tyuanbao-rr-0.4b-tag": ("tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B", "tyuanbao-tag", "main", 256, 128),
+    "tyuanbao-rr-2b-tag":   ("tencent/Tencent-Yuanbao-Reranker-v1.5-2B", "tyuanbao-tag", "main", 128, 48),
     "kalm-rr-nano":      ("KaLM-Embedding/KaLM-Reranker-V1-Nano-R2", "ce", "main", 256, 128),
     "kalm-rr-small":     ("KaLM-Embedding/KaLM-Reranker-V1-Small-R2", "ce", "main", 128, 48),
     "kalm-rr-large":     ("KaLM-Embedding/KaLM-Reranker-V1-Large-R2", "ce", "main", 64, 16),
@@ -364,6 +368,15 @@ class TYuanbao(Qwen):
         return f": {self.TASK}\n: {q}\n: {d}"
 
 
+class TYuanbaoTag(Qwen):
+    """Same two models with the tagged layout of Qwen3-Reranker and of the earlier Yuanbao-Reranker cards
+    (<Instruct>: / <Query>: / <Document>: fields, empty think block): not the layout of their own card."""
+
+    def build(self):
+        super().build()
+        assert (self.yes, self.no) == (9693, 2152), (self.yes, self.no)
+
+
 class CE(Base):
     """sentence-transformers CrossEncoder path of the card: CrossEncoder(id).predict(pairs) (mxbai-rerank-v2,
     Yuanbao-Reranker, zerank-2, KaLM-Reranker-V1 with trust_remote_code). The model's own prompt and default instruction
@@ -574,7 +587,7 @@ class Nemo(Base):
 
 
 KINDS = {"seqcls": SeqCls, "qwen": Qwen, "qwen-vl": QwenVL, "bge-gemma": BgeGemma, "bge-layerwise": BgeLayerwise,
-         "bge-lightweight": BgeLightweight, "jina-list": JinaList, "jina-m0": JinaM0, "ce": CE, "tyuanbao": TYuanbao, "lb": LB, "phoranker": PhoRanker, "nemo": Nemo, "llama-nemo": LlamaNemo}
+         "bge-lightweight": BgeLightweight, "jina-list": JinaList, "jina-m0": JinaM0, "ce": CE, "tyuanbao": TYuanbao, "tyuanbao-tag": TYuanbaoTag, "lb": LB, "phoranker": PhoRanker, "nemo": Nemo, "llama-nemo": LlamaNemo}
 
 
 def load(key, device="cuda:0"):
